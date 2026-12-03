@@ -19,7 +19,7 @@ import { emptyState } from './ui.js';
 import { initNav, pageName } from './nav.js';
 import { renderLevelHub, remindHTML } from './level.js';
 import { renderJlptHub } from './jlpt.js';
-import { renderStart, renderRoadmap, planToday, forecast, needsOnboard, roadmapCardHTML } from './roadmap.js';
+import { renderStart, renderRoadmap, planToday, forecast, needsOnboard, heroHTML } from './roadmap.js';
 import { renderKana } from './kana.js';
 import { renderForms } from './forms.js';
 import { renderDich } from './dich.js';
@@ -30,7 +30,7 @@ import { renderDocList, renderDoc } from './reader.js';
 import { openGrammarSheet } from './explain.js';
 import { tapClick, stackOpen, initTap } from './tap.js';
 import { initSeason, seasonChipHTML } from './season.js';
-import { initBackFab, backFabRoute } from './backfab.js';
+import { goPrev } from './backfab.js';
 import { initMarks, renderMarked } from './marks.js';
 import { bumpGen } from './lazy.js';
 import { relearnKanji } from './bare.js';
@@ -50,18 +50,25 @@ const ctx = {
   refreshSync: () => syncBadge(),
 };
 
+// v73: thanh dưới 5 mục theo việc cần làm (trên máy tính là cột bên trái). Dữ liệu, Cài đặt, Tài khoản… gom vào "Tôi";
+// Kho từ, Chữ Hán, Ngữ pháp, Giấy tờ, Hội thoại & bài đọc gom vào "Tra cứu".
 const NAV = [
-  ['#/', 'home', 'Trang chủ', /^(?:|trinhdo|thithu|lotrinh|batdau|kana|noiduoc|nhanh3|nhaclai|huongdan(?:\/.*)?|(?:bai|onbai|tonghop)\/.*)$/],
-  ['#/luyen', 'quiz', 'Luyện tập', /^(luyen|hoc|on$|moi|ghep|onhon|dich|doc|giayto)/],
-  ['#/chuhan', 'han', 'Chữ Hán', /^(chuhan|onchu)/],
-  ['#/nguphap', 'book', 'Ngữ pháp', /^(nguphap|onngu)/],
-  ['#/kho', 'list', 'Kho từ', /^(kho|them|sua)/],
-  ['#/dulieu', 'box', 'Dữ liệu', /^(dulieu|nhan)/, 'rail'],
-  ['#/caidat', 'gear', 'Cài đặt', /^caidat(\/|$)/, 'rail'],
+  ['#/', 'home', 'Hôm nay', /^(?:|batdau|nhanh3|nhaclai|on|onchu|onngu|onhon)$/],
+  ['#/lotrinh', 'route', 'Lộ trình', /^(?:lotrinh|kana|noiduoc|trinhdo|thithu|(?:bai|onbai|tonghop|hoclai|gocau)\/.*)/],
+  ['#/luyen', 'quiz', 'Luyện', /^(?:luyen|hoc$|moi|ghep|dich|danhdau)/],
+  ['#/tracuu', 'book', 'Tra cứu', /^(?:tracuu|cacthe|kho|them|sua\/|chuhan|nguphap|giayto|doc)/],
+  ['#/toi', 'user', 'Tôi', /^(?:toi|taikhoan|hoso|xephang|quantri|dulieu|caidat|huongdan)/],
 ];
+// trang gốc của 5 mục: không có nút quay lại trên thanh trên
+const TOPS = new Set(['', 'lotrinh', 'luyen', 'tracuu', 'toi']);
 
 const ROUTES = [
   [/^$/, renderHome],
+  [/^tracuu$/, v => renderTraCuu(v)],
+  // v74: Các thể — bảng chia theo loại từ / theo ý nghĩa, trang riêng của từng nghĩa
+  [/^cacthe(?:\?(.*))?$/, async (v, m) => (await import('./tracthe.js')).renderCacThe(v, ctx, m[1] || '')],
+  [/^cacthe\/y\/([a-zA-Z]+)$/, async (v, m) => (await import('./tracthe.js')).renderMeaning(v, ctx, m[1])],
+  [/^toi$/, v => renderToi(v)],
   [/^luyen$/, v => renderHub(v)],
   [/^luyen\/cau$/, v => renderCau(v, ctx)],
   [/^luyen\/ngphap$/, v => renderNgPhap(v, ctx)],
@@ -70,7 +77,7 @@ const ROUTES = [
   [/^luyen\/dem$/, v => renderDem(v, ctx)],
   [/^luyen\/chia(?:\?g=(.+))?$/, (v, m) => renderForms(v, ctx, m[1] ? decodeURIComponent(m[1]) : null)],
   // v69: Chuyển thể (lối vào riêng, mặc định lấy từ đã học)
-  [/^luyen\/chuyenthe$/, v => import('./heart.js').then(m => m.runHeart(v, ctx, [], [], { formOnly: true }))],
+  [/^luyen\/chuyenthe(?:\?f=([\w:,]+))?$/, (v, m) => import('./heart.js').then(H => H.runHeart(v, ctx, [], [], { formOnly: true, only: m[1] ? decodeURIComponent(m[1]).split(',') : null }))],
   [/^onhon$/, v => renderMixed(v, ctx)],
   [/^hoc$/, v => renderQuizSetup(v, ctx)],
   [/^on$/, v => startQuick(v, 'due')],
@@ -122,7 +129,7 @@ const ROUTES = [
   [/^dich\?on$/, v => renderDich(v, ctx, { src: 'due', learned: false })],
   [/^trinhdo$/, v => renderLevelHub(v, ctx)],
   [/^thithu$/, v => renderJlptHub(v, ctx)],
-  [/^lotrinh$/, v => renderRoadmap(v, ctx)],
+  [/^lotrinh(?:\?c=(\w+))?$/, (v, m) => renderRoadmap(v, ctx, m[1] || null)],
   [/^batdau$/, v => renderStart(v, ctx)],
   [/^kana$/, v => renderKana(v, ctx)],
   [/^huongdan$/, v => renderGuides(v)],
@@ -240,7 +247,7 @@ function routeBody() {
   // chuyển trang (kể cả nút Back của điện thoại) thì đóng mọi tờ thông tin đang mở
   document.querySelectorAll('.sheet-wrap').forEach(w => w.querySelector('.sheet-x')?.click());
   const h = location.hash.replace(/^#\/?/, '');
-  backFabRoute(h);
+  topbarRoute(h);
   heartRoute(h); // tim tạm ở bài học: sang trang khác thì bỏ
   const r = ROUTES.find(([re]) => re.test(h));
   // mỗi lần chuyển trang dùng một khung mới — trình nghe sự kiện của trang cũ bị bỏ theo khung cũ
@@ -250,7 +257,7 @@ function routeBody() {
   page.className = fromSkel ? 'page from-skel' : 'page';
   view.appendChild(page);
   if (r) r[1](page, h.match(r[0]));
-  else page.innerHTML = emptyState('Không có trang này.', '<a class="btn btn-ghost" href="#/">Về trang chủ</a>');
+  else page.innerHTML = emptyState('Không có trang này.', '<a class="btn btn-ghost" href="#/">Về Hôm nay</a>');
   document.querySelectorAll('.nav a').forEach(a => {
     const n = NAV.find(x => x[0] === a.getAttribute('href'));
     if (n?.[3].test(h)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -297,16 +304,13 @@ function quickGrammar(v) {
   runDrill(v, qs, ctx, { title: 'Ôn ngữ pháp', again: () => ctx.go('#/nguphap/luyen') });
 }
 
+// v73: trang Hôm nay chỉ còn việc của hôm nay (khoảng một màn hình): thẻ Học tiếp, việc hôm nay, chữ Hán hôm nay.
+// Bảng tiến độ chuyển sang Tôi; các thẻ lối tắt bỏ (đã có trên thanh dưới).
 function renderHome(v) {
   const st = stats(D.vocab), sk = stats(D.kanji), sg = stats(D.grammar);
-  const pct = (n, t) => (t ? (n / t) * 100 : 0);
-  const topics = Object.keys(TOPICS).map(t => {
-    const items = D.vocab.filter(it => it.topics.includes(t));
-    return [t, items.length, stats(items).known];
-  }).filter(x => x[1]);
+  const has = st.total || sk.total || sg.total;
   const kd = kanjiOfDay();
   const md = mixedDue(), nDue = md.vocab.length + md.kanji.length + md.grammar.length + md.sent.length;
-  const S_mins = () => ` <small>· ${D.prefs.mins || 20} phút</small>`;
   const task = (label, n, unit, href, btn) => n ? `<li class="task"><span><b>${n}</b> ${unit}</span><span class="muted small">${label}</span><a class="btn btn-ghost btn-sm" href="${href}">${btn}</a></li>` : '';
   const tasks = [
     task('Từ vựng đến hạn ôn', st.due, 'từ', '#/on', 'Ôn từ'),
@@ -314,73 +318,36 @@ function renderHome(v) {
     task('Mẫu ngữ pháp đến hạn ôn', sg.due, 'mẫu', '#/onngu', 'Luyện'),
     task('Câu dịch đến hạn ôn', md.sent.length, 'câu', '#/dich?on', 'Dịch'),
   ].join('');
-  const bar = (label, s) => s.total ? `<tr><th scope="row">${label}</th><td><span class="mini"><i style="width:${pct(s.known, s.total)}%"></i></span></td><td class="num">${s.known}/${s.total}</td></tr>` : '';
-  // Kế hoạch hôm nay: việc đầu tiên chưa xong là nút chính
-  const plan = planToday();
+  // việc hôm nay (bài đang học đã có ở thẻ Học tiếp nên không lặp lại); việc đầu tiên chưa xong là nút chính
+  const plan = planToday().filter(x => x.kind !== 'lesson');
   const firstTodo = plan.findIndex(x => !x.done);
-  const planList = plan.map((x, i) => `<li class="plan-i${x.done ? ' is-done' : ''}"><span class="plan-c" aria-hidden="true">${x.done ? '✓' : ''}</span><span class="plan-t"><b>${esc(x.label)}</b><small class="muted" ${/[ぁ-ん一-龯]/.test(x.sub) ? 'lang="ja"' : ''}>${esc(x.sub)}</small></span>${x.done ? '<span class="sr-only">đã xong</span>' : `<a class="btn ${i === firstTodo ? 'btn-primary' : 'btn-ghost'} btn-sm" href="${x.href}">${esc(x.btn)}</a>`}</li>`).join('');
+  const planRow = (x, i) => `<li class="plan-i${x.done ? ' is-done' : ''}"><span class="plan-c" aria-hidden="true">${x.done ? '✓' : ''}</span><span class="plan-t"><b>${esc(x.label)}</b><small class="muted" ${/[ぁ-ん一-龯]/.test(x.sub) ? 'lang="ja"' : ''}>${esc(x.sub)}</small></span>${x.done ? '<span class="sr-only">đã xong</span>' : `<a class="btn ${i === firstTodo ? 'btn-primary' : 'btn-ghost'} btn-sm" href="${x.href}">${esc(x.btn)}</a>`}</li>`;
+  // tối đa 4 việc hiện sẵn (việc chưa xong trước), còn lại gập vào "Thêm …"
+  const order = plan.map((x, i) => [x, i]).sort((a, b) => (a[0].done - b[0].done) || (a[1] - b[1]));
+  const shown = order.slice(0, 4), rest = order.slice(4);
+  const planList = shown.map(([x, i]) => planRow(x, i)).join('') + (rest.length ? `<li class="plan-more"><details><summary>Thêm ${rest.length} việc${rest.some(([x]) => !x.done) ? '' : ' (đã xong)'}</summary><ul class="plan-l">${rest.map(([x, i]) => planRow(x, i)).join('')}</ul></details></li>` : '');
   const fc = forecast();
   v.innerHTML = `
     ${needsOnboard() ? `<section class="card onboard"><h2 class="h2">Chào bạn!</h2><p>Trả lời 3 câu (mục tiêu, mỗi ngày học bao lâu, đang ở đâu) để app xếp kế hoạch hằng ngày và lộ trình.</p>
       <div class="row-btns"><button type="button" class="btn btn-ghost" data-act="skipob">Để sau</button><a class="btn btn-primary" href="#/batdau">Bắt đầu</a></div></section>` : ''}
     <div class="notice-slot"></div>
+    ${seasonChipHTML()}
+    ${has ? heroHTML() : ''}
     <section class="today">
-      ${seasonChipHTML()}
-      <p class="today-l">Hôm nay${S_mins()}</p>
-      ${st.total || sk.total || sg.total
+      <h2 class="h2 today-h">Việc hôm nay <small>· ${D.prefs.mins || 20} phút</small></h2>
+      ${has
         ? `<ul class="plan-l">${planList}</ul>
            <a class="btn btn-block quick3" href="#/nhanh3">${icon('quiz')}<span><b>Ôn nhanh 3 phút</b><small>${nDue ? `${nDue} mục đến hạn · mục quá hạn lâu nhất hỏi trước` : 'nhắc lại từ mới học 7 ngày qua'}</small></span></a>
-           ${nDue ? `<details class="today-more"><summary>Ôn riêng từng loại · ${nDue} mục đến hạn</summary><ul class="tasks">${tasks}</ul></details>` : ''}
-           ${fc ? `<p class="small muted fc">${fc} <a href="#/lotrinh">Lộ trình →</a></p>` : ''}`
+           ${nDue ? `<details class="today-more"><summary>Ôn riêng từng loại · ${nDue} mục đến hạn</summary><ul class="tasks">${tasks}</ul></details>` : ''}`
         : `<p class="today-n">Chưa có dữ liệu.</p><a class="btn btn-primary" href="#/dulieu">Mở Dữ liệu</a>`}
       ${st.newToday ? `<p class="small muted">Hôm nay đã học ${st.newToday} từ mới.</p>` : ''}
       ${remindHTML()}
       <div class="lock-slot"></div>
     </section>
-
-    ${st.total || sk.total || sg.total ? roadmapCardHTML() : ''}
-
-    ${D.errors.length ? `<div class="warn">${D.errors.map(esc).join('<br>')}</div>` : ''}
-
-    ${kd ? `<section class="card kday" data-bare data-kj-ok>
-      <h2 class="h2">Chữ Hán hôm nay</h2>
-      <button type="button" class="kday-btn" data-kopen="${esc(kd.char)}">
-        <span class="kday-c" lang="ja">${esc(kd.char)}</span>
-        <span class="kday-t"><b>${esc(kd.hv)}</b><span>${esc(kd.nghia || '')}</span></span>
-      </button>
-      ${(kd.tho || []).length ? `<p class="kc-poem">${poemHTML(kd.tho)}</p>` : ''}
-    </section>` : ''}
-
-    <section class="card">
-      <h2 class="h2">Tiến độ</h2>
-      <p class="sub-label">Từ vựng</p>
-      <div class="stack-bar" role="img" aria-label="Đã thuộc ${st.known}, đang học ${st.learning}, chưa học ${st.new}">
-        <i class="sb-known" style="width:${pct(st.known, st.total)}%"></i><i class="sb-learning" style="width:${pct(st.learning, st.total)}%"></i>
-      </div>
-      <ul class="legend">
-        <li><span class="dot dot-known"></span>Đã thuộc <b>${st.known}</b></li>
-        <li><span class="dot dot-learning"></span>Đang học <b>${st.learning}</b></li>
-        <li><span class="dot dot-new"></span>Chưa học <b>${st.new}</b></li>
-      </ul>
-      <table class="topics"><tbody>${topics.map(([t, n, k]) => `<tr><th scope="row">${esc(TOPICS[t])}</th><td><span class="mini"><i style="width:${pct(k, n)}%"></i></span></td><td class="num">${k}/${n}</td></tr>`).join('')}</tbody></table>
-      <p class="sub-label">Chữ Hán và ngữ pháp <small>(số đã thuộc / tổng)</small></p>
-      <table class="topics"><tbody>${bar('Chữ Hán', sk)}${bar('Ngữ pháp', sg)}</tbody></table>
-    </section>
-
-    <nav class="modes" aria-label="Các phần học">
-      ${[
-      ['#/lotrinh', 'route', 'Lộ trình', 'Chặng Kana → N5 → N4 → N3 → N2, chia thành từng bài học'],
-      ['#/trinhdo', 'gauge', 'Kiểm tra trình độ', 'Xếp lớp nhanh, thi vượt cấp, đề thi thử JLPT, kiểm tra theo gói'],
-      ['#/luyen', 'quiz', 'Luyện tập', 'Học từ mới, trắc nghiệm, ghép cặp, ghép câu, thể động từ, tính từ, đếm số'],
-      ['#/chuhan', 'han', 'Chữ Hán', `${D.kanji.length} thẻ chữ, câu lục bát nhớ mặt chữ, ôn chữ Hán`],
-      ['#/nguphap', 'book', 'Ngữ pháp', `${D.grammar.length} mẫu — bài học, luyện tập, thi thử`],
-      ['#/kho', 'list', 'Kho từ', `${st.total} từ — tìm, sửa, thêm từ mới`],
-      ['#/noiduoc', 'chat', 'Nói được gì', 'Những việc đã làm được bằng tiếng Nhật sau mỗi bài'],
-      ['#/dulieu', 'box', 'Dữ liệu', 'Bật / tắt nhóm gói, đồng bộ'],
-      ['#/huongdan', 'help', 'Hướng dẫn học', 'Cho người mới, theo cấp, 特定技能2号, giấy tờ thuế'],
-      ['#/caidat', 'gear', 'Cài đặt', 'Cỡ chữ, cỡ nút, màu nền, giọng đọc'],
-    ].map(([h, ic, t, d]) => `<a class="mode" href="${h}">${icon(ic)}<span><b>${t}</b><small ${/[一-龯]/.test(d) ? 'lang="ja"' : ''}>${esc(d)}</small></span></a>`).join('')}
-    </nav>`;
+    ${kd ? `<button type="button" class="kday-row" data-kopen="${esc(kd.char)}" data-bare data-kj-ok aria-label="Chữ Hán hôm nay: ${esc(kd.char)}, ${esc(kd.hv)}">
+      <span class="kday-c" lang="ja">${esc(kd.char)}</span><span class="kday-t"><small>Chữ Hán hôm nay</small><b>${esc(kd.hv)}</b><span>${esc(kd.nghia || '')}</span></span>${icon('chev', 'kday-go')}</button>` : ''}
+    ${fc && has ? `<p class="small muted fc">${fc} <a href="#/lotrinh">Lộ trình →</a></p>` : ''}
+    ${D.errors.length ? `<div class="warn">${D.errors.map(esc).join('<br>')}</div>` : ''}`;
   expiryNoticeHTML().then(h => { const s = v.querySelector('.lock-slot'); if (s && h) s.innerHTML = h; }).catch(() => { });
   noticeHTML().then(h => {
     const s = v.querySelector('.notice-slot'); if (!s || !h) return;
@@ -391,12 +358,83 @@ function renderHome(v) {
   if (sk0) sk0.onclick = async () => { await setPrefs({ onboard: -1 }); scheduleSync(); route(); };
 }
 
+// v73: Tra cứu — gom các kho để tra (từ, chữ Hán, ngữ pháp, các thể, giấy tờ, hội thoại & bài đọc)
+function renderTraCuu(v) {
+  const nDoc = D.dialog.length + D.text.length;
+  const tile = (h, ic, t, d, cls = '') => `<a class="tile-l${cls}" href="${h}">${icon(ic)}<b>${t}</b><small>${esc(d)}</small></a>`;
+  v.innerHTML = `<h1 class="h1">Tra cứu</h1>
+    <nav class="tiles" aria-label="Tra cứu">
+      <a class="tile-l is-new" href="#/cacthe">${icon('quiz')}<b>Các thể</b><small>Động từ 3 nhóm · tính từ · danh từ · kính ngữ</small><span class="tile-new">MỚI</span></a>
+      ${tile('#/kho', 'list', 'Từ vựng', `${D.vocab.length} từ · tìm, sửa, thêm`)}
+      ${tile('#/chuhan', 'han', 'Chữ Hán', `${D.kanji.length} thẻ chữ · câu lục bát`)}
+      ${tile('#/nguphap', 'book', 'Ngữ pháp', `${D.grammar.length} mẫu · theo cấp, theo nhóm`)}
+      ${tile('#/giayto', 'flag', 'Giấy tờ', 'Thuế, cư trú, phiếu lương')}
+      ${tile('#/doc', 'chat', 'Hội thoại & bài đọc', nDoc ? `${nDoc} bài theo cấp` : 'Đọc song ngữ, nghe cả bài')}
+    </nav>`;
+}
+
+// v73: Tôi — tài khoản, tiến độ, và các trang ít dùng hằng ngày (Dữ liệu, Cài đặt, Hướng dẫn…)
+function renderToi(v) {
+  const st = stats(D.vocab), sk = stats(D.kanji), sg = stats(D.grammar);
+  const pct = (n, t) => (t ? (n / t) * 100 : 0);
+  const topics = Object.keys(TOPICS).map(t => {
+    const items = D.vocab.filter(it => it.topics.includes(t));
+    return [t, items.length, stats(items).known];
+  }).filter(x => x[1]);
+  const bar = (label, s) => s.total ? `<tr><th scope="row">${label}</th><td><span class="mini"><i style="width:${pct(s.known, s.total)}%"></i></span></td><td class="num">${s.known}/${s.total}</td></tr>` : '';
+  const u = cloudEnabled() ? cloudUser() : null;
+  const row = (h, ic, t, d) => `<a class="mode" href="${h}">${icon(ic)}<span><b>${t}</b><small>${esc(d)}</small></span></a>`;
+  v.innerHTML = `<h1 class="h1">Tôi</h1>
+    <section class="card me-card">
+      <a class="me-av" href="#/${u ? 'hoso' : 'taikhoan'}" aria-label="${u ? 'Hồ sơ' : 'Tài khoản'}"><span class="me-av-i">${u?.photo ? `<img src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">` : icon('user')}</span></a>
+      <span class="me-t"><b>${u ? esc(u.name || u.email || 'Bạn') : 'Chưa đăng nhập'}</b><small class="muted">Mục tiêu ${esc(D.prefs.goal || 'N3')} · ${D.prefs.mins || 20} phút/ngày · <a href="#/batdau">Đổi</a></small></span>
+      ${cloudEnabled() ? `<a class="btn btn-ghost btn-sm" href="#/taikhoan">${u ? 'Tài khoản' : 'Đăng nhập'}</a>` : ''}
+    </section>
+    ${st.total || sk.total || sg.total ? `<section class="card">
+      <h2 class="h2">Tiến độ</h2>
+      <p class="sub-label">Từ vựng</p>
+      <div class="stack-bar" role="img" aria-label="Đã thuộc ${st.known}, đang học ${st.learning}, chưa học ${st.new}">
+        <i class="sb-known" style="width:${pct(st.known, st.total)}%"></i><i class="sb-learning" style="width:${pct(st.learning, st.total)}%"></i>
+      </div>
+      <ul class="legend">
+        <li><span class="dot dot-known"></span>Đã thuộc <b>${st.known}</b></li>
+        <li><span class="dot dot-learning"></span>Đang học <b>${st.learning}</b></li>
+        <li><span class="dot dot-new"></span>Chưa học <b>${st.new}</b></li>
+      </ul>
+      <details class="me-topics"><summary>Theo chủ đề</summary>
+        <table class="topics"><tbody>${topics.map(([t, n, k]) => `<tr><th scope="row">${esc(TOPICS[t])}</th><td><span class="mini"><i style="width:${pct(k, n)}%"></i></span></td><td class="num">${k}/${n}</td></tr>`).join('')}</tbody></table></details>
+      <p class="sub-label">Chữ Hán và ngữ pháp <small>(số đã thuộc / tổng)</small></p>
+      <table class="topics"><tbody>${bar('Chữ Hán', sk)}${bar('Ngữ pháp', sg)}</tbody></table>
+    </section>` : ''}
+    <nav class="modes me-list" aria-label="Mục khác">
+      ${cloudEnabled() ? row('#/xephang', 'star', 'Bảng xếp hạng', 'So với bạn học cùng cấp') : ''}
+      ${row('#/noiduoc', 'chat', 'Nói được gì', 'Việc làm được bằng tiếng Nhật sau mỗi bài')}
+      ${row('#/trinhdo', 'gauge', 'Kiểm tra trình độ', 'Xếp lớp nhanh, thi vượt cấp, đề thi thử JLPT')}
+      ${row('#/dulieu', 'box', 'Dữ liệu', 'Bật / tắt nhóm gói, cập nhật dữ liệu')}
+      ${row('#/huongdan', 'help', 'Hướng dẫn học', 'Cho người mới, theo cấp, giấy tờ thuế')}
+      ${row('#/caidat', 'gear', 'Cài đặt', 'Cỡ chữ, màu nền, hiệu ứng, giọng đọc')}
+      ${cloudEnabled() ? row('#/taikhoan', 'user', 'Tài khoản', u ? 'Đồng bộ tiến độ, lộ trình đã mở' : 'Đăng nhập Google để lưu tiến độ') : ''}
+    </nav>`;
+}
+
 // ---- khung: thanh trên + điều hướng ----
 function chrome() {
-  $('#nav').innerHTML = NAV.map(([h, ic, t, , only]) => `<a href="${h}" class="${only === 'rail' ? 'rail-only' : ''}">${icon(ic)}<span>${t}</span></a>`).join('');
-  $('#topbar').innerHTML = `<a class="brand" href="#/"><span class="brand-mark" lang="ja">実</span><span>Tiếng Nhật Thực Chiến</span></a>
-    <div class="top-actions">${cloudEnabled() ? `<a class="icon-btn acct-btn" href="#/taikhoan" aria-label="Tài khoản">${icon('user')}</a>` : ''}<a class="icon-btn sync-badge" href="#/taikhoan" aria-label="Đồng bộ" hidden>${icon('sync')}</a><a class="icon-btn mob-only" href="#/caidat" aria-label="Cài đặt">${icon('gear')}</a></div>`;
+  $('#nav').innerHTML = NAV.map(([h, ic, t]) => `<a href="${h}">${icon(ic)}<span>${t}</span></a>`).join('');
+  // v73: nút quay lại nằm trên thanh trên (bên trái) thay cho nút ‹ nổi; tên trang hiện khi cuộn xuống
+  $('#topbar').innerHTML = `<button type="button" class="icon-btn tb-back" aria-label="Quay lại" hidden>${icon('back')}</button>
+    <a class="brand" href="#/"><span class="brand-mark" lang="ja">実</span><span class="brand-t">Tiếng Nhật Thực Chiến</span></a>
+    <span class="tb-title" aria-hidden="true"></span>
+    <div class="top-actions"><a class="icon-btn sync-badge" href="#/taikhoan" aria-label="Đồng bộ" hidden>${icon('sync')}</a></div>`;
+  $('#topbar .tb-back').onclick = () => goPrev(ctx);
 }
+function topbarRoute(h) {
+  const tb = $('#topbar'); if (!tb) return;
+  const top = TOPS.has(h);
+  tb.classList.toggle('is-sub', !top);
+  tb.querySelector('.tb-back').hidden = top;
+  tb.querySelector('.tb-title').textContent = top ? '' : plainName(pageName('#/' + h));
+}
+const plainName = t => String(t || '').replace(/\[[^\]]*\]/g, '').replace(/<[^>]+>/g, '');
 // v56: nút tài khoản trên thanh trên — đã đăng nhập thì hiện ảnh tài khoản Google
 async function acctBtn() {
   const a = $('.acct-btn'); if (!a) return;
@@ -520,7 +558,6 @@ async function init() {
   initMarks();
   initTapFx();
   chrome();
-  try { initBackFab(ctx); } catch (e) { console.warn('backfab', e); }
   initThemeColor();
   initFuriFade();
   // v32: thanh trên trong suốt; cuộn xuống thì thành kính mờ để chữ trang không đè tiêu đề

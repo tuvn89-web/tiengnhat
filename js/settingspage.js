@@ -65,6 +65,8 @@ export function renderSettings(view, ctx, tab) {
       <p class="muted small">Mỗi tháng một họa tiết (hoa anh đào, mưa, pháo hoa, lá phong, tuyết…), trời đổi theo giờ, ngày lễ Nhật và Việt Nam. Hiệu ứng nằm phía sau thẻ. Máy yếu hoặc muốn đỡ tốn pin thì giảm mật độ hoặc tắt bớt.</p>
       <fieldset><legend>Giao diện mùa</legend>${chips('season', [['auto', 'Theo tháng'], ['off', 'Tắt'], ...Array.from({ length: 12 }, (_, i) => [String(i + 1), `T${i + 1}`])], S.season, false)}</fieldset>
       <label class="check"><input type="checkbox" name="fxBg" ${S.fxBg !== false ? 'checked' : ''}> <span><b>Hiệu ứng nền</b> (hạt rơi, trời, mưa, sao băng…). Tắt thì màu và hoa văn theo mùa vẫn giữ.</span></label>
+      <fieldset><legend>Vùng hiệu ứng nền</legend>${chips('fxArea', [['top', 'Nhẹ — chỉ ở đầu trang'], ['full', 'Cả màn hình']], S.fxArea === 'full' ? 'full' : 'top', false)}
+        <p class="small muted">"Nhẹ": hạt rơi, trời và hoa văn chỉ hiện ở đầu trang rồi mờ dần, không chạy sau danh sách và bài làm — dễ đọc chữ hơn.</p></fieldset>
       <label class="check"><input type="checkbox" name="motion" ${S.motion ? 'checked' : ''}> Chuyển động mượt (trang trượt, bảng hiện từ nhỏ thành to, điểm đếm lên). Máy bật "giảm chuyển động" thì app tự tắt.</label>
       <fieldset><legend>Mật độ hạt</legend>${chips('fxDensity', [['low', 'Ít'], ['mid', 'Vừa'], ['high', 'Nhiều']], S.fxDensity, false)}</fieldset>
       <fieldset><legend>Tốc độ rơi</legend>${chips('fxSpeed', [['slow', 'Chậm'], ['mid', 'Vừa'], ['fast', 'Nhanh']], S.fxSpeed, false)}</fieldset>

@@ -45,25 +45,25 @@ export const GUIDES = [
     ['p', 'Chạm một từ trong bảng đó: nghĩa, loại từ, **thể đang dùng trong câu** (ví dụ 投[な]げられた = 投[な]げる · bị động · quá khứ), âm Hán Việt và **hàng chữ Hán** của từ. Chạm chữ trong hàng đó mở **thẻ chữ**: âm Hán Việt, cách đọc, bộ phận, câu lục bát giúp nhớ mặt chữ và các từ có chữ đó.'],
     ['p', 'Nút **‹** quay về bảng trước; ✕ hoặc vuốt xuống thì đóng hết. Đang làm câu hỏi thì chưa chạm được — trả lời xong mới xem.']] },
   { id: 'nhanh', g: 'Cho người mới', t: 'Học nhanh, nhớ lâu: các chế độ mới', b: [
-    ['ul', ['**Ôn nhanh 3 phút** (Trang chủ): ôn đúng 3 phút phần đến hạn, mục quá hạn lâu nhất hỏi trước. Hết giờ thì làm nốt câu đang dở rồi dừng; bấm "Thêm 3 phút" để làm tiếp. Mỗi câu được ghi vào lịch ôn ngay, nên phải bỏ dở cũng không mất gì. Hợp với giờ nghỉ giữa ca.',
+    ['ul', ['**Ôn nhanh 3 phút** (Hôm nay): ôn đúng 3 phút phần đến hạn, mục quá hạn lâu nhất hỏi trước. Hết giờ thì làm nốt câu đang dở rồi dừng; bấm "Thêm 3 phút" để làm tiếp. Mỗi câu được ghi vào lịch ôn ngay, nên phải bỏ dở cũng không mất gì. Hợp với giờ nghỉ giữa ca.',
       '**Học từ mới — đoán nghĩa trước**: với từ Hán, app hiện âm Hán Việt (冷凍[れいとう] = LÃNH ĐÔNG) để bạn đoán nghĩa, rồi mới hiện thẻ. Đoán trước (kể cả đoán sai) giúp nhớ lâu hơn; rèn thói quen này thì gặp từ lạ trên giấy tờ cũng đoán được.',
-      '**Đoán nghĩa từ Hán Việt** (Luyện tập): luyện riêng kỹ năng trên với từ chưa học hoặc đã học. Không đổi lịch ôn.',
-      '**Phân biệt từ dễ nhầm** (Luyện tập): các từ dễ nhầm (冷凍[れいとう] / 冷蔵[れいぞう] / 解凍[かいとう]) hoặc mẫu ngữ pháp gần nghĩa đặt cạnh nhau, rồi chọn đúng theo câu. Ở các bài ôn thường, chọn nhầm sang từ dễ nhầm thì app hiện bảng so sánh hai từ.',
-      '**Chữ Hán trông giống** (Luyện tập): một từ bị che một chữ, chọn đúng chữ giữa các chữ trông giống. Ở Ôn chữ Hán, chọn nhầm sang chữ trông giống thì app hiện bảng so sánh.',
+      '**Đoán nghĩa từ Hán Việt** (Luyện): luyện riêng kỹ năng trên với từ chưa học hoặc đã học. Không đổi lịch ôn.',
+      '**Phân biệt từ dễ nhầm** (Luyện): các từ dễ nhầm (冷凍[れいとう] / 冷蔵[れいぞう] / 解凍[かいとう]) hoặc mẫu ngữ pháp gần nghĩa đặt cạnh nhau, rồi chọn đúng theo câu. Ở các bài ôn thường, chọn nhầm sang từ dễ nhầm thì app hiện bảng so sánh hai từ.',
+      '**Chữ Hán trông giống** (Luyện): một từ bị che một chữ, chọn đúng chữ giữa các chữ trông giống. Ở Ôn chữ Hán, chọn nhầm sang chữ trông giống thì app hiện bảng so sánh.',
       '**Gia đình chữ**: thẻ chữ có mục "Gia đình chữ" — các chữ có chung bộ phận (青[あお] → 清[せい], 晴[は]れる, 精[せい], 請[せい], 静[しず]か). Danh sách Chữ Hán có nút "Theo gia đình chữ".']],
-    ['a', 'Mở Luyện tập', '#/luyen']] },
+    ['a', 'Mở Luyện', '#/luyen']] },
   { id: 'mua', g: 'Cho người mới', t: 'Giao diện mùa và hiệu ứng', b: [
     ['p', 'Mỗi tháng app có một họa tiết riêng theo mùa ở Nhật: tháng 4 hoa anh đào, tháng 6 mưa và cẩm tú cầu, tháng 8 pháo hoa và đom đóm, tháng 11 lá phong, tháng 12 tuyết… Trời đổi theo giờ của máy (bình minh, ngày, hoàng hôn, đêm có sao và trăng đúng ngày âm lịch). Ngày lễ Nhật và Việt Nam (Tết Nguyên Đán, Trung thu…) có trang trí riêng; đêm có mưa sao băng thì sao băng rơi nhiều.'],
     ['p', 'Thỉnh thoảng có máy bay bay qua để lại vệt khói, và hiếm hơn nữa là một hố đen hút các cánh hoa, chiếc lá ở gần.'],
     ['p', 'Vào **Cài đặt → tab Hiệu ứng** để chọn tháng, tắt giao diện mùa, chỉnh mật độ và tốc độ rơi, bật / tắt riêng từng hiệu ứng, cho mưa theo thời tiết thật ở thành phố của bạn, và bấm "Thử ngay" để xem từng hiệu ứng. Máy bật "giảm chuyển động" thì app tự tắt hiệu ứng.'],
-    ['p', 'Mọi chỉnh sửa hiệu ứng nằm ở một chỗ: **Cài đặt → tab Hiệu ứng** (trên điện thoại: nút hình mặt trời ở góc trên bên phải). Ở đó còn giữ cố định được **buổi** (bình minh, ngày, hoàng hôn, đêm), **ngày lễ** và **mưa** (cả mưa to có giông) — app **nhớ lại** mỗi lần mở; bấm "Về như thật" để trời và ngày lễ đổi theo thực tế.'],
-    ['p', 'Nút tròn **‹** ở góc dưới bên trái (mọi trang trừ Trang chủ) để quay lại màn hình trước, giống nút Back của điện thoại: đang làm bài thì app hỏi "Dừng lượt này?". Nút che chữ thì **giữ ngón tay 0,7 giây** (máy rung nhẹ) rồi kéo sang chỗ khác; app nhớ chỗ đó.'],
+    ['p', 'Mọi chỉnh sửa hiệu ứng nằm ở một chỗ: **Cài đặt → tab Hiệu ứng** (Tôi → Cài đặt). Ở đó còn giữ cố định được **buổi** (bình minh, ngày, hoàng hôn, đêm), **ngày lễ** và **mưa** (cả mưa to có giông) — app **nhớ lại** mỗi lần mở; bấm "Về như thật" để trời và ngày lễ đổi theo thực tế.'],
+    ['p', 'Thanh dưới có 5 mục: **Hôm nay** (việc của hôm nay), **Lộ trình** (các chặng và bài học), **Luyện** (các dạng bài), **Tra cứu** (từ, chữ Hán, ngữ pháp, giấy tờ, bài đọc) và **Tôi** (tiến độ, Dữ liệu, Cài đặt, Tài khoản). Nút **‹** ở góc trên bên trái (mọi trang trừ 5 trang đó) để quay lại màn hình trước, giống nút Back của điện thoại: đang làm bài thì app hỏi "Dừng lượt này?".'],
     ['p', '**Cài đặt → Giao diện → Phông chữ Nhật / Phông chữ Việt**: chọn kiểu chữ thường, viết tay, thư pháp, mềm mại. Phông ngoài tải lần đầu khi có mạng, sau đó dùng được khi không có mạng. Mới học chữ Hán thì nên để Gothic hoặc Viết tay chuẩn cho dễ nhận mặt chữ.'],
     ['a', 'Mở Cài đặt', '#/caidat/hieuung']] },
   { id: 'ngay', g: 'Cho người mới', t: 'Ôn mỗi ngày thế nào', b: [
     ['ul', ['1. **Ôn hỗn hợp** — làm hết phần đến hạn trước (từ, chữ Hán, ngữ pháp trộn chung).', '2. **Học từ mới** — 5 đến 20 từ tùy thời gian; đừng học quá sức, vì mỗi từ mới sẽ quay lại 5 lần trong 1 tháng.', '3. **Một mẫu ngữ pháp** — đọc bài, rồi bấm Luyện mẫu này.', '4. **Một bài luyện** — ghép câu, thể động từ, đếm số… để dùng được từ đã học.']],
     ['p', 'Nghỉ một ngày thì hôm sau phần đến hạn sẽ dồn lại. Không sao — cứ ôn hết phần dồn rồi mới học từ mới.'],
-    ['p', '**Kế hoạch hôm nay** trên Trang chủ tự xếp các việc này theo số phút bạn chọn ở màn Bắt đầu.'],
+    ['p', '**Việc hôm nay** trên trang Hôm nay tự xếp các việc này theo số phút bạn chọn ở màn Bắt đầu.'],
     ['a', 'Đổi số phút mỗi ngày', '#/batdau']] },
   { id: 'baihoc', g: 'Cho người mới', t: 'Một bài học: 7 bước, đọc vừa sức, nút Học lại', b: [
     ['p', 'Mỗi bài trong Lộ trình chia tab theo thứ tự nên học:'],
@@ -79,7 +79,7 @@ export const GUIDES = [
   { id: 'nghe', g: 'Cho người mới', t: 'Luyện nghe', b: [
     ['p', 'App đọc tiếng Nhật bằng giọng đọc có sẵn của máy. Vào **Cài đặt → tab Giọng đọc** để chọn giọng tiếng Nhật và tốc độ. Máy chưa có giọng tiếng Nhật thì cài thêm trong cài đặt ngôn ngữ của điện thoại.'],
     ['ul', ['Bấm biểu tượng loa ở mọi thẻ từ và câu ví dụ để nghe.', 'Trắc nghiệm có kiểu **Nghe → nghĩa**; ngữ pháp có **Nghe → chọn**.', 'Mẹo "nói đuổi": nghe một câu ví dụ, dừng, nói to lại đúng nhịp — mỗi ngày 5 câu.']],
-    ['p', '**Nghe 3 lượt** (trong mỗi bài hội thoại, bài đọc): lượt 1 chỉ nghe → câu hỏi ý chính; lượt 2 nghe và nhìn chữ có nghĩa; lượt 3 lại chỉ nghe, tốc độ thường. **Nghe khẩu ngữ rút gọn** (Luyện tập): câu nói nhanh kiểu 〜てる, 〜ちゃう, Kansai 〜へん.'],
+    ['p', '**Nghe 3 lượt** (trong mỗi bài hội thoại, bài đọc): lượt 1 chỉ nghe → câu hỏi ý chính; lượt 2 nghe và nhìn chữ có nghĩa; lượt 3 lại chỉ nghe, tốc độ thường. **Nghe khẩu ngữ rút gọn** (Luyện): câu nói nhanh kiểu 〜てる, 〜ちゃう, Kansai 〜へん.'],
     ['p', 'Bài **hội thoại, bài đọc** và **bài mở đầu** dài thì mặc định chỉ hiện 5 câu đầu: bấm **Xem cả bài** để đọc tiếp, **Thu gọn** để gấp lại. Ở **Nghe cả bài**, khi giọng đọc tới phần đang ẩn thì bài tự mở ra.'],
     ['a', 'Mở Cài đặt', '#/caidat/giongdoc']] },
   { id: 'dongbo', g: 'Cho người mới', t: 'Học trên nhiều máy', b: [

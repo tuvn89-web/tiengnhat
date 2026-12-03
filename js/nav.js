@@ -12,8 +12,13 @@ const norm = h => (h || '').replace(/^#\/?/, '');
 
 // [mẫu đường dẫn, tên trang (có thể có furigana), trang cha]
 const PAGES = [
-  [/^$/, () => 'Trang chủ', []],
-  [/^luyen$/, () => 'Luyện tập', []],
+  [/^$/, () => 'Hôm nay', []],
+  [/^luyen$/, () => 'Luyện', []],
+  // v73: hai trang gom mới của thanh dưới
+  [/^tracuu$/, () => 'Tra cứu', []],
+  [/^toi$/, () => 'Tôi', []],
+  [/^cacthe(\?.*)?$/, () => 'Các thể', ['tracuu']],
+  [/^cacthe\/y\/(\w+)$/, m => (globalThis.__ctTitle?.(m[1]) || 'Các thể'), ['cacthe']],
   [/^luyen\/cau$/, () => 'Ghép câu từ ví dụ', ['luyen']],
   [/^luyen\/ngphap$/, () => 'Ghép câu theo ngữ pháp', ['luyen']],
   [/^luyen\/the$/, () => 'Thể động từ trong câu', ['luyen']],
@@ -21,7 +26,7 @@ const PAGES = [
   [/^luyen\/dem$/, () => 'Đếm số', ['luyen']],
   [/^luyen\/chia\?g=(.+)$/, m => { const g = D.items.get(decodeURIComponent(m[1])); return 'Luyện thể · ' + (g ? g.pattern : ''); }, ['nguphap']],
   [/^luyen\/chia$/, () => 'Luyện thể', ['luyen']],
-  [/^luyen\/chuyenthe$/, () => 'Chuyển thể', ['luyen']],
+  [/^luyen\/chuyenthe(\?f=.+)?$/, () => 'Chuyển thể', ['luyen']],
   [/^hoc$/, () => 'Trắc nghiệm', ['luyen']],
   [/^ghep$/, () => 'Ghép 6 cặp', ['luyen']],
   [/^danhdau$/, () => 'Đã đánh dấu ★', ['luyen']],
@@ -34,28 +39,28 @@ const PAGES = [
   [/^luyen\/cungdau$/, () => 'Đánh từ cứng đầu', ['luyen']],
   [/^nhanh3$/, () => 'Ôn nhanh 3 phút', []],
   [/^nhaclai$/, () => 'Nhắc lại từ mới hôm nay', []],
-  [/^caidat(\/[a-z]+)?$/, () => 'Cài đặt', []],
-  [/^dulieu$/, () => 'Dữ liệu', []],
+  [/^caidat(\/[a-z]+)?$/, () => 'Cài đặt', ['toi']],
+  [/^dulieu$/, () => 'Dữ liệu', ['toi']],
   [/^on$/, () => 'Ôn từ đến hạn', []],
   [/^onchu$/, () => 'Ôn chữ Hán', []],
   [/^onngu$/, () => 'Ôn ngữ pháp', []],
-  [/^chuhan$/, () => 'Chữ Hán', []],
+  [/^chuhan$/, () => 'Chữ Hán', ['tracuu']],
   [/^chuhan\/on$/, () => 'Ôn chữ Hán', ['chuhan']],
-  [/^nguphap$/, () => 'Ngữ pháp', []],
+  [/^nguphap$/, () => 'Ngữ pháp', ['tracuu']],
   [/^nguphap\/luyen\?t=(\w+)$/, m => 'Luyện ngữ pháp · ' + (GT[m[1]] || ''), ['nguphap']],
   [/^nguphap\/luyen(\?g=.*)?$/, () => 'Luyện ngữ pháp', ['nguphap']],
   [/^nguphap\/thithu$/, () => 'Thi thử', ['nguphap']],
   [/^nguphap\/hieu\?g=.+$/, () => 'Hiểu: chọn nghĩa', ['nguphap']],
   [/^nguphap\/tron\?g=.+$/, () => 'Luyện trộn mẫu dễ nhầm', ['nguphap']],
   [/^nguphap\/(.+)$/, m => { const g = D.items.get(decodeURIComponent(m[1])); return g ? g.pattern : 'Mẫu ngữ pháp'; }, ['nguphap']],
-  [/^kho$/, () => 'Kho từ', []],
-  [/^trinhdo$/, () => 'Kiểm tra trình độ', []],
+  [/^kho$/, () => 'Kho từ', ['tracuu']],
+  [/^trinhdo$/, () => 'Kiểm tra trình độ', ['lotrinh']],
   [/^dich(\?on)?$/, () => 'Luyện dịch', ['luyen']],
   [/^lotrinh$/, () => 'Lộ trình', []],
   [/^kana$/, () => 'Chặng 0 — Kana', ['lotrinh']],
   [/^moi\?p=(.+)$/, m => { const p = D.packs.find(x => x.id === decodeURIComponent(m[1])); return 'Học gói ' + (p ? p.title : ''); }, ['lotrinh']],
   [/^chuhan\/moi$/, () => 'Chữ Hán mới', ['chuhan']],
-  [/^huongdan$/, () => 'Hướng dẫn học', []],
+  [/^huongdan$/, () => 'Hướng dẫn học', ['toi']],
   [/^bai\/([^/?]+)(\?b=\d)?$/, m => { const l = lessonName(decodeURIComponent(m[1])); return l || 'Bài học'; }, ['lotrinh']],
   [/^bai\/([^/?]+)\/(hoc|cau|kiemtra)$/, m => (lessonName(decodeURIComponent(m[1])) || 'Bài học') + { hoc: ' · từ mới', cau: ' · câu', kiemtra: ' · kiểm tra' }[m[2]], ['lotrinh']],
   [/^onbai\/(.+)$/, () => 'Ôn bài cũ', []],
@@ -64,9 +69,10 @@ const PAGES = [
   [/^hoclai\/([^/?]+)\/(kt|hoc)$/, m => (m[2] === 'kt' ? 'Kiểm tra nhanh' : 'Học lại các mục quên'), ['lotrinh']],
   [/^tonghop\/(.+)$/, () => 'Tình huống thật', ['lotrinh']],
   [/^noiduoc$/, () => 'Nói được gì', ['lotrinh']],
-  [/^doc$/, () => 'Hội thoại & bài đọc', ['luyen']],
+  [/^doc$/, () => 'Hội thoại & bài đọc', ['tracuu']],
+  [/^giayto$/, () => 'Giấy tờ', ['tracuu']],
   [/^doc\/([^/?]+)(\?m=\w+)?$/, m => D.items.get(decodeURIComponent(m[1]))?.title || 'Bài đọc', ['doc']],
-  [/^taikhoan(\?.*)?$/, () => 'Tài khoản', []],
+  [/^taikhoan(\?.*)?$/, () => 'Tài khoản', ['toi']],
   [/^quantri$/, () => 'Quản trị', ['taikhoan']],
   [/^quantri\/(ma|noidung|baosai|thongbao|thongke|nhatky|caidat)$/, () => 'Quản trị', ['quantri']],
   [/^quantri\/u\/.+$/, () => 'Người dùng', ['quantri']],
@@ -93,7 +99,7 @@ export function trail(hash) {
 }
 
 // Trang tự bắt đầu lượt học khi mở (từ Trang chủ…) → quay lại trang đã mở nó
-const AUTO = /^(moi|moi\/doan|luyen\/chuyenthe|on|onchu|onngu|onhon|nhanh3|nhaclai|chuhan\/moi|onbai\/.+)$/;
+const AUTO = /^(moi|moi\/doan|luyen\/chuyenthe(?:\?f=[\w:,]+)?|on|onchu|onngu|onhon|nhanh3|nhaclai|chuhan\/moi|onbai\/.+)$/;
 // tên bài học cho đường dẫn "← Về …" (lesson.js nạp sau nên đọc qua biến toàn cục)
 const lessonName = id => { const x = globalThis.__lessonById?.(id); return x ? `Bài ${x.n}: ${x.title}` : ''; };
 export function beginSession(ctx) {
@@ -167,7 +173,7 @@ export function resultNavHTML(ctx, { kind = 'practice' } = {}) {
       <button type="button" class="btn btn-ghost btn-block btn-back" data-nav="back">← Về ${rich(pageName(back))}</button>
       <div class="res-next" hidden></div>
       ${os.length ? `<p class="res-other-t">Dạng bài khác</p><div class="row-btns wrap res-other">${os.map(([h, l]) => `<a class="btn btn-ghost btn-sm" href="${esc(h)}" data-nav="go">${esc(l)}</a>`).join('')}</div>` : ''}
-      ${back !== '#/' ? '<a class="res-home" href="#/" data-nav="go">Về trang chủ</a>' : ''}
+      ${back !== '#/' ? '<a class="res-home" href="#/" data-nav="go">Về Hôm nay</a>' : ''}
     </div>`;
 }
 export function bindResultNav(view, ctx, { kind = 'practice' } = {}) {

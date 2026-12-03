@@ -1,8 +1,8 @@
 // Hướng dẫn & lộ trình (đợt 5a, Đ7): màn Bắt đầu · Lộ trình theo chặng · Kế hoạch hôm nay + dự báo.
-import { esc, rich, plain, DAY, startOfDay } from './util.js';
+import { esc, rich, plain, icon, DAY, startOfDay } from './util.js';
 import { recapState } from './dot6.js';
 import { D, LEVELS, setPrefs, actToday, saveLesson } from './data.js';
-import { levelLocked, lockCardHTML, lessonLocked } from './lock.js';
+import { levelLocked, lockCardHTML, lessonLocked, lockTagHTML } from './lock.js';
 import { cloudEnabled as cloudOn } from './cloud.js';
 import { status, stats, P, progVersion, dueDirs, overdueMs } from './srs.js';
 import { chips, bindChips, readChip } from './ui.js';
@@ -10,7 +10,7 @@ import { kvGet, kvSet } from './db.js';
 import { passedLevels, thresholds } from './level.js';
 import { kanaProgress, kanaDone } from './kana.js';
 import { mixedDue } from './practice.js';
-import { allLessons, lessonsOf, currentLesson, lessonCardHTML, lessonListHTML, lessonRowsOf, lessonState, dueReviews, reviewDue, isDone, STEPS, redoOf, needRelearn } from './lesson.js';
+import { allLessons, lessonsOf, lessonById, currentLesson, lessonCardHTML, lessonListHTML, lessonRowsOf, lessonRowHTML, lessonState, dueReviews, reviewDue, isDone, STEPS, redoOf, needRelearn } from './lesson.js';
 import { slotHTML, lazyDetails, bindLazy, fillSlots, appendChunks } from './lazy.js';
 
 export const GOALS = [['N5', 'N5'], ['N4', 'N4'], ['N3', 'N3 · 特定技能2号'], ['N2', 'N2'], ['N1', 'N1']];
@@ -143,83 +143,189 @@ export function stageInfo() {
   const cur = kanaDone() ? (st.find(x => !x.passed)?.L || 'N1') : 'kana';
   return { st, cur };
 }
-// v40: dựng từng phần — tiêu đề + chặng đang học (đủ một màn hình) hiện ngay; các chặng sau dựng dần (⟳ "Đang tải…");
-// "Danh sách N bài", "Theo gói dữ liệu" chỉ dựng khi mở, dài thì ghép từng mẻ. Trước v40 dựng cả ~4.300 phần tử một lần → khựng.
-export function renderRoadmap(view, ctx) {
+// v73: Lộ trình dạng tab chặng — mở ra là chặng đang học; trong chặng là danh sách bài (mỗi bài một dòng), lọc nhanh,
+// ô tìm bài (tên bài, từ, mẫu ngữ pháp) và "Mở gần đây". Gói dữ liệu của chặng gập ở cuối.
+const ssGet = k => { try { return sessionStorage.getItem(k); } catch { return null; } };
+const ssSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch { } };
+const FILTERS = [['all', 'Tất cả'], ['dang', 'Đang học'], ['xong', 'Đã xong'], ['on', 'Cần ôn']];
+function lessonFlag(x, cl) {
+  if (lessonLocked(x)) return { dang: false, xong: false, on: false };
+  const done = isDone(x), rd = redoOf(x);
+  const started = !done && (x === cl || !!rd || !!Object.keys(D.lessons[x.id]?.steps || {}).length);
+  return { dang: started, xong: done, on: done && (!!reviewDue(x) || needRelearn(x) > 0) };
+}
+// bài vừa mở trên máy này (lesson.js ghi khi mở trang bài)
+export function recentLessons() { try { return JSON.parse(localStorage.getItem('tn-recent') || '[]'); } catch { return []; } }
+// chỉ mục tìm bài: tên, mục tiêu, từ (chữ, cách đọc, nghĩa), mẫu ngữ pháp — dựng một lần cho mỗi bộ bài
+let _ix = null, _ixKey = '';
+const fold = t => String(t || '').normalize('NFKC').toLowerCase().replace(/[〜~～]/g, '');
+function searchIndex() {
+  const al = allLessons(), key = `${al.length}:${D.items.size}`;
+  if (_ix && _ixKey === key) return _ix;
+  _ix = al.map(x => {
+    const ws = x.words.map(id => D.items.get(id)).filter(Boolean), gs = x.grammar.map(id => D.items.get(id)).filter(Boolean);
+    return { x, t: fold(plain(x.title) + ' ' + plain(x.goal) + ' ' + (x.wtitle || '')),
+      w: ws.map(it => ({ it, h: fold(`${it.kanji || ''} ${it.kana || ''} ${plain(it.vi || '')}`) })),
+      g: gs.map(it => ({ it, h: fold(`${plain(it.pattern || '')} ${plain(it.meaning || '')}`) })) };
+  });
+  _ixKey = key;
+  return _ix;
+}
+function searchLessons(q) {
+  const f = fold(q).trim();
+  if (!f) return [];
+  const out = [];
+  for (const r of searchIndex()) {
+    let hit = '';
+    if (r.t.includes(f)) hit = '';
+    else {
+      const g = r.g.find(y => y.h.includes(f));
+      const w = !g && r.w.find(y => y.h.includes(f));
+      if (g) hit = `Mẫu: ${plain(g.it.pattern)}${g.it.meaning ? ' — ' + plain(g.it.meaning) : ''}`;
+      else if (w) hit = `Từ: ${w.it.kanji ? `${w.it.kanji} (${w.it.kana})` : w.it.kana} — ${plain(w.it.vi)}`;
+      else continue;
+    }
+    out.push({ x: r.x, hit });
+    if (out.length >= 60) break;
+  }
+  return out;
+}
+const foundRow = ({ x, hit }) => {
+  const done = !lessonLocked(x) && isDone(x);
+  return `<li class="ls${done ? ' is-done' : ''}"><a href="#/bai/${encodeURIComponent(x.id)}"><span class="ls-n">${done ? '✓' : x.n}</span>
+    <span class="ls-t"><b><span class="ls-lv">${esc(x.level)}</span> ${rich(x.title)}</b>${hit ? `<small ${/[ぁ-ん一-龯]/.test(hit) ? 'lang="ja"' : ''}>${esc(hit)}</small>` : ''}</span>
+    <span class="ls-p">${lessonLocked(x) ? lockTagHTML() : ''}</span></a></li>`;
+};
+
+export function renderRoadmap(view, ctx, pick) {
   const { st, cur } = stageInfo();
   const G = goal(), gi = LEVELS.indexOf(G), { lo } = thresholds();
-  const kp = kanaProgress();
-  const lazy = {};
-  const stage = (x, i) => {
-    const state = x.passed ? 'done' : x.L === cur ? 'cur' : 'next';
-    const dim = state === 'next' || i > gi;
-    const lessons = () => {
-      const ls = lessonsOf(x.L);
-      if (!ls.length) return '';
-      const nd = ls.filter(isDone).length, cl = currentLesson(x.L);
-      const sr = D.lessons['lv:' + x.L]?.redo, rc = sr && !sr.done ? ls.find(l => redoOf(l)) : null, nr = ls.filter(l => isDone(l) && needRelearn(l)).length;
-      lazy['ls-' + x.L] = body => {
-        const { list, row } = lessonRowsOf(x.L);
-        body.innerHTML = '<ol class="lessons"></ol>';
-        appendChunks(body.firstChild, list, row, { first: 12 });
-      };
-      return `<p class="sub-label">Bài học · xong ${nd}/${ls.length}${ls[0].auto ? ' <small class="muted">(app tự chia bài từ gói dữ liệu)</small>' : ''}</p>
-          ${rc ? `<p class="small lredo-s">↺ <b>Đang đi lại chặng ${esc(x.L)}</b> — xong ${ls.filter(l => (D.lessons[l.id]?.redo?.done || 0) >= sr.t).length}/${ls.length} bài.</p>${lessonCardHTML(rc)}` : ''}
-          ${state === 'cur' && cl && !rc ? lessonCardHTML(cl) : ''}
-          ${x.passed || nd >= 5 || nr ? `<div class="row-btns"><a class="btn btn-ghost btn-sm" href="#/hoclai/${esc(x.L)}">↺ Học lại chặng ${esc(x.L)}${nr ? ` · ${nr} bài cần học lại` : ''}</a></div>` : ''}
-          ${lazyDetails('ls-' + x.L, `Danh sách ${ls.length} bài`, { open: state === 'cur', label: 'Đang tải danh sách bài…' })}`;
-    };
-    const packs = () => {
-      if (!x.packs.length) return '';
-      lazy['pk-' + x.L] = body => {
-        const li = p => { const s = packStat(p); return `<li class="pack"><span class="pack-t"><b>${rich(p.title)}</b><span class="mini"><i style="width:${s.total ? (s.learned / s.total) * 100 : 0}%"></i></span><small class="muted">${{ vocab: 'Từ vựng', grammar: 'Ngữ pháp', kanji: 'Chữ Hán' }[p.type] || ''} · ${s.learned}/${s.total}</small></span>${packAction(p, s)}</li>`; };
-        body.innerHTML = '<ul class="packs"></ul>';
-        appendChunks(body.firstChild, x.packs, li, { first: 10 });
-      };
-      return lazyDetails('pk-' + x.L, `Theo gói dữ liệu · ${x.packs.length} gói`, { label: 'Đang tải các gói…' });
-    };
-    return `<section class="card stage stage-${state}${dim ? ' is-dim' : ''}" id="st-${x.L}">
-      <div class="stage-h"><h2 class="h2">Chặng ${esc(x.L)}${i > gi ? ' <small>(ngoài mục tiêu)</small>' : ''}</h2><span class="stage-b">${state === 'done' ? 'Đã qua' : state === 'cur' ? 'Đang học' : 'Sắp tới'}</span></div>
-      ${x.total ? `<div class="stack-bar" role="img" aria-label="Đã thuộc ${x.known}, đang học ${x.learned - x.known}, tổng ${x.total}"><i class="sb-known" style="width:${(x.known / x.total) * 100}%"></i><i class="sb-learning" style="width:${((x.learned - x.known) / x.total) * 100}%"></i></div>
-        <p class="small muted">${x.learned}/${x.total} mục đã học (${x.known} đã thuộc) · ${x.packs.length} gói</p>` : '<p class="small muted">Kho chưa có dữ liệu chặng này — sẽ có trong các đợt dữ liệu tới.</p>'}
-      ${levelLocked(x.L) ? lockCardHTML(x.L) : ''}
-      ${lessons()}
-      ${packs()}
-      ${x.total && !levelLocked(x.L) ? `<p class="small">${x.passed ? `Đã qua: Thi vượt cấp ${esc(x.L)} đạt từ ${lo}%.` : `Qua chặng khi <b>Thi vượt cấp ${esc(x.L)}</b> đạt từ ${lo}%.`} <button type="button" class="btn btn-ghost btn-sm" data-test="${esc(x.L)}">Thi vượt cấp ${esc(x.L)}</button></p>` : ''}
-    </section>`;
-  };
-  const kanaSec = `<section class="card stage ${kanaDone() ? 'stage-done' : 'stage-cur'}">
+  const TABS = [['kana', 'Kana'], ...LEVELS.map(L => [L, L])];
+  const tabState = k => (k === 'kana' ? (kanaDone() ? 'done' : 'cur') : st.find(x => x.L === k)?.passed ? 'done' : k === cur ? 'cur' : 'next');
+  let tab = pick && TABS.some(t => t[0] === pick) ? pick : ssGet('tn-rm-tab') || cur;
+  if (!TABS.some(t => t[0] === tab)) tab = cur;
+  let filter = ssGet('tn-rm-f') || 'all';
+  const recent = recentLessons().map(id => lessonById(id)).filter(Boolean).slice(0, 5);
+  view.innerHTML = `<h1 class="h1">Lộ trình</h1>
+    <p class="lv-goal">Mục tiêu <b>${esc(GOALS.find(g => g[0] === G)?.[1] || G)}</b> · ${mins()} phút/ngày <a class="btn btn-ghost btn-sm" href="#/batdau">Đổi</a></p>
+    <div class="rm-search">${icon('search')}<input type="search" class="rm-q" placeholder="Tìm bài: tên bài, từ (冷凍), mẫu (〜てしまう)" aria-label="Tìm bài" autocomplete="off" enterkeyhint="search"></div>
+    <div class="rm-found" hidden></div>
+    <div class="rm-main">
+      ${recent.length ? `<div class="rm-recent"><span class="rm-recent-t">Mở gần đây</span><div class="rm-recent-l">${recent.map(x => `<a class="chip" href="#/bai/${encodeURIComponent(x.id)}" title="${esc(plain(x.title))}">${esc(x.level)} · Bài ${x.n}</a>`).join('')}</div></div>` : ''}
+      <div class="rm-tabs" role="tablist" aria-label="Chặng">${TABS.map(([k, l]) => { const s = tabState(k); return `<button type="button" role="tab" class="rm-tab is-${s}" data-tab="${k}" aria-selected="${k === tab}">${esc(l)}${s === 'done' ? ' ✓' : ''}${levelLocked(k) ? icon('lock') : ''}</button>`; }).join('')}</div>
+      <div class="rm-stage"></div>
+    </div>
+    <p class="small muted"><a href="#/huongdan">Xem bài hướng dẫn học theo từng cấp</a>.</p>`;
+  const box = view.querySelector('.rm-stage');
+  const kanaHTML = () => {
+    const kp = kanaProgress();
+    return `<section class="card stage ${kanaDone() ? 'stage-done' : 'stage-cur'}">
       <div class="stage-h"><h2 class="h2">Chặng 0 — Kana</h2><span class="stage-b">${kanaDone() ? 'Đã qua' : 'Đang học'}</span></div>
       <table class="topics"><tbody>
         <tr><th scope="row">Hiragana</th><td><span class="mini"><i style="width:${(kp.h / kp.ht) * 100}%"></i></span></td><td class="num">${kp.h}/${kp.ht}</td></tr>
         <tr><th scope="row">Katakana</th><td><span class="mini"><i style="width:${(kp.k / kp.kt) * 100}%"></i></span></td><td class="num">${kp.k}/${kp.kt}</td></tr></tbody></table>
-      <p class="small">${D.prefs.kanaOK ? 'Đã đánh dấu: biết kana.' : 'Qua chặng khi thuộc 90% chữ cơ bản của hai bảng.'} <a class="btn btn-ghost btn-sm" href="#/kana">Mở bảng kana</a></p>
+      <p class="small">${D.prefs.kanaOK ? 'Đã đánh dấu: biết kana.' : 'Qua chặng khi thuộc 90% chữ cơ bản của hai bảng.'}</p>
+      <a class="btn btn-primary btn-block" href="#/kana">Mở bảng kana</a>
     </section>`;
-  // chặng đang học lên đầu, rồi các chặng tiếp theo; chặng đã qua xuống cuối.
-  // Chặng đầu tiên (đang học) dựng ngay; các chặng còn lại là chỗ trống điền dần.
-  const shown = st.map((x, i) => [x, i]);
-  const open = shown.filter(([x]) => !x.passed), done = shown.filter(([x]) => x.passed);
-  const slots = {};
-  const later = ([x, i]) => { slots['st-' + x.L] = () => stage(x, i); return slotHTML('st-' + x.L, `Đang tải chặng ${x.L}…`, 180); };
-  const top = (cur === 'kana' ? kanaSec : '') + open.map((xi, k) => (k === 0 ? stage(...xi) : later(xi))).join('');
-  const bottom = (cur !== 'kana' ? kanaSec : '') + done.map(later).join('');
-  slots.fc = () => { const fc = forecast(); return fc ? `<p class="note small">${fc}</p>` : ''; };
-  view.innerHTML = `<h1 class="h1">Lộ trình</h1>
-    <p class="lv-goal">Mục tiêu <b>${esc(GOALS.find(g => g[0] === G)?.[1] || G)}</b> · ${mins()} phút/ngày <a class="btn btn-ghost btn-sm" href="#/batdau">Đổi</a></p>
-    ${slotHTML('fc', 'Đang tính dự báo…', 44)}
-    <p class="small muted">Mỗi chặng chia thành bài học: từ mới, chữ Hán, ngữ pháp, luyện tập, đọc & hội thoại, kiểm tra cuối bài. Chặng đang học ở trên cùng, chặng đã qua ở cuối trang; bài và chặng sau vẫn mở được (không khóa).</p>
-    <div class="row-btns wrap"><a class="btn btn-ghost btn-sm" href="#/noiduoc">Nói được gì</a><a class="btn btn-ghost btn-sm" href="#/doc">Hội thoại & bài đọc</a>${cloudOn() ? '<a class="btn btn-ghost btn-sm" href="#/xephang">Bảng xếp hạng</a>' : ''}</div>
-    ${top}
-    ${bottom ? `<h2 class="h2 stage-sep">Chặng đã qua</h2>${bottom}` : ''}
-    <p class="small muted"><a href="#/huongdan">Xem bài hướng dẫn học theo từng cấp</a>.</p>`;
-  const go = bindLazy(view, lazy);
-  fillSlots(view, slots, { lazy: go });
-  view.addEventListener('click', async e => {
+  };
+  const stageHTML = L => {
+    const x = st.find(y => y.L === L), i = LEVELS.indexOf(L), state = tabState(L);
+    const ls = lessonsOf(L), nd = ls.filter(isDone).length, cl = currentLesson(L);
+    const sr = D.lessons['lv:' + L]?.redo, rc = sr && !sr.done ? ls.find(l => redoOf(l)) : null, nr = ls.filter(l => isDone(l) && needRelearn(l)).length;
+    const lk = levelLocked(L);
+    return `<section class="card stage stage-${state}">
+      <div class="stage-h"><h2 class="h2">Chặng ${esc(L)}${i > gi ? ' <small>(ngoài mục tiêu)</small>' : ''}</h2><span class="stage-b">${state === 'done' ? 'Đã qua' : state === 'cur' ? 'Đang học' : 'Sắp tới'}</span></div>
+      ${x?.total ? `<div class="stack-bar" role="img" aria-label="Đã thuộc ${x.known}, đang học ${x.learned - x.known}, tổng ${x.total}"><i class="sb-known" style="width:${(x.known / x.total) * 100}%"></i><i class="sb-learning" style="width:${((x.learned - x.known) / x.total) * 100}%"></i></div>
+        <p class="small muted">${ls.length ? `Xong ${nd}/${ls.length} bài · ` : ''}${x.learned}/${x.total} mục đã học (${x.known} đã thuộc)</p>` : '<p class="small muted">Kho chưa có dữ liệu chặng này.</p>'}
+      ${lk ? lockCardHTML(L, { compact: true }) : ''}
+      ${rc ? `<p class="small lredo-s">↺ <b>Đang đi lại chặng ${esc(L)}</b> — xong ${ls.filter(l => (D.lessons[l.id]?.redo?.done || 0) >= sr.t).length}/${ls.length} bài.</p>` : ''}
+      ${x?.total && !lk ? `<div class="row-btns wrap">${x.passed || nd >= 5 || nr ? `<a class="btn btn-ghost btn-sm" href="#/hoclai/${esc(L)}">↺ Học lại chặng${nr ? ` · ${nr} bài` : ''}</a>` : ''}<button type="button" class="btn btn-ghost btn-sm" data-test="${esc(L)}">Thi vượt cấp ${esc(L)}</button></div>
+        <p class="small muted">${x.passed ? `Đã qua: Thi vượt cấp ${esc(L)} đạt từ ${lo}%.` : `Qua chặng khi Thi vượt cấp ${esc(L)} đạt từ ${lo}%.`}</p>` : ''}
+    </section>
+    ${ls.length ? `<div class="chips rm-filter" role="group" aria-label="Lọc bài"></div><ol class="lessons rm-list"></ol><p class="small muted rm-empty" hidden></p>` : ''}
+    ${x?.packs.length ? lazyDetails('pk-' + L, `Theo gói dữ liệu · ${x.packs.length} gói`, { label: 'Đang tải các gói…' }) : ''}
+    ${L === cur ? slotHTML('fc', 'Đang tính dự báo…', 44) : ''}`;
+  };
+  let lazy = {};
+  const fillList = L => {
+    const ls = lessonsOf(L), cl = currentLesson(L);
+    if (!ls.length) return;
+    const fl = new Map(ls.map(x => [x, lessonFlag(x, cl)]));
+    const n = k => (k === 'all' ? ls.length : ls.filter(x => fl.get(x)[k]).length);
+    if (!FILTERS.some(f => f[0] === filter)) filter = 'all';
+    box.querySelector('.rm-filter').innerHTML = FILTERS.map(([k, l]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${k === filter}">${l} <small>${n(k)}</small></button>`).join('');
+    const list = filter === 'all' ? ls : ls.filter(x => fl.get(x)[filter]);
+    const ol = box.querySelector('.rm-list'), em = box.querySelector('.rm-empty');
+    ol.innerHTML = '';
+    em.hidden = !!list.length;
+    em.textContent = list.length ? '' : { dang: 'Không có bài nào đang học dở.', xong: 'Chưa xong bài nào.', on: 'Không có bài nào cần ôn — tốt lắm.' }[filter] || '';
+    const { row } = lessonRowsOf(L);
+    appendChunks(ol, list, filter === 'all' ? row : x => lessonRowHTML(x, cl), { first: 14 }).then(() => {
+      const c = ol.querySelector('.ls.is-cur');
+      if (c && filter === 'all' && L === cur && !ctx.rmScrolled) { ctx.rmScrolled = true; c.scrollIntoView({ block: 'center' }); }
+    });
+  };
+  const showTab = k => {
+    tab = k; ssSet('tn-rm-tab', k);
+    view.querySelectorAll('.rm-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === k)));
+    lazy = {};
+    if (k === 'kana') { box.innerHTML = kanaHTML(); return; }
+    box.innerHTML = stageHTML(k);
+    const x = st.find(y => y.L === k);
+    if (x?.packs.length) lazy['pk-' + k] = body => {
+      const li = p => { const s = packStat(p); return `<li class="pack"><span class="pack-t"><b>${rich(p.title)}</b><span class="mini"><i style="width:${s.total ? (s.learned / s.total) * 100 : 0}%"></i></span><small class="muted">${{ vocab: 'Từ vựng', grammar: 'Ngữ pháp', kanji: 'Chữ Hán' }[p.type] || ''} · ${s.learned}/${s.total}</small></span>${packAction(p, s)}</li>`; };
+      body.innerHTML = '<ul class="packs"></ul>';
+      appendChunks(body.firstChild, x.packs, li, { first: 10 });
+    };
+    const go = bindLazy(box, lazy);
+    fillSlots(box, { fc: () => { const fc = forecast(); return fc ? `<p class="note small">${fc}</p>` : ''; } }, { lazy: go });
+    fillList(k);
+  };
+  showTab(tab);
+  view.querySelector('.rm-tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b && b.dataset.tab !== tab) showTab(b.dataset.tab); });
+  box.addEventListener('click', async e => {
+    const f = e.target.closest('[data-f]');
+    if (f) { filter = f.dataset.f; ssSet('tn-rm-f', filter); fillList(tab); return; }
     const b = e.target.closest('[data-test]');
     if (!b) return;
     await kvSet('lvSetup', { ...(await kvGet('lvSetup', {})), level: b.dataset.test });
     ctx.go('#/trinhdo');
   });
+  // tìm bài
+  const q = view.querySelector('.rm-q'), found = view.querySelector('.rm-found'), main = view.querySelector('.rm-main');
+  let qt = 0;
+  q.addEventListener('input', () => {
+    clearTimeout(qt);
+    qt = setTimeout(() => {
+      const t = q.value.trim();
+      main.hidden = !!t; found.hidden = !t;
+      if (!t) { found.innerHTML = ''; return; }
+      const r = searchLessons(t);
+      found.innerHTML = `<p class="small muted">${r.length ? `${r.length >= 60 ? 'Hơn 60' : r.length} bài có “${esc(t)}”` : `Không thấy bài nào có “${esc(t)}”.`}</p>${r.length ? `<ol class="lessons">${r.map(foundRow).join('')}</ol>` : ''}`;
+    }, 180);
+  });
+}
+
+// v73: thẻ "Học tiếp" của trang Hôm nay — một nút lớn mở đúng chỗ đang dở
+export function heroHTML() {
+  const { cur } = stageInfo();
+  if (cur === 'kana') {
+    const kp = kanaProgress();
+    return `<section class="card hero"><p class="hero-k">Học tiếp · Chặng 0</p><p class="hero-t">Bảng chữ kana</p>
+      <p class="small muted">Hiragana ${kp.h}/${kp.ht} · Katakana ${kp.k}/${kp.kt}</p>
+      <a class="btn btn-primary btn-block" href="#/kana">Luyện kana</a></section>`;
+  }
+  const ls = lessonsOf(cur), sr = D.lessons['lv:' + cur]?.redo, rc = sr && !sr.done ? ls.find(l => redoOf(l)) : null;
+  const cl = rc || currentLesson(cur);
+  if (!cl) return ls.length ? `<section class="card hero"><p class="hero-k">Chặng ${esc(cur)}</p><p class="hero-t">Đã xong mọi bài của chặng</p>
+      <p class="small muted">Làm Thi vượt cấp ${esc(cur)} để qua chặng.</p><a class="btn btn-primary btn-block" href="#/lotrinh">Mở Lộ trình</a></section>` : '';
+  if (lessonLocked(cl)) return `<section class="card hero"><p class="hero-k">Bài tiếp theo · ${esc(cl.level)} · bài ${cl.n}/${cl.total}</p><p class="hero-t">${rich(cl.title)}</p>${lockCardHTML(cl.level, { compact: true })}</section>`;
+  const s = lessonState(cl), nx = s.next >= 0 ? s.next : STEPS.length - 1;
+  return `<section class="card hero"><p class="hero-k">${s.redo ? '↺ Đang đi lại' : 'Học tiếp'} · ${esc(cl.level)} · bài ${cl.n}/${cl.total}</p>
+    <p class="hero-t">${rich(cl.title)}</p>
+    <p class="small muted">Bước ${Math.min(s.nDone + 1, STEPS.length)}/${STEPS.length} · ${esc(STEPS[nx][1])}</p>
+    <div class="hero-bar" role="img" aria-label="Đã làm ${s.nDone}/${STEPS.length} bước"><i style="width:${(s.nDone / STEPS.length) * 100}%"></i></div>
+    <a class="btn btn-primary btn-block" href="#/bai/${encodeURIComponent(cl.id)}?b=${nx + 1}">${s.nDone ? 'Học tiếp' : 'Bắt đầu bài'}</a></section>`;
 }
 
 // ---------- Thẻ lộ trình trên Trang chủ: chặng đang học + 3 gói học tiếp ----------
@@ -324,7 +430,7 @@ export function planToday() {
   for (const l of dueReviews().slice(0, 2)) out.push({ done: false, label: `Ôn bài cũ: bài ${l.n} (${l.level})`, sub: `Lần ${reviewDue(l).k + 1}/4 · ${plain(l.title)}`, href: `#/onbai/${encodeURIComponent(l.id)}`, btn: 'Ôn' });
   // bài đang học: bước tiếp theo
   const cl = currentLesson(cur);
-  if (cl) { const s = lessonState(cl), nx = s.next >= 0 ? s.next : STEPS.length - 1, did = actToday('lesson'); out.push({ done: did > 0, label: `Bài ${cl.n}: ${plain(cl.title)}`, sub: `${s.nDone}/${STEPS.length} bước${did ? ` · hôm nay đã làm ${did} lượt` : ''} · tiếp: ${STEPS[nx][1]}`, href: `#/bai/${encodeURIComponent(cl.id)}?b=${nx + 1}`, btn: 'Học' }); }
+  if (cl) { const s = lessonState(cl), nx = s.next >= 0 ? s.next : STEPS.length - 1, did = actToday('lesson'); out.push({ kind: 'lesson', done: did > 0, label: `Bài ${cl.n}: ${plain(cl.title)}`, sub: `${s.nDone}/${STEPS.length} bước${did ? ` · hôm nay đã làm ${did} lượt` : ''} · tiếp: ${STEPS[nx][1]}`, href: `#/bai/${encodeURIComponent(cl.id)}?b=${nx + 1}`, btn: 'Học' }); }
   const hasNewV = D.vocab.some(it => status(it) === 'new');
   // v65: "Học N từ mới" luôn mở tab Từ mới của bài trong Lộ trình — bài đang học còn từ mới thì bài đó, hết thì bài kế tiếp còn từ mới
   const newIn = l => l.words.some(id => { const it = D.items.get(id); return it && status(it) === 'new'; });

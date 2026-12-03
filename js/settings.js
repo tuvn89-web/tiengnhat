@@ -35,6 +35,7 @@ export const DEFAULTS = {
   fxHol: '',          // v46: ngày lễ — '' (theo ngày thật) | mã ngày lễ (giữ cố định cảnh ngày lễ đó)
   fxCity: '',         // thành phố lấy thời tiết thật
   fxBurst: true,      // chùm hạt khi trả lời đúng, ở màn kết quả
+  fxArea: 'top',      // v73: hiệu ứng nền chỉ ở đầu trang (nhẹ) | 'full' cả màn hình
   // v53: đồng hồ lộ cơ nổi ở góc màn hình
   deviceName: '',
 };

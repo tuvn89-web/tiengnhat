@@ -15,7 +15,7 @@ import { formAt } from './inform.js';
 import { markBtnHTML } from './marks.js';
 import { status, setLearned } from './srs.js';
 import { openKanji } from './kanji.js';
-import { gramsForForm } from './formgram.js';
+import { gramsForForm, pageOfForm } from './formgram.js';
 import { FORMS, FORM_LEVEL } from './conj.js';
 import { AFORMS } from './adj.js';
 import { loadCT, ctGet, ctSentHTML, toggleCTRow } from './cauthe.js';
@@ -153,8 +153,10 @@ export function openFormGram(key, mark = '', origin = null, id = '', kana = '') 
     const o = ctGet(id, kana), box = document.querySelector(`.fg-ct[data-ctk="${CSS.escape(kana)}"]`);
     if (o && box) box.innerHTML = `<p class="sub-label">Câu ví dụ của <span lang="ja">${rich(mark)}</span></p>${ctSentHTML(o)}`;
   });
+  const pg = pageOfForm(key);
   return adopt(openSheet(`<h2 class="h2">Ngữ pháp dùng ${esc(name)}</h2>
     <p class="small muted">${mark ? `<span lang="ja">${rich(mark)}</span> · ` : ''}${gs.length} mẫu${key.startsWith('adj:') ? '' : ` · thể này học ở ${esc(FORM_LEVEL[key] || '')}`} — chạm một mẫu để mở bài</p>
+    ${pg ? `<p class="small"><a href="#/cacthe/y/${esc(pg)}">Xem trang thể này ở Các thể ›</a></p>` : ''}
     ${it && kana ? `<div class="fg-ct" data-ctk="${esc(kana)}"></div>` : ''}
     <ul class="xl">${gs.map(g => `<li class="xg"><button type="button" class="xw-b" data-gopen="${esc(g.id)}"><span class="xw-jp" lang="ja">${rich(g.pattern)}</span><span class="xw-vi">${rich(g.meaning || '')}<small class="muted"> · ${esc(g.level || '')}${status(g) === 'new' ? '' : ' · đã học'}</small></span></button></li>`).join('')}</ul>`, { label: `Ngữ pháp dùng ${name}` }));
 }

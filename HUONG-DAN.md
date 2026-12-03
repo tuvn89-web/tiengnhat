@@ -91,7 +91,7 @@ icons/                                    biểu tượng app
 
 ## 8. Các phần học (bản v8)
 
-Thanh dưới cùng (điện thoại) hoặc cột trái (máy tính): **Trang chủ · Luyện tập · Chữ Hán · Ngữ pháp · Kho từ**. Dữ liệu và Cài đặt ở góc trên.
+Thanh dưới cùng (điện thoại) hoặc cột trái (máy tính) — **từ v73**: **Hôm nay · Lộ trình · Luyện · Tra cứu · Tôi** (xem mục 82). Mô tả dưới đây là của bản v8, tên trang cũ: Trang chủ = Hôm nay, Luyện tập = Luyện; Chữ Hán, Ngữ pháp, Kho từ nay ở Tra cứu; Dữ liệu, Cài đặt ở Tôi.
 
 - **Trang chủ:** nút **Ôn hỗn hợp hôm nay** gom mọi thứ đến hạn ôn (từ, chữ Hán, mẫu ngữ pháp, thể động từ) vào một lượt; từng loại riêng vẫn có nút ở dưới. Nút học từ mới, **Chữ Hán hôm nay** kèm câu lục bát, bảng tiến độ.
 - **Học từ mới:** xem thẻ từng từ rồi bấm **Đã học** (sang từ tiếp, ôn lần đầu vào ngày mai), **Biết rồi** (từ đã biết, tính là thuộc) hoặc **Để sau**. Không kiểm tra ngay. Nút ← (hoặc vuốt sang phải) để lật lại thẻ trước. Cuối lượt có nút "Kiểm tra nhanh" nếu muốn — không ảnh hưởng lịch ôn. Không giới hạn số từ mỗi ngày.
@@ -1493,3 +1493,65 @@ Bài học → tab Từ mới → **Luyện từ đã tim → tab "Chuyển th�
 - 良[よ]い + 〜そう: 良[よ]さそう (trước đây ra 良[よ]そう — sai).
 
 **Tệp:** sửa `js/cauthe.js`, `js/conj.js`, `js/adj.js`, `js/util.js`, `sw.js`, `HUONG-DAN.md`. Kèm `noidung-khoa-v72.zip` (đưa lên qua trang Quản trị, không đưa lên kho).
+
+## 82. Bản v73 (03/12/2026): Thanh dưới 5 mục, trang Hôm nay gọn, Lộ trình dạng tab, nút quay lại trên thanh trên
+
+**Thanh dưới mới (máy tính: cột trái) — 5 mục theo việc cần làm**
+- **Hôm nay** · **Lộ trình** · **Luyện** · **Tra cứu** · **Tôi**.
+- **Tra cứu** gom: Từ vựng (Kho từ), Chữ Hán, Ngữ pháp, Giấy tờ, Hội thoại & bài đọc.
+- **Tôi** gom: tài khoản, tiến độ (chuyển từ Trang chủ sang), Bảng xếp hạng, Nói được gì, Kiểm tra trình độ, Dữ liệu, Hướng dẫn học, Cài đặt.
+
+**Trang Hôm nay (trước là Trang chủ) — khoảng một màn hình**
+- Thẻ **Học tiếp**: bài đang học, đang ở bước nào, một nút lớn mở đúng bước đó.
+- **Việc hôm nay**: tối đa 4 việc hiện sẵn (việc chưa xong lên trước), còn lại gập vào "Thêm … việc"; nút Ôn nhanh 3 phút.
+- **Chữ Hán hôm nay** thu thành một dòng, chạm để mở thẻ chữ.
+- Bỏ bảng tiến độ (sang Tôi) và 10 thẻ lối tắt (đã có trên thanh dưới).
+
+**Lộ trình**
+- **Tab chặng** ở trên: Kana · N5 · N4 · N3 · N2 · N1 (✓ chặng đã qua, ổ khóa chặng chưa mở). Mở ra là chặng đang học.
+- Trong chặng: thẻ tiến độ, nút Thi vượt cấp và Học lại chặng, rồi **danh sách bài, mỗi bài một dòng** (bài đang học tô nổi và tự cuộn tới).
+- **Lọc nhanh**: Tất cả · Đang học · Đã xong · **Cần ôn** (bài đến lịch ôn lại hoặc cần học lại), có số bài.
+- **Ô tìm bài**: gõ tên bài, một từ (冷凍) hoặc một mẫu (〜てしまう, gõ てしまう cũng được) → ra bài có chứa nó ở mọi chặng, kèm dòng cho biết khớp từ / mẫu nào. Chạm là mở bài.
+- **Mở gần đây**: 5 bài vừa mở trên máy này, ngay dưới ô tìm.
+- "Theo gói dữ liệu" gập ở cuối chặng.
+
+**Thanh trên**
+- Nút **‹ quay lại** nằm ở góc trên bên trái (mọi trang trừ 5 trang của thanh dưới) — thay cho nút tròn nổi ở góc dưới (không còn che chữ). Bấm như nút Back của điện thoại; đang làm bài thì app hỏi "Dừng lượt này?".
+- Cuộn xuống thì tên trang hiện trên thanh trên.
+- Bỏ nút tài khoản và nút cài đặt ở thanh trên (đã ở Tôi). Nút đồng bộ vẫn hiện khi đã đăng nhập.
+
+**Hiệu ứng nền nhẹ (mặc định)**
+- Hạt rơi, trời và hoa văn theo mùa chỉ hiện ở đầu trang rồi mờ dần, không chạy sau danh sách và bài làm.
+- Muốn như cũ: Tôi → Cài đặt → Hiệu ứng → **Vùng hiệu ứng nền: Cả màn hình**.
+
+**Tệp:** sửa `js/app.js`, `js/nav.js`, `js/roadmap.js`, `js/lesson.js`, `js/season.js`, `js/settings.js`, `js/settingspage.js`, `js/guides.js`, `js/level.js`, `js/admin.js`, `js/dot6.js`, `js/util.js`, `css/app.css`, `sw.js`, `HUONG-DAN.md`.
+
+## 83. Bản v74 (03/12/2026): Mục mới "Các thể" (Tra cứu → Các thể)
+
+**Hai cách xem**
+- **Theo loại từ**: Động từ · Tính từ い · Tính từ な · Danh từ · Kính ngữ.
+  - Động từ: thẻ "Nhận biết nhóm" (kèm 6 động từ đuôi る nhưng là nhóm 1: 帰[かえ]る, 入[はい]る, 切[き]る, 走[はし]る, 知[し]る, 要[い]る), chọn Nhóm 1 / 2 / 3, bảng thể て theo âm cuối cho nhóm 1.
+  - Chọn **từ mẫu**, hoặc **＋ Đổi từ**: gõ bất kỳ từ nào trong kho (chữ, cách đọc hoặc nghĩa); "Từ bạn đã học" hiện sẵn. Bảng tự chia lại.
+  - Bảng chia theo nhóm (lịch sự, thể thường, nhóm て, muốn, điều kiện, khả năng – bị động – sai khiến, mệnh lệnh – cấm, ghép đuôi; tính từ và danh từ có bảng riêng). Mỗi dòng: luật chia của đúng nhóm (く → かない, bỏ る + ない, する → しない…), kết quả có furigana, **phần đổi tô xanh**, **nghĩa tiếng Việt ngay dưới**, **dòng nói tắt** cạnh dạng chuẩn (〜てる, 〜ちゃう, 〜とく, 〜なきゃ, 来[こ]れる…).
+  - **Chấm tiến độ** trên từng dòng theo điểm từng thể: xanh lá = đã luyện tốt, đỏ = hay sai, rỗng = chưa luyện.
+  - **Chạm một dòng**: Luyện dạng này (mở Chuyển thể chỉ với đúng thể đó, dùng từ đã học), mở trang nghĩa, Nghe, câu ví dụ thật của chính từ đó (nếu có).
+  - Kính ngữ: ba mức nói, bảng 10 động từ đặc biệt (いらっしゃる, おっしゃる, 伺[うかが]う…), khuôn お〜になる / お〜する / ご〜.
+- **Theo ý nghĩa**: 17 nghĩa (Không, Đã, Lịch sự, Nối câu, Nếu, Trở nên, Trông có vẻ, Quá…, Muốn, Đang, Có thể, Bị / được, Bắt / cho làm, Rủ / định làm, Mệnh lệnh – cấm – phải, Lỡ – làm sẵn, Ghép đuôi). Mỗi nghĩa gom ví dụ ở mọi loại từ, có nghĩa dưới từng ví dụ.
+- **Trang riêng của từng nghĩa**: cách chia theo loại từ, thân mật – lịch sự, cách dùng, dễ nhầm, nghe ngoài đời, ngữ pháp liên quan, câu thật (từ đã học trước); nút Luyện nghĩa này, Nghe.
+- **Bóc tách dạng lạ**: gõ 食[た]べさせられなかった → 食[た]べる · sai khiến bị động · quá khứ phủ định → "đã không bị bắt ăn".
+- **Mọi khối thu gọn / mở rộng được**; nút Mở hết / Thu gọn hết. App nhớ khối nào đang mở.
+
+**Nghĩa dưới mỗi dạng — theo đúng loại từ**
+- Danh từ dùng nghĩa danh từ, động từ dùng nghĩa động từ: 料理[りょうり] (danh từ) → 料理[りょうり]じゃない = "không phải món ăn"; 料理[りょうり]する → 料理[りょうり]できる = "có thể nấu ăn". Danh từ không có dạng "có thể, bị, bắt…".
+- Tự động từ ở thể bị động ghi nghĩa "chịu thiệt": 帰[かえ]られる = "(ai đó) về làm mình phiền".
+
+**Lối vào khác**
+- Thẻ từ → bảng Chia thể / Các dạng: "Bảng chia đầy đủ ở Các thể ›". Chạm tên thể → bảng mẫu ngữ pháp có "Xem trang thể này ở Các thể ›".
+- Chuyển thể: sau khi trả lời có "Xem về thể này ›".
+
+**Sửa chia động từ một chữ Hán + する** (愛[あい]する, 適[てき]する, 達[たっ]する, 罰[ばっ]する…)
+- 愛[あい]する: 愛[あい]さない, 愛[あい]せる (trước đây ra 愛[あい]しない, 愛[あい]できる — sai), 愛[あい]そう, 愛[あい]せ.
+- 適[てき]する: 適[てき]さない; không có thể khả năng, bị động, mệnh lệnh.
+- Các động từ một chữ Hán khác: không ra dạng "…できる" (sai); thể khả năng nói "…することができる".
+
+**Tệp:** thêm `js/tracthe.js`, `data/cacthe.json`; sửa `js/app.js`, `js/nav.js`, `js/conj.js`, `js/formgram.js`, `js/heart.js`, `js/tap.js`, `js/wordx.js`, `js/util.js`, `css/app.css`, `sw.js`, `HUONG-DAN.md`.

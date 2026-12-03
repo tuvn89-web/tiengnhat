@@ -87,6 +87,8 @@ function mBadge(it, kana) {
   if (isMastered(r)) return `<small class="ctab-m is-ok" title="Thuộc nhuần nhuyễn ở Chuyển thể — kiểm tra lại ${fmtDay(r.due)}">✓ nhuần nhuyễn</small>`;
   return `<small class="ctab-m" title="Chuyển thể: đúng đủ ${MASTER} lần là thuộc nhuần nhuyễn">${r.m ? 'kiểm tra lại' : `${r.s}/${MASTER}`}</small>`;
 }
+// v74: mở bảng chia đầy đủ của từ này ở Tra cứu → Các thể (luật chia, nghĩa từng dạng, nói tắt, luyện từng dạng)
+const ctLink = it => `<p class="small"><a href="#/cacthe?w=${encodeURIComponent(it.id)}">Bảng chia đầy đủ ở Các thể ›</a></p>`;
 function conjTableHTML(it) {
   const v = verbInfo(it);
   if (!v) return '';
@@ -99,7 +101,7 @@ function conjTableHTML(it) {
   const fs = Object.keys(FORMS).filter(f => hasForm(v, f));
   const a = fs.filter(f => learned.has(f)), b = fs.filter(f => !learned.has(f));
   return `<h3 class="h3">Chia thể <small class="muted">(app tự chia)</small></h3>
-    <table class="ctab"><tbody>${a.map(row).join('')}</tbody></table>
+    ${ctLink(it)}<table class="ctab"><tbody>${a.map(row).join('')}</tbody></table>
     ${b.length ? `<details class="ctab-more"><summary>Các thể chưa đánh dấu đã học (${b.length})</summary><table class="ctab ctab-dim"><tbody>${b.map(row).join('')}</tbody></table>
       <p class="muted small">Đánh dấu thể đã học ở Luyện tập → Thể động từ trong câu.</p></details>` : ''}`;
 }
@@ -128,7 +130,7 @@ function adjTableHTML(it) {
     const k = c ? reading(c.mark) : '';
     return c ? `<tr><th scope="row">${fHead('adj:' + f, AFORMS[f], '', c.mark, it.id, k)}</th><td lang="ja" data-ctcell data-ctw="${esc(it.id)}" data-ctk="${esc(k)}">${rich(c.mark)}${c.pol && c.pol !== c.mark ? `<small class="pol">${rich(c.pol)}</small>` : ''}${mBadge(it, k)}${ctBtnHTML(it.id, k)}</td><td>${esc(adjVi(f, it.vi))}</td></tr>` : '';
   }).join('');
-  return `<h3 class="h3">Các dạng <small class="muted">(app tự chia)</small></h3><table class="ctab"><tbody>${rows}</tbody></table>`;
+  return `<h3 class="h3">Các dạng <small class="muted">(app tự chia)</small></h3>${ctLink(it)}<table class="ctab"><tbody>${rows}</tbody></table>`;
 }
 
 // ---------- trợ số từ ----------

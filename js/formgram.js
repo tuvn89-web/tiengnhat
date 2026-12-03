@@ -53,3 +53,28 @@ function index() {
 // key: mã thể động từ (ta, ikou…) hoặc 'adj:<mã>'
 const norm = k => (k.startsWith('adj:') ? ADJ[k.slice(4)] || '' : k);
 export const gramsForForm = k => index().get(norm(k)) || [];
+
+// v74: thể → trang nghĩa ở Tra cứu → Các thể (#/cacthe/y/<mã>)
+const F2P = {
+  khong: ['nai', 'masen', 'nakatta', 'adj:nai', 'adj:nakatta', 'n:janai', 'n:janakatta'],
+  da: ['ta', 'mashita', 'adj:ta', 'n:datta', 'n:deshita'],
+  lichsu: ['masu', 'adj:desu', 'n:desu'],
+  noicau: ['te', 'adj:te', 'n:de'],
+  neu: ['ba', 'tara', 'nakereba', 'adj:ba', 'n:nara'],
+  tronen: ['adj:naru', 'n:naru'],
+  cove: ['sou', 'adj:sou'],
+  qua: ['sugiru', 'adj:sugi'],
+  muon: ['tai'],
+  dang: ['teiru', 'teru'],
+  cothe: ['kano'],
+  bi: ['ukemi'],
+  batlam: ['shieki', 'shiekiukemi', 'sasete', 'shiekiS'],
+  ychi: ['ikou'],
+  menhlenh: ['meirei', 'kinshi', 'tewa', 'chadame', 'nakya'],
+  losan: ['teshimau', 'chau', 'teoku', 'toku'],
+  ghep: ['nagara', 'yasui', 'nikui', 'kata', 'tari', 'zu', 'adj:sa', 'adj:mi', 'adj:adv', 'adj:suru'],
+};
+const P_OF = {};
+for (const [p, fs] of Object.entries(F2P)) for (const f of fs) P_OF[f] = p;
+export const pageOfForm = k => P_OF[k] || '';
+export const formsOfPage = p => F2P[p] || [];

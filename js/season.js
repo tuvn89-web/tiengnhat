@@ -291,6 +291,7 @@ function refresh({ requality = false } = {}) {
   st.shower = OV.shower ?? (S.fxMeteor ? showerOf(d) : '');
   st.wind = S.fxWind ? ({ 3: 10, 4: 12, 10: 14, 11: 16, 12: 8 }[st.month] || 6) : 0;
   document.documentElement.classList.toggle('calm', !motionOK());
+  document.documentElement.dataset.fxarea = S.fxArea === 'full' ? 'full' : 'top'; // v73
   applyTheme();
   drv?.config(fxS(), env(), { requality });
   if (cv) cv.hidden = !wantRun();

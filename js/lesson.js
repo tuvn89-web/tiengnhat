@@ -250,9 +250,14 @@ export async function stopRedo(x) {
 }
 
 // ---------- trang bài học ----------
+// v73: 5 bài vừa mở (Lộ trình → "Mở gần đây"), lưu trên máy này
+function noteRecent(id) {
+  try { const r = JSON.parse(localStorage.getItem('tn-recent') || '[]').filter(x => x !== id); r.unshift(id); localStorage.setItem('tn-recent', JSON.stringify(r.slice(0, 6))); } catch { }
+}
 export function renderLesson(view, ctx, id, openStep) {
   const x = lessonById(id);
   if (!x) { view.innerHTML = emptyState('Không có bài này (có thể gói dữ liệu đã đổi).', '<a class="btn btn-ghost" href="#/lotrinh">Về Lộ trình</a>'); return; }
+  noteRecent(x.id);
   const s = lessonState(x), p = s.p;
   const list = lessonsOf(x.level), prev = list[x.n - 2], next = list[x.n];
   const rel = relatedWords(x);

@@ -184,7 +184,7 @@ export async function renderLevelHub(view, ctx) {
       <p class="small muted">Mục đã thuộc mà làm sai chỉ chuyển sang đang học, không bao giờ về chưa học. App hiện bảng tóm tắt và chỉ đổi khi bấm Áp dụng.</p>
       <fieldset><legend>Ngưỡng "đã thuộc cả cấp"</legend>${chips('hi', [80, 85, 90].map(n => [String(n), n + '%']), String(hi), false)}</fieldset>
       <fieldset><legend>Ngưỡng đạt</legend>${chips('lo', [60, 70, 75].map(n => [String(n), n + '%']), String(lo), false)}</fieldset>
-      <label class="check"><input type="checkbox" data-act="remind" ${D.prefs.lvRemind === false ? '' : 'checked'}> Nhắc kiểm tra lại mỗi 2 tuần (trên Trang chủ)</label>
+      <label class="check"><input type="checkbox" data-act="remind" ${D.prefs.lvRemind === false ? '' : 'checked'}> Nhắc kiểm tra lại mỗi 2 tuần (trên trang Hôm nay)</label>
     </details>`;
   const f = view;
   const upd = async name => {

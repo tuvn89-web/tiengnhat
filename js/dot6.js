@@ -208,7 +208,7 @@ export function recapState() {
 }
 export function runRecap(view, ctx) {
   const { ready } = recapState();
-  if (!ready.length) { view.innerHTML = emptyState('Chưa có từ nào cần nhắc lại. Từ học hôm nay được nhắc lại sau ít nhất 4 giờ.', '<a class="btn btn-primary" href="#/">Về trang chủ</a>'); return; }
+  if (!ready.length) { view.innerHTML = emptyState('Chưa có từ nào cần nhắc lại. Từ học hôm nay được nhắc lại sau ít nhất 4 giờ.', '<a class="btn btn-primary" href="#/">Về Hôm nay</a>'); return; }
   runQuiz(view, shuffle(ready).map((it, i) => ({ it, dir: i % 2 ? 'vj' : 'jv' })), { dir: 'mix', script: S.script, source: 'recap', noReview: true, again: () => ctx.go('#/nhaclai', true),
     onFinish: ({ answered }) => {
       if (!answered) return;

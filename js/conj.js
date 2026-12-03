@@ -114,6 +114,16 @@ const NO_FORMS = {
   できる: ['kano', 'ukemi', 'shieki', 'shiekiukemi', 'meirei', 'kinshi', 'yasui', 'nikui', 'kata', 'teoku', 'toku', 'sasete', 'shiekiS'],
   いる: [], // いる (có, ở) chia bình thường
 };
+// v74: động từ một chữ Hán + する — đuôi riêng (ov) và thể không dùng (na). Mặc định: không có thể khả năng ("…できる" sai),
+// không sai khiến; nói "…することができる" thay cho khả năng.
+const ICHIJI_NA = ['kano', 'shieki', 'shiekiukemi', 'sasete'];
+const ICHI_RARE = ['meirei', 'kinshi', 'ikou', 'tai', 'yasui', 'nikui', 'sugiru', 'teoku', 'toku', 'tewa', 'chadame', 'nakya', 'chau', 'teshimau', 'sasete'];
+const ICHIJI = {
+  あい: { ov: { nai: 'さない', nakatta: 'さなかった', kano: 'せる', ikou: 'そう', meirei: 'せ' }, na: [] }, // 愛す: 愛さない, 愛せる, 愛そう
+  てき: { ov: { nai: 'さない', nakatta: 'さなかった' }, na: [...ICHIJI_NA, 'ukemi', ...ICHI_RARE, 'zu'] }, // 適さない; 適している
+  ゆう: { na: [...ICHIJI_NA, 'ukemi', ...ICHI_RARE] }, // 有する (văn viết): 有しない, 有している
+  あたい: { na: [...ICHIJI_NA, 'ukemi', ...ICHI_RARE, 'teiru', 'nagara', 'sou'] }, // 値する, 値しない
+};
 // Động từ kính ngữ: thân thể ます là い (いらっしゃいます), mệnh lệnh là い (いらっしゃい)
 const HONORIFIC = ['いらっしゃる', 'くださる', 'なさる', 'おっしゃる', 'ござる'];
 const HON_NO = ['sugiru', 'yasui', 'nikui', 'kata', 'zu', 'chau', 'teoku', 'toku', 'teru', 'nakya', 'tewa', 'chadame', 'sasete', 'shiekiS'];
@@ -131,7 +141,10 @@ export function verbInfo(it) {
     if (kana === 'くる') return { group: 'kuru', dict: it.kf || (it.kanji ? '来[く]る' : 'くる'), dictKana: 'くる', kanji: !!it.kanji, na: ['shiekiS'] };
     if (/する$/.test(kana)) { // 勉強する ghi dạng v3
       const base = (it.kf || it.kanji || kana).replace(/する$/, '');
-      return { group: 'suru', base, baseKana: kana.replace(/する$/, ''), dict: base + 'する', dictKana: kana, na: ['kata', 'shiekiS'] };
+      const bk = kana.replace(/する$/, ''), one = it.kanji && /^[一-龯]する$/.test(it.kanji);
+      // v74: động từ một chữ Hán + する (愛する, 適する, 達する…) không chia hệt danh từ + する: 愛せる (không phải 愛できる), 適さない
+      if (one) { const o = ICHIJI[bk] || {}; return { group: 'suru', base, baseKana: bk, dict: base + 'する', dictKana: kana, na: [...new Set([...(o.na || ICHIJI_NA), 'kata', 'shiekiS'])], ichi: o.ov || {} }; }
+      return { group: 'suru', base, baseKana: bk, dict: base + 'する', dictKana: kana, na: ['kata', 'shiekiS'] };
     }
     return null;
   }
@@ -191,7 +204,7 @@ export function conjugate(it, form) {
   const v = typeof it.group === 'string' ? it : verbInfo(it);
   if (!v || !FORMS[form] || !hasForm(v, form)) return null;
   if (EXT[form]) return conjExt(v, form);
-  if (v.group === 'suru') return { mark: v.base + SURU[form], kana: v.baseKana + SURU[form] };
+  if (v.group === 'suru') { const e = v.ichi?.[form] || SURU[form]; return { mark: v.base + e, kana: v.baseKana + e }; }
   if (v.group === 'kuru') {
     const r = KURU_R[form], e = KURU_E[form];
     return v.kanji ? { mark: `来[${r}]` + e, kana: r + e } : { mark: r + e, kana: r + e };

@@ -434,7 +434,7 @@ export async function renderAdminNotice(view) {
   const box = await guard(view); if (!box) return;
   let n = null; try { n = await A.notice(); } catch { }
   box.innerHTML = tabsHTML('thongbao') + `<section class="card"><h2 class="h2">Thông báo chung</h2>
-    <p class="small muted">Hiện ở đầu Trang chủ của mọi người (cả người chưa đăng nhập) khi mở app có mạng. Mỗi người bấm "Đã đọc" thì thôi hiện thông báo đó.</p>
+    <p class="small muted">Hiện ở đầu trang Hôm nay của mọi người (cả người chưa đăng nhập) khi mở app có mạng. Mỗi người bấm "Đã đọc" thì thôi hiện thông báo đó.</p>
     ${n ? `<div class="note small"><b>Đang hiện</b> (đăng ${dmy(n.t)})<br>${esc(n.text).replace(/\n/g, '<br>')}</div>` : '<p class="small">Đang không có thông báo.</p>'}
     <textarea class="input" name="text" rows="4" maxlength="600" placeholder="Ví dụ: Bản mới có thêm bài N2. Mở app khi có mạng để tải.">${esc(n?.text || '')}</textarea>
     <div class="row-btns"><button type="button" class="btn btn-primary" data-act="post">Đăng thông báo</button>${n ? '<button type="button" class="btn btn-ghost btn-danger" data-act="del">Gỡ thông báo</button>' : ''}</div></section>`;

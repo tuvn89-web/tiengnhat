@@ -19,6 +19,7 @@ import { kvGet } from './db.js';
 import { FORMS, FORM_LEVEL, BASE_FORMS, verbInfo, conjugate, formVi, wrongForms, ruleText, shortVi, verbVi } from './conj.js';
 import { AFORMS, adjInfo, adjConj, adjVi, adjWrong } from './adj.js';
 import { recForm } from './fstat.js';
+import { pageOfForm } from './formgram.js';
 import { D, setPrefs } from './data.js';
 import { loadCT, ctGate, ctGet, ctFrame, ctSitu } from './cauthe.js';
 import { S } from './settings.js';
@@ -173,7 +174,7 @@ export const formWeight = r => (!r ? 1.2 : Math.max(0.3, 1 + Math.min(5, r.w || 
 // v69: formOnly = mở từ Luyện tập → "Chuyển thể" (không có tim, chỉ có chế độ chuyển thể; mặc định lấy từ đã học)
 const SRCS = [['tim', 'Từ đã tim'], ['hoc', 'Từ đã học'], ['sao', 'Đã đánh dấu ★'], ['sai', 'Hay sai']];
 const ROUND = 180; // giây — một lượt chuyển thể (như Ôn nhanh 3 phút)
-export function runHeart(view, ctx, items, pool, { onDone, formOnly = false } = {}) {
+export function runHeart(view, ctx, items, pool, { onDone, formOnly = false, only = null } = {}) {
   const st = { mode: formOnly ? 'form' : 'match', dir: 'mix', sel: new Set(DEF_SEL), tails: new Set(DEF_TAILS), src: new Set([items.length ? 'tim' : 'hoc']), quiet: false, inclM: false,
     ftab: 'N5', fopen: false, round: 0, ok: 0, n: 0, promoted: new Set(), queue: [], lock: false, last: {}, curIt: null, curKana: '', qid: 0,
     t0: 0, expired: false, res: [], newM: 0, retry: null };
@@ -589,6 +590,7 @@ export function runHeart(view, ctx, items, pool, { onDone, formOnly = false } = 
       ${c.steps ? `<p class="small hrt-steps">Cách chia: <span lang="ja">${c.steps.map(m => rubyHTML(m)).join(' → ')}</span></p>` : ''}
       ${!ok && chosen ? `<p class="small">Bạn chọn <b lang="ja">${jpOf(chosen)}</b>: ${esc(chosen.vi)}.</p>` : !ok && (dir === 'vj' || dir === 'dien') ? '<p class="small">Phương án bạn chọn là lỗi chia hay gặp.</p>' : ''}
       ${rule ? `<p class="small muted">${esc(rule)}</p>` : ''}
+      ${pageOfForm(c.fs[0]) ? `<p class="small"><a href="#/cacthe/y/${pageOfForm(c.fs[0])}">Xem về thể này ›</a></p>` : ''}
       <p class="small hrt-m${m.newly || m.kept ? ' is-ok' : ''}">${esc(mline)}</p>
       <details class="hrt-vd" open><summary>Câu ví dụ</summary><ul class="hrt-vdl"><li class="small muted">Đang tìm câu ví dụ…</li></ul></details>`;
     bindSay(after);
@@ -660,7 +662,9 @@ export function runHeart(view, ctx, items, pool, { onDone, formOnly = false } = 
     st.quiet = !!h.q; st.inclM = !!h.im;
   };
   // v71: chờ tải câu theo dạng (nhanh — đã có trong máy sau lần đầu) trước câu chuyển thể đầu tiên; lỗi / không mạng thì hỏi như cũ
-  const start = () => { const go = () => { if (st.mode === 'form') startRound(); next(); }; if (st.mode === 'form') loadCT().finally(go); else { go(); loadCT(); } };
+  // v74: mở từ Các thể (chạm một dạng → "Luyện dạng này"): chỉ hỏi đúng thể đó, nguyên dạng; không đổi lựa chọn đã lưu
+  const onlySel = () => { const o = (only || []).filter(k => formLevel(k)); if (o.length) { st.sel = new Set(o); st.tails = new Set(['']); } };
+  const start = () => { onlySel(); const go = () => { if (st.mode === 'form') startRound(); next(); }; if (st.mode === 'form') loadCT().finally(go); else { go(); loadCT(); } };
   if (D.prefs.hrt) { useSel(D.prefs.hrt.f, D.prefs.hrt.t, D.prefs.hrt); start(); }
   else Promise.all([kvGet('hrtForms', null), kvGet('hrtTails', null)]).then(([v, t]) => {
     if (Array.isArray(v) || Array.isArray(t)) { useSel(v, t); saveSel(); }
