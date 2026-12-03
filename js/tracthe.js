@@ -62,6 +62,12 @@ function learnedOf(wt, vg, n = 10) {
   for (const it of D.vocab) if (status(it) !== 'new' && posOK(it, wt, wt === 'v' ? vg : null)) out.push(it);
   return out.sort((a, b) => (P.get(b.id)?.first || 0) - (P.get(a.id)?.first || 0)).slice(0, n);
 }
+// đặt một từ vào đúng loại / nhóm của nó (dùng cho ?w= và khi chọn từ khác loại trong "Đổi từ")
+function placeW(st, it) {
+  const wt = verbInfo(it) ? 'v' : it.pos === 'adj-i' ? 'i' : it.pos === 'adj-na' ? 'na' : 'n';
+  st.wt = wt; if (wt === 'v') st.vg = GOF[verbInfo(it).group];
+  st.w[wt === 'v' ? st.vg : wt] = it.id;
+}
 function searchW(q, wt, vg) {
   const f = String(q || '').normalize('NFKC').trim().toLowerCase();
   if (!f) return [];
@@ -72,6 +78,15 @@ function searchW(q, wt, vg) {
   }
   return out.sort((a, b) => (status(a) === 'new') - (status(b) === 'new') || (a.kana || '').length - (b.kana || '').length).slice(0, 12);
 }
+const anyOK = it => posOK(it, 'v') || posOK(it, 'i') || posOK(it, 'na') || posOK(it, 'n');
+function searchAll(q) {
+  const f = String(q || '').normalize('NFKC').trim().toLowerCase();
+  if (!f) return [];
+  const out = [];
+  for (const it of D.vocab) if (anyOK(it) && ((it.kanji || '').includes(f) || (it.kana || '').includes(f) || String(it.vi || '').toLowerCase().includes(f))) out.push(it);
+  return out.sort((a, b) => (status(a) === 'new') - (status(b) === 'new') || (a.kana || '').length - (b.kana || '').length).slice(0, 12);
+}
+const otherLabel = it => { const v = verbInfo(it); return v ? { g1: 'Nhóm 1', g2: 'Nhóm 2', g3: 'Nhóm 3' }[GOF[v.group]] : it.pos === 'adj-i' ? 'Tính từ い' : it.pos === 'adj-na' ? 'Tính từ な' : 'Danh từ'; };
 
 // ---------- nghĩa ----------
 const PAREN = /\s*[（(][^()（）]*[)）]\s*/g;
@@ -115,7 +130,7 @@ const GLA = {
 function glossA(it, k, type) {
   const ov = DATA?.gl?.[it.id]?.['adj:' + k];
   if (ov) return ov;
-  const a = shortVi(it.vi);
+  const a = DATA?.gl?.[it.id]?.a || shortVi(it.vi); // gl.a: nghĩa gốc dùng để ghép (vd. 高い → đắt)
   if (/^không\s/.test(a) && /^(nai|nakatta)/.test(k)) return (k.startsWith('nai') ? 'không phải là ' : '(lúc đó) không phải là ') + a;
   return (GLA[k] || '{a}').replaceAll('{a}', a).replaceAll('{A}', type === 'na' ? 'một cách ' + a : a + ' (đứng trước động từ)');
 }
@@ -137,7 +152,8 @@ export function cellOf(it, key) {
   if (key.startsWith('n:')) {
     const k = key.slice(2), m = nounMark(it), e = NEND[k];
     if (!e) return null;
-    return { mark: m + e[0] + (e[2] || ''), kana: it.kana + e[0], stem: m, alt: e[1] ? 'Viết: ' + m + e[1] : '', gloss: glossN(it, k), rule: `+ ${e[0]}${e[2] ? ' + danh từ' : ''}` };
+    const nt = k === 'no' && DATA?.noun?.[it.id]?.nt; // danh từ chỉ thời gian: 夜のシフト thay cho 夜のとき
+    return { mark: m + e[0] + (nt || e[2] || ''), kana: it.kana + e[0], stem: m, alt: e[1] ? 'Viết: ' + m + e[1] : '', gloss: glossN(it, k), rule: `+ ${e[0]}${e[2] ? ' + danh từ' : ''}` };
   }
   if (key.startsWith('adj:')) {
     const a = adjInfo(it); if (!a) return null;
@@ -276,17 +292,31 @@ const TIP = {
 
 // ---------- bóc tách dạng lạ ----------
 const hira = s => String(s || '').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+// dạng nói tắt cuối từ → dạng đủ (運ばれてた → 運ばれていた) để dò; ghi chú lại cho người học
+const CAS_EXP = [[/てた$/, 'ていた'], [/でた$/, 'でいた'], [/てる$/, 'ている'], [/でる$/, 'でいる'], [/てます$/, 'ています'], [/でます$/, 'でいます'], [/てない$/, 'ていない'], [/でない$/, 'でいない'],
+  [/てました$/, 'ていました'], [/ちゃった$/, 'てしまった'], [/じゃった$/, 'でしまった'], [/ちゃう$/, 'てしまう'], [/じゃう$/, 'でしまう'], [/といた$/, 'ておいた'], [/どいた$/, 'でおいた'], [/とく$/, 'ておく'], [/どく$/, 'でおく']];
+const _fo = new Map();
+const formsAll = it => { if (!_fo.has(it.id)) _fo.set(it.id, H_formsOf ? H_formsOf(it, null, 'all') : []); return _fo.get(it.id); };
+let H_formsOf = null;
+import('./heart.js').then(m => { H_formsOf = m.formsOf; }).catch(() => { });
 export function analyze(text) {
   const t = String(text || '').normalize('NFKC').replace(/\s+/g, '').replace(/[。、！？!?]+$/, '');
   if (!t) return null;
+  const vars = [[t, '']];
+  for (const [re, to] of CAS_EXP) if (re.test(t)) { vars.push([t.replace(re, to), `${t.match(re)[0]} = ${to} (nói tắt)`]); break; }
   const c0 = t[0], h0 = hira(t)[0];
   const cands = D.vocab.filter(it => it.reg !== 'kansai' && (verbInfo(it) || adjInfo(it)) && ((it.kanji || '')[0] === c0 || hira(it.kana || '')[0] === h0));
   let best = null;
-  for (const it of cands) {
-    const r = formAt(it, t, 0);
-    if (!r || r.len !== t.length) continue;
-    const score = (status(it) !== 'new' ? 0 : 10) + ['N5', 'N4', 'N3', 'N2', 'N1'].indexOf(it.level) + (r.unsure ? 20 : 0);
-    if (!best || score < best.score) best = { it, r, score };
+  const take = (it, r, note, extra = 0) => {
+    const score = (status(it) !== 'new' ? 0 : 10) + ['N5', 'N4', 'N3', 'N2', 'N1'].indexOf(it.level) + (r.unsure ? 20 : 0) + extra;
+    if (!best || score < best.score) best = { it, r, score, note };
+  };
+  for (const it of cands) for (const [v, note] of vars) {
+    const r = formAt(it, v, 0);
+    if (r && r.len === v.length) { take(it, r, note); continue; }
+    // dạng ghép nhiều lớp (bị động + đang + quá khứ…) — lấy từ bộ dạng của Chuyển thể
+    const hv = hira(v), m = formsAll(it).find(c => plain(c.mark) === v || hira(c.kana) === hv);
+    if (m) take(it, { mark: m.mark, names: m.names || [(FORMS[m.f] || '').replace(/^thể (?=[a-zà-ỹ])/i, '')].filter(Boolean), vi: m.vi, len: v.length }, note, 1);
   }
   return best;
 }
@@ -297,9 +327,10 @@ export function analyzeHTML(text) {
   if (!b) return `<p class="small muted">Không nhận ra dạng này trong kho từ. Gõ đủ cả từ (ví dụ <span lang="ja">食べさせられなかった</span>, <span lang="ja">運ばれてた</span>).</p>`;
   const { it, r } = b, base = verbInfo(it)?.dict || adjInfo(it)?.base || it.kanji || it.kana;
   if (r.dict) return `<p><span lang="ja">${rich(base)}</span> là dạng gốc (từ điển) — <b>${esc(verbInfo(it) ? verbVi(it) : shortVi(it.vi))}</b>.</p>`;
+  const note = b.note ? `<p class="small muted" lang="ja">${esc(b.note)}</p>` : '';
   return `<div class="ct-layers"><span class="ct-ly" style="background:var(--surface-2)"><b lang="ja">${rich(base)}</b><small>gốc · ${esc(verbInfo(it) ? verbVi(it) : shortVi(it.vi))}</small></span>
     ${r.names.map((n, i) => `<span class="ct-ly" style="background:${LAYER_BG[i % LAYER_BG.length]}"><b>${esc(n)}</b></span>`).join('')}</div>
-    <p>→ <b>${esc(r.vi || '')}</b>${r.unsure ? ' <small class="muted">(có hai cách hiểu, xem câu để chọn)</small>' : ''}</p>
+    <p>→ <b>${esc(r.vi || '')}</b>${r.unsure ? ' <small class="muted">(có hai cách hiểu, xem câu để chọn)</small>' : ''}</p>${note}
     <p class="small"><button type="button" class="btn btn-ghost btn-sm" data-wopen="${esc(it.id)}">Xem từ <span lang="ja">${rich(base)}</span></button></p>`;
 }
 
@@ -310,7 +341,7 @@ export async function renderCacThe(view, ctx, q = '') {
   const qs = new URLSearchParams(q);
   if (qs.get('w')) { // mở thẳng một từ (từ thẻ từ → "Bảng chia đầy đủ")
     const it = D.items.get(qs.get('w'));
-    if (it) { const wt = verbInfo(it) ? 'v' : it.pos === 'adj-i' ? 'i' : it.pos === 'adj-na' ? 'na' : 'n'; st.view = 'loai'; st.wt = wt; if (wt === 'v') st.vg = GOF[verbInfo(it).group]; st.w[wt === 'v' ? st.vg : wt] = it.id; }
+    if (it) { st.view = 'loai'; placeW(st, it); }
   }
   const save = () => ssSet('tn-ct', st);
   view.innerHTML = `<h1 class="h1">Các thể</h1>
@@ -339,7 +370,7 @@ export async function renderCacThe(view, ctx, q = '') {
     const gb = t.closest('[data-vg]');
     if (gb) { st.vg = gb.dataset.vg; draw(); return; }
     const sb = t.closest('[data-pick]');
-    if (sb) { st.w[st.wt === 'v' ? st.vg : st.wt] = sb.dataset.pick; const p = body.querySelector('.ct-pickp'); if (p) p.hidden = true; draw(); return; }
+    if (sb) { const it = D.items.get(sb.dataset.pick); if (it && 'other' in sb.dataset) placeW(st, it); else st.w[st.wt === 'v' ? st.vg : st.wt] = sb.dataset.pick; const p = body.querySelector('.ct-pickp'); if (p) p.hidden = true; draw(); return; }
     const cw = t.closest('[data-change]');
     if (cw) { const p = body.querySelector('.ct-pickp'); if (p) { p.hidden = !p.hidden; if (!p.hidden) p.querySelector('input')?.focus(); } return; }
     const all = t.closest('[data-all]');
@@ -360,7 +391,11 @@ export async function renderCacThe(view, ctx, q = '') {
     if (!s) return;
     const list = body.querySelector('.ct-qres');
     const r = searchW(s.value, st.wt, st.vg);
-    list.innerHTML = r.length ? r.map(it => `<button type="button" class="chip" data-pick="${esc(it.id)}"><span lang="ja">${esc(head(it))}</span> <small>${esc(shortVi(it.vi))}</small></button>`).join('') : s.value.trim() ? '<p class="small muted">Không thấy từ nào.</p>' : '';
+    const chipQ = (it, other) => `<button type="button" class="chip" data-pick="${esc(it.id)}"${other ? ' data-other' : ''}><span lang="ja">${esc(head(it))}</span> <small>${esc(shortVi(it.vi))}${other ? ` · ${esc(otherLabel(it))}` : ''}</small></button>`;
+    if (r.length || !s.value.trim()) { list.innerHTML = r.map(it => chipQ(it)).join(''); return; }
+    // không có trong nhóm đang xem → tìm ở mọi loại, chạm vào sẽ chuyển sang đúng nhóm
+    const o = searchAll(s.value);
+    list.innerHTML = o.length ? `<p class="small muted ct-qnote">Không có trong mục đang xem. Từ ở mục khác:</p>${o.map(it => chipQ(it, true)).join('')}` : '<p class="small muted">Không thấy từ nào.</p>';
   });
 }
 
@@ -390,7 +425,7 @@ function typeHTML(st) {
     <div class="ct-pickp" hidden><input type="search" class="input ct-q" placeholder="Gõ từ (chữ, cách đọc hoặc nghĩa)" aria-label="Tìm từ để chia" autocomplete="off"><div class="chips ct-qres"></div>
       ${learned.length ? `<p class="sub-label">Từ bạn đã học</p><div class="chips">${learned.map(chip).join('')}</div>` : ''}</div>
     <section class="card ct-head" data-cur="${esc(it.id)}"><span lang="ja" class="ct-big">${rich(wt === 'v' ? vInfo.dict : wt === 'n' ? nounMark(it) : adjInfo(it).base)}</span>
-      <span class="ct-head-t"><b>${esc(wt === 'v' ? verbVi(it) : wt === 'n' ? nounVi(it) : shortVi(it.vi))}</b><small>${esc(note)}</small>${status(it) !== 'new' ? '<small class="ct-learned">Đã học</small>' : ''}</span>
+      <span class="ct-head-t"><b>${esc(wt === 'v' ? verbVi(it) : wt === 'n' ? nounVi(it) : DATA?.gl?.[it.id]?.a ? it.vi : shortVi(it.vi))}</b><small>${esc(note)}</small>${status(it) !== 'new' ? '<small class="ct-learned">Đã học</small>' : ''}</span>
       ${big ? `<button type="button" class="icon-btn" data-say2="${esc(big.kana)}" aria-label="Nghe">${icon('speaker')}</button>` : ''}</section>
     ${wt === 'v' && vg === 'g1' ? cardHTML('te', 'Thể て của nhóm 1', 'Nhìn âm cuối: って · んで · いて · いで · して', TE_HTML) : ''}
     <div class="ct-tools"><span class="small muted">${secs.reduce((s, [, ks]) => s + ks.length, 0)} dạng · mở ${nOpen}/${secs.length}</span><button type="button" class="btn btn-ghost btn-sm" data-all="1">Mở hết</button><button type="button" class="btn btn-ghost btn-sm" data-all="0">Thu gọn hết</button></div>
@@ -483,7 +518,8 @@ export async function renderMeaning(view, ctx, key) {
   const pk = 'pg:' + key + ':';
   const list = (a, cls = '') => (a || []).length ? `<ul class="ct-ul${cls}">${a.map(x => `<li>${rich(x)}</li>`).join('')}</ul>` : '';
   const grams = [...new Map(forms.filter(f => FORMS[f] || f.startsWith('adj:')).flatMap(f => gramsForForm(f)).map(g => [g.id, g])).values()].slice(0, 8);
-  view.innerHTML = `<h1 class="h1">${esc(p.title || p.vi)} <small class="muted" lang="ja">${rich(p.jp || '')}</small></h1>
+  const jpH = p.jp && !(p.title || '').includes(plain(p.jp)) ? ` <small class="muted" lang="ja">${rich(p.jp)}</small>` : '';
+  view.innerHTML = `<h1 class="h1">${esc(p.title || p.vi)}${jpH}</h1>
     <section class="card ct-top"><p>${rich(p.mean || '')}</p>
       <div class="row-btns">${prac.length ? `<a class="btn btn-primary" href="#/luyen/chuyenthe?f=${esc(prac.join(','))}">Luyện nghĩa này</a>` : ''}${say ? `<button type="button" class="btn btn-ghost" data-say2="${esc(say)}">${icon('speaker')} Nghe</button>` : ''}</div></section>
     <div class="ct-tools"><span class="small muted">Chạm tiêu đề để mở</span><button type="button" class="btn btn-ghost btn-sm" data-pall="1">Mở hết</button><button type="button" class="btn btn-ghost btn-sm" data-pall="0">Thu gọn hết</button></div>

@@ -1555,3 +1555,24 @@ Bài học → tab Từ mới → **Luyện từ đã tim → tab "Chuyển th�
 - Các động từ một chữ Hán khác: không ra dạng "…できる" (sai); thể khả năng nói "…することができる".
 
 **Tệp:** thêm `js/tracthe.js`, `data/cacthe.json`; sửa `js/app.js`, `js/nav.js`, `js/conj.js`, `js/formgram.js`, `js/heart.js`, `js/tap.js`, `js/wordx.js`, `js/util.js`, `css/app.css`, `sw.js`, `HUONG-DAN.md`.
+
+## 84. Bản v75 (03/12/2026): Nội dung đầy đủ cho 17 trang nghĩa của Các thể
+
+**Dữ liệu (`data/cacthe.json`, dữ liệu riêng của app)**
+- **17 trang nghĩa** đều có đủ: nghĩa, cách chia theo loại từ (tự chia bằng các từ mẫu), cách dùng, dễ nhầm (lỗi người Việt hay mắc), nghe ngoài đời (nói tắt, Kansai / Hyogo), ngữ pháp liên quan, câu thật. Trang Đã có thêm bảng thân mật – lịch sự.
+- **Nghĩa ghi đè** cho các dạng mà khuôn chung dịch gượng:
+  - 〜ている của động từ chỉ trạng thái: 知[し]っている = biết, 結婚[けっこん]している = đã kết hôn, 座[すわ]っている = đang ngồi, 開[あ]いている = đang mở, 電気[でんき]がついている = đèn đang bật, 帰[かえ]っている = đã về (đang ở nhà)…
+  - 降[ふ]られる = bị mắc (mưa, tuyết); 死[し]なれる = bị mất (người thân); 料理[りょうり]される = (món ăn) được nấu.
+  - Danh từ chỉ thời tiết, thời gian: 雨[あめ]だ = trời mưa, 雨[あめ]のとき = lúc trời mưa, 雨[あめ]になる = trời chuyển mưa; 休[やす]みになる = được nghỉ. Dạng bổ nghĩa của 夜[よる], 朝[あさ], 冬[ふゆ], 夏[なつ] dùng cụm tự nhiên: 夜[よる]のシフト (ca đêm), 冬[ふゆ]の朝[あさ] (buổi sáng mùa đông)…
+  - 高[たか]い trong bảng chia dịch theo nghĩa "đắt" (高[たか]すぎる = quá đắt); đầu bảng ghi đủ "cao; đắt".
+- Toàn bộ chữ Hán trong nội dung có furigana. Nội dung đã qua một lượt người soát độc lập đọc lại và sửa theo góp ý (luật nói tắt 〜きゃ / 〜りゃ, 待[ま]たす, 部長[ぶちょう] = trưởng phòng, cách nói Kobe 何[なに]しとう? và Himeji 何[なに]しょん?…).
+
+**Các thể — sửa nhỏ**
+- **＋ Đổi từ**: gõ một từ không thuộc nhóm đang xem (vd. đang ở Nhóm 2 mà gõ 洗[あら]) → hiện "Từ ở mục khác" kèm nhóm của từ; chạm vào là chuyển sang đúng nhóm và chia luôn.
+- **Bóc tách** hiểu thêm dạng nói tắt và dạng ghép nhiều lớp: 運[はこ]ばれてた → 運[はこ]ぶ · bị động · đang · quá khứ (ghi chú てた = ていた).
+
+**Nội dung khóa N3 (`noidung-khoa-v75.zip`)**
+- Sửa một câu của 適[てき]する theo cách chia mới: 適[てき]しない → **適[てき]さない**.
+- Việc của quản trị viên: Quản trị → **Nội dung** → chọn tệp **`noidung-khoa-v75.zip`**. Chỉ bó N3 đổi; N2, N1 trùng bản cũ nên app tự bỏ qua.
+
+**Tệp:** sửa `data/cacthe.json`, `js/tracthe.js`, `js/util.js`, `sw.js`, `HUONG-DAN.md`. Kèm `noidung-khoa-v75.zip` (đưa lên qua trang Quản trị, không đưa lên kho).
