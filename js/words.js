@@ -1,4 +1,4 @@
-import { esc, wordHTML, hasKanji, isKanjiCh, plain, reading, rubyHTML, icon, toast, debounce } from './util.js';
+import { esc, wordHTML, hasKanji, isKanjiCh, plain, reading, rubyHTML, icon, toast, debounce, textMatcher } from './util.js';
 import { D, LEVELS, TOPICS, POS, REG, saveUserItem, deleteUserItem, report, unreport } from './data.js';
 import { status, isStar, toggleStar, P, TOP, isLeech } from './srs.js';
 import { markBtnHTML } from './marks.js';
@@ -12,9 +12,10 @@ export function renderWordList(view, ctx) {
   view.innerHTML = `
     <div class="list-head"><h1 class="h1">Kho từ</h1><a class="btn btn-primary btn-sm" href="#/them">${icon('plus')} Thêm từ</a></div>
     <input class="input search" type="search" placeholder="Tìm: kana, kanji, nghĩa, Hán Việt" aria-label="Tìm từ">
-    <details class="filters"><summary>Bộ lọc</summary>
-      ${chips('st', [['all', 'Tất cả'], ['new', 'Chưa học'], ['learning', 'Đang học'], ['known', 'Đã thuộc'], ['leech', 'Cứng đầu'], ['star', 'Đã đánh dấu ★'], ['rep', 'Đã báo sai'], ['mine', 'Tự thêm/sửa']], 'all', false)}
-      ${chips('levels', LEVELS.map(l => [l, l]), [])}
+    <div class="list-lv">${chips('levels', LEVELS.map(l => [l, l]), [])}</div>
+    <div class="list-st">${chips('st', [['all', 'Tất cả'], ['learned', 'Đã học'], ['new', 'Chưa học'], ['leech', 'Cứng đầu'], ['star', '★']], 'all', false)}</div>
+    <details class="filters"><summary>Bộ lọc khác</summary>
+      ${chips('st2', [['all', 'Tất cả'], ['new', 'Chưa học'], ['learning', 'Đang học'], ['known', 'Đã thuộc'], ['leech', 'Cứng đầu'], ['star', 'Đã đánh dấu ★'], ['rep', 'Đã báo sai'], ['mine', 'Tự thêm/sửa']], 'all', false)}
       ${chips('topics', Object.entries(TOPICS), [])}
     </details>
     <p class="list-count muted" aria-live="polite"></p>
@@ -23,8 +24,10 @@ export function renderWordList(view, ctx) {
   const q = view.querySelector('.search'), ul = view.querySelector('.wordrows'), more = view.querySelector('.more');
   let shown = LIMIT, res = [];
   const run = () => {
-    const s = q.value.trim().toLowerCase();
-    const stf = readChip(view, 'st'), lv = readChips(view, 'levels'), tp = readChips(view, 'topics');
+    const s = q.value.trim().normalize('NFKC').toLowerCase();
+    const M = textMatcher(s);
+    const hit = (it, m) => it.kana.includes(s) || (it.kanji || '').includes(s) || m(it.vi.normalize('NFKC').toLowerCase()) || m((it.hv || '').toLowerCase()) || (it.std || '').includes(s);
+    const st1 = readChip(view, 'st'), st2 = readChip(view, 'st2'), stf = st2 && st2 !== 'all' ? st2 : st1, lv = readChips(view, 'levels'), tp = readChips(view, 'topics');
     res = D.vocab.filter(it => {
       if (lv.length && !lv.includes(it.level)) return false;
       if (tp.length && !it.topics.some(t => tp.includes(t))) return false;
@@ -33,9 +36,16 @@ export function renderWordList(view, ctx) {
       if (stf === 'leech' && !isLeech(it)) return false;
       if (stf === 'star' && !isStar(it.id)) return false;
       if (['new', 'learning', 'known'].includes(stf) && status(it) !== stf) return false;
-      if (!s) return true;
-      return it.kana.includes(s) || (it.kanji || '').includes(s) || it.vi.toLowerCase().includes(s) || (it.hv || '').toLowerCase().includes(s) || (it.std || '').includes(s);
+      if (stf === 'learned' && status(it) === 'new') return false;
+      return true;
     });
+    // tìm: nghĩa tiếng Việt khớp nguyên chữ trước ("cá" không ra "cái"); chưa có gì thì khớp đầu chữ
+    if (s) {
+      const w = res.filter(it => hit(it, M.whole)); res = w.length ? w : res.filter(it => hit(it, M.pre));
+      // xếp: đúng cả từ / đúng một nghĩa ("cá" → 魚) trước, rồi khớp trong nghĩa, cuối cùng là khớp âm Hán Việt
+      const rank = it => { const v = it.vi.normalize('NFKC').toLowerCase(); return it.kana === s || it.kanji === s || v.replace(/[（(][^)）]*[)）]/g, '').split(/[,;]/).some(x => x.trim() === s) ? 0 : it.kana.includes(s) || (it.kanji || '').includes(s) || M.whole(v) ? 1 : 2; };
+      res = res.map((it, i) => [rank(it), i, it]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+    }
     shown = LIMIT; draw();
   };
   // v40: 150 dòng mỗi lần ghép dần từng mẻ (20 dòng đầu hiện ngay), lọc / tìm lại thì mẻ cũ dừng

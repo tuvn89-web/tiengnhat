@@ -172,9 +172,9 @@ export function renderKanjiList(view) {
     <p class="muted small">${D.kanji.length} thẻ chữ · đã thuộc ${st.known} · đang học ${st.learning}. Chạm vào chữ để mở thẻ; trong câu thì chạm câu → chạm từ → chạm chữ ở hàng chữ Hán.</p>
     <input class="input search" type="search" placeholder="Tìm: chữ, Hán Việt, nghĩa" aria-label="Tìm chữ Hán">
     ${chips('kview', [['list', 'Từng chữ'], ['fam', 'Theo gia đình chữ']], 'list', false)}
-    <details class="filters"><summary>Bộ lọc</summary>
+    <div class="list-lv">${chips('levels', LEVELS.map(l => [l, l]), [])}</div>
+    <details class="filters"><summary>Theo nhóm nghĩa</summary>
       ${chips('groups', usedG.map(g => [g, KGROUPS[g]]), [])}
-      ${chips('levels', LEVELS.map(l => [l, l]), [])}
     </details>
     <div class="kgrid"></div>
     ${miss.length ? `<details class="kmiss"><summary>${miss.length} chữ trong kho từ chưa có thẻ</summary><p class="kmiss-list" lang="ja" data-bare>${miss.map(m => `<button type="button" class="kchip" data-kopen="${esc(m.c)}">${esc(m.c)}</button>`).join('')}</p>

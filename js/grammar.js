@@ -1,4 +1,4 @@
-import { esc, rubyHTML, reading, rich, richParas } from './util.js';
+import { esc, rubyHTML, reading, rich, richParas, plain, textMatcher } from './util.js';
 import { appendChunks } from './lazy.js';
 import { D, LEVELS, CTX } from './data.js';
 import { status, dueDirs, errCount, stats, setLearned } from './srs.js';
@@ -12,22 +12,61 @@ const row = g => `<li><a class="row" href="#/nguphap/${encodeURIComponent(g.id)}
   <span class="row-jp" lang="ja">${rich(g.pattern)}</span><span class="row-vi">${rich(g.meaning)}</span>
   <span class="dot dot-${status(g)}" title="${ST[status(g)]}${dueDirs(g).length ? ' · đến hạn ôn' : ''}"></span></a></li>`;
 
+// v76: danh sách gọn — ô tìm (mẫu, nghĩa, câu ví dụ), tab cấp, mỗi mẫu một dòng (nghĩa cắt một dòng)
+const foldG = t => String(t || '').normalize('NFKC').toLowerCase().replace(/[〜~～]/g, '');
+let _gix = null, _gixK = '';
+const gIndex = () => {
+  const k = `${D.grammar.length}:${D.items.size}`;
+  if (_gix && _gixK === k) return _gix;
+  _gix = D.grammar.map(g => ({ g, h: foldG(`${plain(g.pattern)} ${plain(g.meaning || '')} ${(g.ex || []).map(e => plain(e.jp) + ' ' + (e.vi || '')).join(' ')}`) }));
+  _gixK = k;
+  return _gix;
+};
 export function renderGrammarList(view) {
   if (!D.grammar.length) { view.innerHTML = `<h1 class="h1">Ngữ pháp</h1>${gtabs('list')}` + emptyState('Chưa có gói ngữ pháp nào. Mở app khi có mạng để tải dữ liệu, hoặc bật lại nhóm gói đã tắt ở trang Dữ liệu.', '<a class="btn btn-primary" href="#/dulieu">Mở Dữ liệu</a>'); return; }
   const st = stats(D.grammar);
   const hard = D.grammar.filter(g => errCount(g) > 0).sort((a, b) => errCount(b) - errCount(a)).slice(0, 5);
-  const by = LEVELS.map(l => [l, D.grammar.filter(g => g.level === l)]).filter(([, a]) => a.length);
+  const lvls = LEVELS.filter(l => D.grammar.some(g => g.level === l));
+  let tab = (() => { try { return sessionStorage.getItem('tn-gl-tab') || 'all'; } catch { return 'all'; } })();
+  if (tab !== 'all' && !lvls.includes(tab)) tab = 'all';
   view.innerHTML = `<h1 class="h1">Ngữ pháp</h1>${gtabs('list')}
-    <p class="muted small">${st.total} mẫu · đã thuộc ${st.known} · đang học ${st.learning}${st.due ? ` · <b>${st.due} mẫu đến hạn ôn</b> — vào tab Luyện tập, chọn "Đến hạn ôn"` : ''}.</p>
-    ${hard.length ? `<section class="glevel"><h2 class="h2">Mẫu hay sai</h2><ul class="rows">${hard.map(row).join('')}</ul></section>` : ''}
-    ${by.map(([l]) => `<section class="glevel"><h2 class="h2">${l}</h2><ul class="rows" data-gl="${l}"></ul></section>`).join('')}`;
-  // v40: hàng trăm mẫu ghép dần từng mẻ, từ cấp đầu xuống (trước đây dựng ~2.200 phần tử một lần)
-  (async () => {
-    for (const [l, arr] of by) {
-      const ul = view.querySelector(`[data-gl="${l}"]`);
-      if (!ul || !(await appendChunks(ul, arr, row, { first: l === by[0][0] ? 14 : 0 }))) return;
+    <p class="muted small">${st.total} mẫu · đã thuộc ${st.known} · đang học ${st.learning}${st.due ? ` · <b>${st.due} mẫu đến hạn ôn</b>` : ''}.</p>
+    <input class="input search" type="search" placeholder="Tìm: 〜てしまう, “lỡ”, câu ví dụ…" aria-label="Tìm mẫu ngữ pháp" autocomplete="off">
+    <div class="chips gl-tabs" role="tablist">${[['all', 'Tất cả'], ...lvls.map(l => [l, l])].map(([k, l]) => `<button type="button" class="chip" data-gtab="${k}" aria-pressed="${k === tab}">${l}</button>`).join('')}</div>
+    <div class="gl-body"></div>`;
+  const body = view.querySelector('.gl-body'), q = view.querySelector('.search');
+  let gen = 0;
+  const draw = async () => {
+    const my = ++gen, s = foldG(q.value.trim());
+    if (s) {
+      const M = textMatcher(s);
+      const pat = g => (M.pre(foldG(plain(g.pattern))) ? 0 : M.whole(foldG(plain(g.meaning || ''))) ? 1 : 2);
+      const inTab = x => tab === 'all' || x.g.level === tab;
+      let res = gIndex().filter(x => inTab(x) && M.whole(x.h)); // "cá" khớp nguyên chữ, không ra "cách"
+      if (!res.length) res = gIndex().filter(x => inTab(x) && M.pre(x.h));
+      res = res.map(x => x.g).sort((a, b) => pat(a) - pat(b));
+      body.innerHTML = `<p class="small muted">${res.length} mẫu có “${esc(q.value.trim())}”</p><ul class="rows glist"></ul>`;
+      await appendChunks(body.querySelector('ul'), res, row, { first: 20, alive: () => my === gen });
+      return;
     }
-  })();
+    const by = (tab === 'all' ? lvls : [tab]).map(l => [l, D.grammar.filter(g => g.level === l)]);
+    body.innerHTML = `${tab === 'all' && hard.length ? `<section class="glevel"><h2 class="h2">Mẫu hay sai</h2><ul class="rows glist">${hard.map(row).join('')}</ul></section>` : ''}
+      ${by.map(([l, a]) => `<section class="glevel"><h2 class="h2">${l} <small>${a.length} mẫu</small></h2><ul class="rows glist" data-gl="${l}"></ul></section>`).join('')}`;
+    // v40: hàng trăm mẫu ghép dần từng mẻ, từ cấp đầu xuống
+    for (const [l, arr] of by) {
+      const ul = body.querySelector(`[data-gl="${l}"]`);
+      if (!ul || my !== gen || !(await appendChunks(ul, arr, row, { first: l === by[0][0] ? 14 : 0, alive: () => my === gen }))) return;
+    }
+  };
+  let qt = 0;
+  q.addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(draw, 160); });
+  view.querySelector('.gl-tabs').addEventListener('click', e => {
+    const b = e.target.closest('[data-gtab]'); if (!b) return;
+    tab = b.dataset.gtab; try { sessionStorage.setItem('tn-gl-tab', tab); } catch { }
+    view.querySelectorAll('[data-gtab]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    draw();
+  });
+  draw();
 }
 
 // B1: mẫu gắn với thể động từ (〜ている, 受身形, 〜てしまう…) hoặc có khuôn câu riêng → luyện thể đó với động từ của mình

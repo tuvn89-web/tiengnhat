@@ -13,7 +13,7 @@ export function isKanjiCh(ch) {
 }
 export const hasKanji = s => [...(s || '')].some(isKanjiCh);
 
-export const APP_VERSION = 'v75 · 03/12/2026'; // đổi cùng lúc với VERSION trong sw.js
+export const APP_VERSION = 'v76 · 03/12/2026'; // đổi cùng lúc với VERSION trong sw.js
 
 // Cú pháp: 漢字[よみ] — phần gắn cách đọc là chuỗi kanji liền trước "[".  [[...]] = phần ngữ pháp.
 // Dấu [ ] không đứng sau kanji, hoặc bên trong không phải kana, thì giữ nguyên như chữ thường.
@@ -47,6 +47,14 @@ export function parseJP(s) {
 export const rich = s => rubyHTML(s, true);
 export const richParas = s => String(s || '').split(/\n\n+/).map(p => `<p>${rich(p)}</p>`).join('');
 export const plain = s => parseJP(s).map(x => x.t).join('');
+// v76: so khớp khi tìm. Gõ tiếng Việt: "cá" khớp nguyên chữ "cá" (whole), không khớp "cái", "cách";
+// pre = khớp đầu chữ (dùng khi chưa có kết quả nguyên chữ, để gõ dở vẫn ra). Gõ chữ Nhật: khớp chuỗi con.
+export function textMatcher(f) {
+  if (/[぀-ヿ一-鿿]/.test(f)) { const m = s => String(s || '').includes(f); return { whole: m, pre: m }; }
+  const e = f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const W = new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${e}(?![\\p{L}\\p{M}\\p{N}])`, 'u'), P = new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${e}`, 'u');
+  return { whole: s => W.test(String(s || '')), pre: s => P.test(String(s || '')) };
+}
 export const reading = s => parseJP(s).map(x => x.r || x.t).join('');
 
 // Mỗi chữ kanji bọc trong <span class="kj">. v66: chỉ chạm được (mở thẻ chữ) trong vùng [data-kj-ok] — đầu thẻ từ đầy đủ, thẻ chữ Hán, bài luyện chữ Hán.

@@ -69,7 +69,7 @@ const ROUTES = [
   [/^cacthe(?:\?(.*))?$/, async (v, m) => (await import('./tracthe.js')).renderCacThe(v, ctx, m[1] || '')],
   [/^cacthe\/y\/([a-zA-Z]+)$/, async (v, m) => (await import('./tracthe.js')).renderMeaning(v, ctx, m[1])],
   [/^toi$/, v => renderToi(v)],
-  [/^luyen$/, v => renderHub(v)],
+  [/^luyen(?:\?g=(\w+))?$/, (v, m) => renderHub(v, m[1] || '')],
   [/^luyen\/cau$/, v => renderCau(v, ctx)],
   [/^luyen\/ngphap$/, v => renderNgPhap(v, ctx)],
   [/^luyen\/the$/, v => renderThe(v, ctx)],
@@ -424,8 +424,10 @@ function chrome() {
   $('#topbar').innerHTML = `<button type="button" class="icon-btn tb-back" aria-label="Quay lại" hidden>${icon('back')}</button>
     <a class="brand" href="#/"><span class="brand-mark" lang="ja">実</span><span class="brand-t">Tiếng Nhật Thực Chiến</span></a>
     <span class="tb-title" aria-hidden="true"></span>
-    <div class="top-actions"><a class="icon-btn sync-badge" href="#/taikhoan" aria-label="Đồng bộ" hidden>${icon('sync')}</a></div>`;
+    <div class="top-actions"><a class="icon-btn sync-badge" href="#/taikhoan" aria-label="Đồng bộ" hidden>${icon('sync')}</a><button type="button" class="icon-btn tb-search" aria-label="Tìm trong cả app">${icon('search')}</button></div>`;
   $('#topbar .tb-back').onclick = () => goPrev(ctx);
+  // v76: ô tìm chung (tải khi mở)
+  $('#topbar .tb-search').onclick = () => import('./timkiem.js').then(m => m.openSearch());
 }
 function topbarRoute(h) {
   const tb = $('#topbar'); if (!tb) return;

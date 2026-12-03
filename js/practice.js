@@ -553,68 +553,82 @@ const HUB_N = {
   sent: () => { const n = mixedDue().sent.length; return n ? n + ' đến hạn' : null; },
   tpl: () => tplPatterns().length,
 };
-export function renderHub(view) {
+// v76: Luyện chọn theo mục đích — 3 gợi ý từ chỗ yếu, các dạng bài đã ghim, 6 ô lớn (chạm vào mới ra các dạng bài bên trong).
+// Mỗi dạng bài một dòng mô tả; chạm ☆ để ghim lên đầu trang (ghim theo tài khoản, đồng bộ giữa các máy).
+const HUB = [
+  ['tuvung', 'list', 'Từ vựng', [
+    ['#/moi', 'Học từ mới', 'Xem thẻ rồi bấm "Đã học"', 'new'], ['#/moi/doan', 'Học từ mới — đoán nghĩa trước', 'Nhìn âm Hán Việt, đoán nghĩa rồi mới xem thẻ', 'hv'],
+    ['#/hoc', 'Trắc nghiệm', 'Việt ↔ Nhật, đọc chữ Hán, nghe'], ['#/ghep', 'Ghép 6 cặp', 'Việt – Nhật, từ điển – ます, tự – tha, trái nghĩa'],
+    ['#/danhdau', 'Đã đánh dấu ★', 'Ôn các từ, chữ bạn đã bấm ★', 'star'], ['#/luyen/cau', 'Ghép câu từ ví dụ', 'Sắp xếp mảnh thành câu của từ đã học'],
+    ['#/luyen/denham', 'Phân biệt từ dễ nhầm', 'Từ, mẫu gần nghĩa đặt cạnh nhau', 'conf'], ['#/luyen/cungdau', 'Đánh từ cứng đầu', 'Từ, chữ sai từ 4 lần trở lên', 'leech']]],
+  ['the', 'quiz', 'Chuyển thể & chia', [
+    ['#/luyen/chuyenthe', 'Chuyển thể', 'Chọn dạng, chọn nghĩa, nghe, điền vào câu; lượt 3 phút'], ['#/cacthe', 'Các thể (tra cứu)', 'Bảng chia, nghĩa từng dạng, luyện từng dạng'],
+    ['#/luyen/chia', 'Luyện thể', 'Gõ thể, chuỗi biến đổi, kính ngữ', 'lverbs'], ['#/luyen/the', 'Thể động từ trong câu', 'Bị động, sai khiến, khả năng… trong câu', 'lverbs'],
+    ['#/nguphap/luyen?t=conj', 'Chia động từ', 'Chọn thể đúng, có luật chia', 'verbs'], ['#/luyen/tinhtu', 'Tính từ trong câu', 'Không ~, đã ~, trông có vẻ ~, quá ~', 'adjs']]],
+  ['ngphap', 'book', 'Ngữ pháp', [
+    ['#/nguphap/luyen', 'Bài tập ngữ pháp', '10 dạng: điền, sắp xếp, câu ★, tìm chỗ sai…'], ['#/luyen/ngphap', 'Ghép câu theo ngữ pháp', 'Mẫu + động từ đã học → câu mới', 'tpl'],
+    ['#/nguphap/nhom', 'Ngữ pháp theo nhóm', 'Các mẫu cùng nghĩa đặt cạnh nhau'], ['#/nguphap/thithu', 'Thi thử', 'Đề ngắn theo cấp, tính giờ']]],
+  ['doc', 'chat', 'Nghe, đọc & dịch', [
+    ['#/doc', 'Hội thoại & bài đọc', 'Đọc song ngữ, đóng vai, nghe cả bài', 'doc'], ['#/dich', 'Luyện dịch theo câu', 'Nhật ↔ Việt theo cấp', 'sent'],
+    ['#/luyen/truongam', 'Nghe: trường âm, âm ngắt', 'おばさん / おばあさん, きて / きって'], ['#/luyen/khaungu', 'Nghe khẩu ngữ rút gọn', '〜てる, 〜ちゃう, Kansai 〜へん'],
+    ['#/giayto', 'Đọc giấy tờ thật', 'Phiếu lương, bảng ca, hợp đồng, thuế']]],
+  ['han', 'han', 'Chữ Hán & Hán Việt', [
+    ['#/chuhan/on', 'Ôn chữ Hán', 'Chữ → Hán Việt, Hán Việt → chữ'], ['#/luyen/hanviet', 'Đoán nghĩa từ Hán Việt', 'Thấy âm Hán Việt → chọn nghĩa'],
+    ['#/luyen/amon', 'Âm On từ âm Hán Việt', 'HỌC → ガク, QUẢN LÝ → かんり'], ['#/luyen/giongchu', 'Chữ Hán trông giống', '未[み] / 末[まつ], 待[ま]つ / 持[も]つ'],
+    ['#/luyen/tiento', 'Tiền tố – hậu tố Hán', '未[み], 無[む], 〜代[だい], 〜料[りょう], 〜費[ひ]']]],
+  ['viet', 'flag', 'Lợi thế người Việt', [
+    ['#/luyen/trotu', 'Trợ từ đi theo động từ', 'を / に / で / が theo từng động từ'], ['#/luyen/katakana', 'Từ katakana: đoán từ gốc', 'シフト = shift, クレーム = claim'],
+    ['#/luyen/dongtu', 'Một chữ Việt – nhiều động từ Nhật', '"mặc": 着[き]る / はく / かぶる'], ['#/luyen/dem', 'Đếm số', 'いっぽん, さんぼん, ろっぴき']]],
+];
+const HUB_ALL = HUB.flatMap(g => g[3]);
+const pinsOf = () => (Array.isArray(D.prefs.lpins) ? D.prefs.lpins : []).filter(h => HUB_ALL.some(x => x[0] === h));
+// 3 gợi ý từ chỗ yếu: thể hay sai, từ cứng đầu, mẫu ngữ pháp đến hạn; thiếu thì bù việc thường làm
+function hubTips() {
+  const out = [];
+  const wf = weakForms()[0];
+  if (wf) { const x = D.fstat[wf], all = Object.entries(x).filter(([k]) => k !== 't').reduce((s, [, v]) => [s[0] + v[0], s[1] + v[1]], [0, 0]); out.push({ h: `#/luyen/chuyenthe?f=${wf}`, t: `Chuyển thể · ${FORMS[wf] || wf}`, d: `Đúng ${Math.round((all[0] / all[1]) * 100)}% — thể hay sai nhất`, c: 'ng' }); }
+  const nl = [...D.vocab, ...D.kanji].filter(isLeech).length;
+  if (nl) out.push({ h: '#/luyen/cungdau', t: 'Đánh từ cứng đầu', d: `${nl} từ, chữ sai từ 4 lần trở lên`, c: 'warn' });
+  const gd = stats(D.grammar).due;
+  if (gd) out.push({ h: '#/onngu', t: 'Ôn ngữ pháp đến hạn', d: `${gd} mẫu sắp quên`, c: 'blue' });
+  const nn = stats(D.vocab).new;
+  if (out.length < 3 && D.vocab.some(it => status(it) !== 'new')) out.push({ h: '#/luyen/chuyenthe', t: 'Chuyển thể', d: 'Từ đã học: chọn dạng đúng, nghe; lượt 3 phút', c: 'blue' });
+  if (out.length < 3 && nn) out.push({ h: '#/moi', t: 'Học từ mới', d: `${nn} từ chưa học trong kho`, c: 'blue' });
+  if (out.length < 3) out.push({ h: '#/nhanh3', t: 'Ôn nhanh 3 phút', d: 'Mục quá hạn lâu nhất hỏi trước', c: 'blue' });
+  return out.slice(0, 3);
+}
+export function renderHub(view, g = '') {
   const key = `${progVersion()}:${D.items.size}:${D.dialog.length + D.text.length}:${Math.floor(Date.now() / 60e3)}`;
   if (key !== _hubKey) { _hubKey = key; _hubN = {}; }
   const C = _hubN;
-  const due = mixedDue(), nDue = due.vocab.length + due.kanji.length + due.grammar.length + due.sent.length;
   const num = k => (k in C ? (C[k] != null ? `<span class="mode-n">${C[k]}</span>` : '')
     : `<span class="mode-n mode-wait" data-slot="hn-${k}"><span class="tn-loading tn-inline"><span class="tn-spin"></span></span></span>`);
-  const card = (href, ic, t, d, k) => `<a class="mode" href="${href}">${icon(ic)}<span><b>${t}</b><small>${rich(d)}</small></span>${k ? num(k) : ''}</a>`;
-  view.innerHTML = `<h1 class="h1">Luyện tập</h1>${wtabs('hub')}
-    <p class="muted small">Mặc định mọi bài chỉ dùng từ bạn đã học; đổi được ở phần "Lấy từ nào" của từng bài.</p>
-    ${nDue ? `<a class="btn btn-primary btn-block" href="#/onhon">Ôn hỗn hợp hôm nay · ${nDue} mục đến hạn</a>` : ''}
-    <h2 class="h2">Từ vựng</h2>
-    <nav class="modes">
-      ${card('#/moi', 'plus', 'Học từ mới', 'Xem thẻ rồi bấm "Đã học" — không kiểm tra ngay', 'new')}
-      ${card('#/moi/doan', 'plus', 'Học từ mới — đoán nghĩa trước', 'Từ Hán: nhìn âm Hán Việt (冷凍[れいとう] = LÃNH ĐÔNG) đoán nghĩa trước, rồi mới xem thẻ', 'hv')}
-      ${card('#/hoc', 'quiz', 'Trắc nghiệm', 'Việt ↔ Nhật, đọc chữ Hán, nghe')}
-      ${card('#/ghep', 'list', 'Ghép 6 cặp', 'Việt – Nhật, thể từ điển – thể ます, tự – tha, trái nghĩa, chữ Hán – Hán Việt')}
-      ${card('#/danhdau', 'star', 'Đã đánh dấu ★', 'Từ và chữ Hán bạn bấm ★ — ôn bằng trắc nghiệm hoặc ghép 8 cặp', 'star')}
-      ${card('#/luyen/cau', 'book', 'Ghép câu từ ví dụ', 'Sắp xếp mảnh thành câu ví dụ của từ đã học')}
-      ${card('#/luyen/hanviet', 'quiz', 'Đoán nghĩa từ Hán Việt', 'Thấy từ và âm Hán Việt → chọn nghĩa. Không đổi lịch ôn')}
-      ${card('#/luyen/denham', 'list', 'Phân biệt từ dễ nhầm', 'Đặt các từ, mẫu ngữ pháp dễ nhầm cạnh nhau rồi chọn đúng theo câu', 'conf')}
-      ${card('#/luyen/cungdau', 'quiz', 'Đánh từ cứng đầu', 'Từ và chữ Hán sai từ 4 lần trở lên: xem lại thẻ đầy đủ rồi luyện', 'leech')}
-    </nav>
-    <h2 class="h2">Lợi thế của người Việt</h2>
-    <nav class="modes">
-      ${card('#/luyen/amon', 'han', 'Âm On từ âm Hán Việt', 'HỌC → ガク, QUẢN LÝ → かんり: phụ âm đầu → hàng kana, vần cuối → đuôi âm On')}
-      ${card('#/luyen/trotu', 'quiz', 'Trợ từ đi theo động từ', 'を / に / で / が theo từng động từ: 電車[でんしゃ]に乗[の]る, 部屋[へや]を出[で]る')}
-      ${card('#/luyen/katakana', 'quiz', 'Từ katakana: đoán từ gốc', 'シフト = shift, クレーム = claim; viết đúng ー, ッ')}
-      ${card('#/luyen/truongam', 'quiz', 'Nghe: trường âm, âm ngắt', 'おばさん / おばあさん, きて / きって, びよういん / びょういん')}
-      ${card('#/luyen/dongtu', 'list', 'Một chữ Việt – nhiều động từ Nhật', '"mặc" áo 着[き]る / quần はく / mũ かぶる; "đeo", "mở", "tắt", "bị"…')}
-      ${card('#/luyen/khaungu', 'chat', 'Nghe khẩu ngữ rút gọn', '〜てる, 〜とく, 〜ちゃう, 〜なきゃ, って; Kansai 〜へん, 〜や, めっちゃ')}
-      ${card('#/luyen/tiento', 'han', 'Tiền tố – hậu tố Hán', '未[み] chưa · 無[む] không có; 〜代[だい] / 〜料[りょう] / 〜費[ひ] / 〜賃[ちん] đều là "tiền"')}
-      ${card('#/giayto', 'book', 'Đọc giấy tờ thật', 'Phiếu lương, bảng ca, hợp đồng, thuế cư trú, nhãn hàng — bấm từng ô để xem nghĩa')}
-      ${card('#/nguphap/nhom', 'list', 'Ngữ pháp theo nhóm', 'Các mẫu cùng nghĩa "vì", "hình như"… đặt cạnh nhau, chọn đúng sắc thái')}
-    </nav>
-    <h2 class="h2">Động từ và tính từ</h2>
-    <nav class="modes">
-      ${card('#/luyen/chia', 'list', 'Luyện thể', 'Gõ thể, chuỗi biến đổi, nhận diện ngược, đổi câu, tự – tha, kính ngữ; tính từ, danh từ + だ; 60 giây tốc độ', 'lverbs')}
-      ${card('#/luyen/chuyenthe', 'quiz', 'Chuyển thể', 'Từ đã học, đã đánh dấu ★, hay sai: chọn dạng đúng (投[な]げられていた), chọn nghĩa, nghe; lượt 3 phút; đúng 10 lần là thuộc nhuần nhuyễn')}
-      ${card('#/luyen/the', 'quiz', 'Thể động từ trong câu', 'Bị động, sai khiến, khả năng… trong câu ngẫu nhiên', 'lverbs')}
-      ${card('#/nguphap/luyen?t=conj', 'list', 'Chia động từ', 'Chọn thể đúng của từng động từ, có giải thích luật chia', 'verbs')}
-      ${card('#/luyen/tinhtu', 'book', 'Tính từ trong câu', 'Không ~, đã ~, trông có vẻ ~, quá ~; 重[おも]い → 重[おも]さ; trái nghĩa', 'adjs')}
-    </nav>
-    <h2 class="h2">Dịch, đọc & hội thoại</h2>
-    <nav class="modes">
-      ${card('#/doc', 'chat', 'Hội thoại & bài đọc', 'Đọc song ngữ, dịch, đóng vai, điền từ khóa, câu hỏi, nghe cả bài', 'doc')}
-      ${card('#/dich', 'book', 'Luyện dịch theo câu', 'Nhật ↔ Việt: chọn câu đúng, tự gõ (app chấm), nghe, ghép mảnh — câu ví dụ theo cấp', 'sent')}
-    </nav>
-    <h2 class="h2">Ngữ pháp</h2>
-    <nav class="modes">
-      ${card('#/luyen/ngphap', 'quiz', 'Ghép câu theo ngữ pháp', 'Mẫu ngữ pháp + động từ đã học → câu mới có câu dịch', 'tpl')}
-      ${card('#/nguphap/luyen', 'list', 'Bài tập ngữ pháp', '10 dạng: điền, sắp xếp, câu ★, tìm chỗ sai…')}
-      ${card('#/nguphap/thithu', 'book', 'Thi thử', 'Đề ngắn theo cấp, tính giờ')}
-      ${card('#/nguphap/nhom', 'list', 'Ngữ pháp theo nhóm chức năng', 'Mẫu gần nghĩa đặt cạnh nhau: bảng so sánh + chọn mẫu đúng sắc thái')}
-    </nav>
-    <h2 class="h2">Khác</h2>
-    <nav class="modes">
-      ${card('#/luyen/dem', 'list', 'Đếm số', 'Trợ số từ có âm biến: いっぽん, さんぼん, ろっぴき')}
-      ${card('#/chuhan/on', 'han', 'Ôn chữ Hán', 'Chữ → Hán Việt, Hán Việt → chữ')}
-      ${card('#/luyen/giongchu', 'han', 'Chữ Hán trông giống', 'Từ bị che một chữ: chọn đúng giữa các chữ trông giống (未[み] / 末[まつ], 待[ま]つ / 持[も]つ)')}
-    </nav>`;
+  const pins = pinsOf();
+  const row = ([h, t, d, k]) => { const on = pins.includes(h); return `<li class="lx"><a class="lx-a" href="${h}"><span class="lx-t"><b>${esc(t)}</b><small>${rich(d)}</small></span>${k ? num(k) : ''}</a>
+    <button type="button" class="icon-btn lx-pin${on ? ' is-on' : ''}" data-pin="${esc(h)}" aria-pressed="${on}" aria-label="${on ? 'Bỏ ghim' : 'Ghim lên đầu trang Luyện'}">${icon('star')}</button></li>`; };
+  const grp = HUB.find(x => x[0] === g);
+  if (grp) {
+    view.innerHTML = `<h1 class="h1">${esc(grp[2])}</h1><p class="small muted">Mặc định mọi bài chỉ dùng từ bạn đã học. Chạm ☆ để ghim dạng bài lên đầu trang Luyện.</p><ul class="lx-l">${grp[3].map(row).join('')}</ul>`;
+  } else {
+    const due = mixedDue(), nDue = due.vocab.length + due.kanji.length + due.grammar.length + due.sent.length;
+    const pinned = pins.map(h => HUB_ALL.find(x => x[0] === h)).filter(Boolean);
+    view.innerHTML = `<h1 class="h1">Luyện</h1>
+      ${nDue ? `<a class="btn btn-primary btn-block" href="#/onhon">Ôn hỗn hợp hôm nay · ${nDue} mục đến hạn</a>` : ''}
+      <h2 class="h2">Gợi ý cho bạn</h2>
+      <div class="lx-tips">${hubTips().map(x => `<a class="lx-tip is-${x.c}" href="${x.h}"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></a>`).join('')}</div>
+      ${pinned.length ? `<h2 class="h2">Đã ghim</h2><ul class="lx-l">${pinned.map(row).join('')}</ul>` : ''}
+      <h2 class="h2">Chọn theo mục đích</h2>
+      <nav class="tiles lx-tiles" aria-label="Các nhóm dạng bài">${HUB.map(([k, ic, t, items]) => `<a class="tile-l" href="#/luyen?g=${k}">${icon(ic)}<b>${esc(t)}</b><small>${items.length} dạng bài</small></a>`).join('')}</nav>
+      <p class="small muted">Mặc định mọi bài chỉ dùng từ bạn đã học; đổi được ở phần "Lấy từ nào" của từng bài.</p>`;
+  }
+  view.querySelectorAll('[data-pin]').forEach(b => { b.onclick = async e => {
+    e.preventDefault();
+    const h = b.dataset.pin, p = pinsOf(), i = p.indexOf(h);
+    if (i >= 0) p.splice(i, 1); else p.push(h);
+    await setPrefs({ lpins: p });
+    renderHub(view, g);
+  }; });
   const fns = {};
-  for (const k of Object.keys(HUB_N)) if (!(k in C)) fns['hn-' + k] = () => { const v = HUB_N[k](); C[k] = v; return v != null ? `<span class="mode-n">${v}</span>` : ''; };
+  for (const k of Object.keys(HUB_N)) if (!(k in C) && view.querySelector(`[data-slot="hn-${k}"]`)) fns['hn-' + k] = () => { const v = HUB_N[k](); C[k] = v; return v != null ? `<span class="mode-n">${v}</span>` : ''; };
   fillSlots(view, fns, { budget: 6 });
 }

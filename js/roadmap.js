@@ -1,5 +1,5 @@
 // Hướng dẫn & lộ trình (đợt 5a, Đ7): màn Bắt đầu · Lộ trình theo chặng · Kế hoạch hôm nay + dự báo.
-import { esc, rich, plain, icon, DAY, startOfDay } from './util.js';
+import { esc, rich, plain, icon, DAY, startOfDay, textMatcher } from './util.js';
 import { recapState } from './dot6.js';
 import { D, LEVELS, setPrefs, actToday, saveLesson } from './data.js';
 import { levelLocked, lockCardHTML, lessonLocked, lockTagHTML } from './lock.js';
@@ -171,24 +171,29 @@ function searchIndex() {
   _ixKey = key;
   return _ix;
 }
-function searchLessons(q) {
+export function searchLessons(q) {
   const f = fold(q).trim();
   if (!f) return [];
-  const out = [];
-  for (const r of searchIndex()) {
-    let hit = '';
-    if (r.t.includes(f)) hit = '';
-    else {
-      const g = r.g.find(y => y.h.includes(f));
-      const w = !g && r.w.find(y => y.h.includes(f));
-      if (g) hit = `Mẫu: ${plain(g.it.pattern)}${g.it.meaning ? ' — ' + plain(g.it.meaning) : ''}`;
-      else if (w) hit = `Từ: ${w.it.kanji ? `${w.it.kanji} (${w.it.kana})` : w.it.kana} — ${plain(w.it.vi)}`;
-      else continue;
+  const M = textMatcher(f);
+  // khớp nguyên chữ trước ("cá" không ra bài chỉ có "cái"); chưa có gì thì khớp đầu chữ (đang gõ dở)
+  for (const m of [M.whole, M.pre]) {
+    const out = [];
+    for (const r of searchIndex()) {
+      let hit = '';
+      if (m(r.t)) hit = '';
+      else {
+        const g = r.g.find(y => m(y.h));
+        const w = !g && r.w.find(y => m(y.h));
+        if (g) hit = `Mẫu: ${plain(g.it.pattern)}${g.it.meaning ? ' — ' + plain(g.it.meaning) : ''}`;
+        else if (w) hit = `Từ: ${w.it.kanji ? `${w.it.kanji} (${w.it.kana})` : w.it.kana} — ${plain(w.it.vi)}`;
+        else continue;
+      }
+      out.push({ x: r.x, hit });
+      if (out.length >= 60) break;
     }
-    out.push({ x: r.x, hit });
-    if (out.length >= 60) break;
+    if (out.length) return out;
   }
-  return out;
+  return [];
 }
 const foundRow = ({ x, hit }) => {
   const done = !lessonLocked(x) && isDone(x);

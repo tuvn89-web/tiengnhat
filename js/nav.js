@@ -14,6 +14,7 @@ const norm = h => (h || '').replace(/^#\/?/, '');
 const PAGES = [
   [/^$/, () => 'Hôm nay', []],
   [/^luyen$/, () => 'Luyện', []],
+  [/^luyen\?g=(\w+)$/, m => ({ tuvung: 'Từ vựng', the: 'Chuyển thể & chia', ngphap: 'Ngữ pháp', doc: 'Nghe, đọc & dịch', han: 'Chữ Hán & Hán Việt', viet: 'Lợi thế người Việt' }[m[1]] || 'Luyện'), ['luyen']],
   // v73: hai trang gom mới của thanh dưới
   [/^tracuu$/, () => 'Tra cứu', []],
   [/^toi$/, () => 'Tôi', []],

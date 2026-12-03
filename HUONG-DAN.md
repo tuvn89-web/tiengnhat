@@ -1576,3 +1576,27 @@ Bài học → tab Từ mới → **Luyện từ đã tim → tab "Chuyển th�
 - Việc của quản trị viên: Quản trị → **Nội dung** → chọn tệp **`noidung-khoa-v75.zip`**. Chỉ bó N3 đổi; N2, N1 trùng bản cũ nên app tự bỏ qua.
 
 **Tệp:** sửa `data/cacthe.json`, `js/tracthe.js`, `js/util.js`, `sw.js`, `HUONG-DAN.md`. Kèm `noidung-khoa-v75.zip` (đưa lên qua trang Quản trị, không đưa lên kho).
+
+## 85. Bản v76 (03/12/2026): Luyện theo mục đích, danh sách gọn, ô tìm chung
+
+**Luyện**
+- Đầu trang: **Gợi ý cho bạn** — 3 việc lấy từ chỗ yếu: thể hay sai nhất (mở Chuyển thể chỉ với thể đó), từ cứng đầu, mẫu ngữ pháp đến hạn; thiếu thì gợi ý Học từ mới, Ôn nhanh 3 phút.
+- **6 ô theo mục đích**: Từ vựng · Chuyển thể & chia · Ngữ pháp · Nghe, đọc & dịch · Chữ Hán & Hán Việt · Lợi thế người Việt. Chạm vào mới ra các dạng bài bên trong, mỗi dạng một dòng mô tả.
+- **Ghim**: chạm ☆ ở một dạng bài để nó nằm ở mục "Đã ghim" đầu trang Luyện (ghim theo tài khoản, đồng bộ giữa các máy).
+- Bỏ 3 tab trùng ở đầu trang (Các dạng bài / Trắc nghiệm / Ghép 6 cặp).
+
+**Danh sách**
+- **Ngữ pháp**: ô tìm (mẫu, nghĩa, câu ví dụ — gõ てしまう hay “lỡ” đều ra 〜てしまう), tab cấp Tất cả · N5 · N4…, mỗi mẫu một dòng (nghĩa cắt gọn một dòng).
+- **Kho từ**: tab cấp và lọc nhanh (Đã học · Chưa học · Cứng đầu · ★) ngay dưới ô tìm; bộ lọc khác gập lại.
+- **Chữ Hán**: tab cấp ngay dưới ô tìm; lọc theo nhóm nghĩa gập lại.
+
+**Ô tìm chung** (kính lúp ở góc trên bên phải, mọi trang)
+- Một ô cho cả app: **bóc tách dạng** (gõ 運[はこ]ばれてた → 運[はこ]ぶ · bị động · đang · quá khứ → "lúc đó đang bị / được vận chuyển"; hiểu cả dạng nói tắt てた, ちゃった, とく…), **từ**, **chữ Hán**, **mẫu ngữ pháp**, **bài học**, **trang Các thể**.
+- Chạm từ / chữ / mẫu → mở bảng thông tin như mọi nơi; chạm bài, trang → mở trang đó. Nút Back của điện thoại đóng ô tìm.
+
+**Tìm bằng tiếng Việt khớp nguyên chữ** (ô tìm chung, Kho từ, Ngữ pháp, Lộ trình)
+- Gõ "cá" ra 魚[さかな] (cá), 釣[つ]る (câu cá), サーモン (cá hồi)… — không còn lẫn "cái", "cách". Từ đúng nghĩa xếp lên đầu.
+- Đang gõ dở ("nấ") mà chưa khớp nguyên chữ nào thì vẫn ra các từ bắt đầu bằng chữ đó (nấu ăn, nấu…).
+- Sửa: nút "Hiện thêm" ở Kho từ và nút Biết / Chưa ở Bảng chia tự kiểm trước đây vẫn hiện khi lẽ ra phải ẩn.
+
+**Tệp:** thêm `js/timkiem.js`; sửa `js/app.js`, `js/nav.js`, `js/practice.js`, `js/grammar.js`, `js/words.js`, `js/kanji.js`, `js/roadmap.js`, `js/util.js`, `css/app.css`, `sw.js`, `HUONG-DAN.md`.
