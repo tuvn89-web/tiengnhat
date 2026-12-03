@@ -386,7 +386,7 @@ function renderToi(v) {
   const row = (h, ic, t, d) => `<a class="mode" href="${h}">${icon(ic)}<span><b>${t}</b><small>${esc(d)}</small></span></a>`;
   v.innerHTML = `<h1 class="h1">Tôi</h1>
     <section class="card me-card">
-      <a class="me-av" href="#/${u ? 'hoso' : 'taikhoan'}" aria-label="${u ? 'Hồ sơ' : 'Tài khoản'}"><span class="me-av-i">${u?.photo ? `<img src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">` : icon('user')}</span></a>
+      <a class="me-av" href="#/${u ? 'hoso' : 'taikhoan'}" aria-label="${u ? 'Hồ sơ — ảnh đại diện' : 'Tài khoản'}"><span class="me-av-i"${u ? ' data-fr' : ''}>${u ? '' : icon('user')}</span></a>
       <span class="me-t"><b>${u ? esc(u.name || u.email || 'Bạn') : 'Chưa đăng nhập'}</b><small class="muted">Mục tiêu ${esc(D.prefs.goal || 'N3')} · ${D.prefs.mins || 20} phút/ngày · <a href="#/batdau">Đổi</a></small></span>
       ${cloudEnabled() ? `<a class="btn btn-ghost btn-sm" href="#/taikhoan">${u ? 'Tài khoản' : 'Đăng nhập'}</a>` : ''}
     </section>
@@ -415,6 +415,8 @@ function renderToi(v) {
       ${row('#/caidat', 'gear', 'Cài đặt', 'Cỡ chữ, màu nền, hiệu ứng, giọng đọc')}
       ${cloudEnabled() ? row('#/taikhoan', 'user', 'Tài khoản', u ? 'Đồng bộ tiến độ, lộ trình đã mở' : 'Đăng nhập Google để lưu tiến độ') : ''}
     </nav>`;
+  // v77: ô tài khoản hiện ảnh đại diện + khung như trang Hồ sơ
+  if (u) import('./profile.js').then(m => m.myFrameHTML(u, 84)).then(h => { const me = v.querySelector('.me-av-i[data-fr]'); if (me) { me.innerHTML = h; me.classList.add('has-fr'); } }).catch(() => { });
 }
 
 // ---- khung: thanh trên + điều hướng ----
@@ -422,7 +424,7 @@ function chrome() {
   $('#nav').innerHTML = NAV.map(([h, ic, t]) => `<a href="${h}">${icon(ic)}<span>${t}</span></a>`).join('');
   // v73: nút quay lại nằm trên thanh trên (bên trái) thay cho nút ‹ nổi; tên trang hiện khi cuộn xuống
   $('#topbar').innerHTML = `<button type="button" class="icon-btn tb-back" aria-label="Quay lại" hidden>${icon('back')}</button>
-    <a class="brand" href="#/"><span class="brand-mark" lang="ja">実</span><span class="brand-t">Tiếng Nhật Thực Chiến</span></a>
+    <div class="brand"><a class="brand-av" href="#/" aria-label="Hôm nay">${MARK}</a><a class="brand-t" href="#/">Tiếng Nhật Thực Chiến</a></div>
     <span class="tb-title" aria-hidden="true"></span>
     <div class="top-actions"><a class="icon-btn sync-badge" href="#/taikhoan" aria-label="Đồng bộ" hidden>${icon('sync')}</a><button type="button" class="icon-btn tb-search" aria-label="Tìm trong cả app">${icon('search')}</button></div>`;
   $('#topbar .tb-back').onclick = () => goPrev(ctx);
@@ -437,19 +439,25 @@ function topbarRoute(h) {
   tb.querySelector('.tb-title').textContent = top ? '' : plainName(pageName('#/' + h));
 }
 const plainName = t => String(t || '').replace(/\[[^\]]*\]/g, '').replace(/<[^>]+>/g, '');
-// v56: nút tài khoản trên thanh trên — đã đăng nhập thì hiện ảnh tài khoản Google
-async function acctBtn() {
-  const a = $('.acct-btn'); if (!a) return;
-  const u = cloudUser();
-  a.classList.toggle('is-in', !!u);
-  a.setAttribute('aria-label', u ? `Tài khoản: ${u.name || u.email}` : 'Tài khoản (chưa đăng nhập)');
-  // v58: ảnh + khung đang dùng (bản đứng yên, cỡ nhỏ)
-  const fr = u ? await (await import('./profile.js')).topAvatarHTML(u).catch(() => null) : null;
-  a.classList.toggle('has-fr', !!fr);
-  a.innerHTML = fr || (u?.photo ? `<img src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">` : u ? `<span class="acct-ini" aria-hidden="true">${esc((u.name || u.email || '?').charAt(0).toUpperCase())}</span>` : icon('user'));
+// v77: logo trên thanh trên — đã đăng nhập thì là ảnh đại diện + khung đang dùng (chạm → Hồ sơ); chưa đăng nhập thì chữ 実 (chạm → Hôm nay).
+// Gọi lại mỗi khi tài khoản đổi (đăng nhập / đăng xuất / lưu hồ sơ, ảnh, khung — cloud.js báo qua onCloud).
+const MARK = '<span class="brand-mark" lang="ja">実</span>';
+let brandGen = 0;
+async function brandAv() {
+  const a = $('#topbar .brand-av'); if (!a) return;
+  const my = ++brandGen, u = cloudEnabled() ? cloudUser() : null;
+  const fr = u ? await import('./profile.js').then(m => m.myFrameHTML(u, 52)).catch(() => '') : '';
+  if (my !== brandGen) return;
+  a.classList.toggle('is-av', !!fr);
+  a.href = fr ? '#/hoso' : '#/';
+  a.setAttribute('aria-label', fr ? 'Hồ sơ — ảnh đại diện' : 'Hôm nay');
+  a.innerHTML = fr || MARK;
+  // trang Tôi đang mở → ô tài khoản đổi theo
+  const me = $('#view .me-av-i[data-fr]');
+  if (me && u) import('./profile.js').then(m => m.myFrameHTML(u, 84)).then(h => { me.innerHTML = h; me.classList.add('has-fr'); }).catch(() => { });
 }
 async function syncBadge() {
-  acctBtn();
+  brandAv();
   const b = $('.sync-badge'); if (!b) return;
   // v61: chỉ còn đồng bộ theo tài khoản → nút đồng bộ chỉ hiện khi đã đăng nhập (chấm xanh / đỏ cho biết lần đồng bộ cuối)
   const u = cloudUser();

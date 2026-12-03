@@ -1600,3 +1600,15 @@ Bài học → tab Từ mới → **Luyện từ đã tim → tab "Chuyển th�
 - Sửa: nút "Hiện thêm" ở Kho từ và nút Biết / Chưa ở Bảng chia tự kiểm trước đây vẫn hiện khi lẽ ra phải ẩn.
 
 **Tệp:** thêm `js/timkiem.js`; sửa `js/app.js`, `js/nav.js`, `js/practice.js`, `js/grammar.js`, `js/words.js`, `js/kanji.js`, `js/roadmap.js`, `js/util.js`, `css/app.css`, `sw.js`, `HUONG-DAN.md`.
+
+## 86. Bản v77 (03/12/2026): Logo thanh trên thành ảnh đại diện
+
+- **Đã đăng nhập**: ô chữ 実 cạnh tên app trên thanh trên đổi thành **ảnh đại diện đang dùng** (ảnh tải lên, ảnh chữ hoặc ảnh Google) kèm **khung đang đeo**, giống trang Hồ sơ. Chạm ảnh → mở **Hồ sơ**; chạm chữ "Tiếng Nhật Thực Chiến" → về **Hôm nay**.
+  - Điện thoại: hiện ở 5 trang chính (Hôm nay, Lộ trình, Luyện, Tra cứu, Tôi). Trang con vẫn chỉ có nút quay lại và tên trang.
+  - Máy tính: hiện ở mọi trang.
+- **Chưa đăng nhập / đăng xuất**: vẫn là chữ 実 như cũ.
+- **Trang Tôi**: ô tài khoản đầu trang hiện đúng ảnh đại diện và khung như Hồ sơ (trước đây chỉ lấy ảnh Google). Chạm → Hồ sơ.
+- Đổi ảnh hoặc đổi khung ở Hồ sơ → thanh trên đổi theo ngay, không cần tải lại app.
+- Biểu tượng app ngoài màn hình điện thoại vẫn là 実.
+
+**Tệp:** sửa `js/app.js`, `js/profile.js`, `css/app.css`, `js/util.js`, `sw.js`, `HUONG-DAN.md`.

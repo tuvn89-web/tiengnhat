@@ -242,3 +242,13 @@ export async function topAvatarHTML(user) {
   if (!p) return null;
   return frameHTML({ ...p, photo: user.photo, name: user.name || user.email }, 40);
 }
+// v77: ảnh đại diện + khung đang dùng (đúng như trang Hồ sơ, bản đứng yên) — cho logo thanh trên và ô tài khoản ở trang Tôi.
+// Máy chưa có bản hồ sơ lưu sẵn → hỏi máy chủ một lần mỗi lần mở app; không có mạng thì dùng ảnh Google.
+let askedPf = false;
+export async function myFrameHTML(u, size) {
+  let p = await cachedProfile();
+  if (!p && !askedPf) { askedPf = true; try { p = await myProfile(); } catch { } }
+  p = { ...(p || {}), photo: u.photo, name: u.name || u.email };
+  const st = await myStats(), earned = earnedFrames(st), frame = earned.includes(p.frame) ? p.frame : earned[earned.length - 1];
+  return frameHTML({ ...p, frame, ak: frame !== 'khoidau' && st.badges[frame] >= 3 }, size);
+}
