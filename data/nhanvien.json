@@ -1,0 +1,3189 @@
+{
+ "note": "Câu nhân viên hay nói (v80).",
+ "places": [
+  {
+   "k": "conbini",
+   "name": "Cửa hàng tiện lợi"
+  },
+  {
+   "k": "quan",
+   "name": "Quán ăn · quán cà phê"
+  },
+  {
+   "k": "sieuthi",
+   "name": "Siêu thị · cửa hàng"
+  },
+  {
+   "k": "ga",
+   "name": "Nhà ga · tàu xe · taxi"
+  },
+  {
+   "k": "buudien",
+   "name": "Bưu điện · giao hàng"
+  },
+  {
+   "k": "dichvu",
+   "name": "Ngân hàng · điện thoại · tiệm cắt tóc"
+  },
+  {
+   "k": "benhvien",
+   "name": "Phòng khám · nhà thuốc"
+  },
+  {
+   "k": "quay",
+   "name": "Quầy hành chính (市役所…)"
+  }
+ ],
+ "items": [
+  {
+   "id": "cb-atatame",
+   "p": "conbini",
+   "lv": "N5",
+   "s": "お弁当[べんとう]、温[あたた]めますか。",
+   "sv": "Cơm hộp có cần hâm nóng không ạ?",
+   "y": "Bạn muốn hâm nóng cơm hộp.",
+   "ok": {
+    "jp": "はい、お願[ねが]いします。",
+    "vi": "Vâng, nhờ anh/chị ạ."
+   },
+   "bad": [
+    {
+     "jp": "大丈夫[だいじょうぶ]です。",
+     "vi": "Không cần ạ.",
+     "why": "Ở đây 大丈夫[だいじょうぶ]です nghĩa là KHÔNG cần — ngược với ý bạn."
+    },
+    {
+     "jp": "はい、温[あたた]かいです。",
+     "vi": "Vâng, nó ấm.",
+     "why": "Nhân viên hỏi có hâm không, không hỏi nó có ấm không."
+    },
+    {
+     "jp": "温[あたた]めて。",
+     "vi": "Hâm đi.",
+     "why": "Nói trống không với nhân viên là cộc; nói はい、お願[ねが]いします."
+    }
+   ],
+   "note": "温[あたた]めますか thường nói nhanh thành あっためますか. Muốn từ chối: 大丈夫[だいじょうぶ]です / そのままで.",
+   "g": "ham"
+  },
+  {
+   "id": "cb-fukuro",
+   "p": "conbini",
+   "lv": "N5",
+   "s": "袋[ふくろ]はご利用[りよう]ですか。",
+   "sv": "Quý khách có dùng túi không ạ?",
+   "y": "Bạn không cần túi, sẽ bỏ đồ vào ba lô.",
+   "ok": {
+    "jp": "いえ、大丈夫[だいじょうぶ]です。",
+    "vi": "Dạ không cần ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、お願[ねが]いします。",
+     "vi": "Vâng, cho tôi túi.",
+     "why": "Là nhận túi (thường tính thêm tiền) — ngược ý bạn."
+    },
+    {
+     "jp": "いらない。",
+     "vi": "Không cần.",
+     "why": "Thể thường, nghe cộc với nhân viên; nói 大丈夫[だいじょうぶ]です hoặc 結構[けっこう]です."
+    }
+   ],
+   "note": "Túi thường tính tiền riêng. Muốn lấy túi: 1枚[まい]お願[ねが]いします. Cũng hay nghe: 袋[ふくろ]お付[つ]けしますか / 袋[ふくろ]いりますか.",
+   "g": "tui"
+  },
+  {
+   "id": "cb-ohashi",
+   "p": "conbini",
+   "lv": "N5",
+   "s": "お箸[はし]はおつけしますか。",
+   "sv": "Có lấy đũa không ạ?",
+   "y": "Bạn cần một đôi đũa.",
+   "ok": {
+    "jp": "はい、一[ひと]つお願[ねが]いします。",
+    "vi": "Vâng, cho tôi một đôi ạ."
+   },
+   "bad": [
+    {
+     "jp": "いえ、結構[けっこう]です。",
+     "vi": "Dạ thôi, không cần ạ.",
+     "why": "結構[けっこう]です ở đây là từ chối — bạn sẽ không có đũa."
+    },
+    {
+     "jp": "お箸[はし]をつけます。",
+     "vi": "Tôi sẽ cho đũa vào.",
+     "why": "Đây là kiểu câu của nhân viên, không phải câu khách đáp."
+    }
+   ],
+   "note": "Đôi đũa đếm 一膳[いちぜん], nói 一[ひと]つ cho dễ cũng được. Mua mì Ý (パスタ), salad thì có khi hỏi フォーク; cà ri, súp, sữa chua thì hỏi スプーン."
+  },
+  {
+   "id": "cb-hot",
+   "p": "conbini",
+   "lv": "N5",
+   "s": "ホットですか、アイスですか。",
+   "sv": "Quý khách lấy nóng hay đá ạ?",
+   "y": "Bạn muốn cà phê đá.",
+   "ok": {
+    "jp": "アイスでお願[ねが]いします。",
+    "vi": "Cho tôi loại đá ạ."
+   },
+   "bad": [
+    {
+     "jp": "ホットで。",
+     "vi": "Loại nóng.",
+     "why": "Ngược ý — ホット là đồ nóng."
+    },
+    {
+     "jp": "はい、お願[ねが]いします。",
+     "vi": "Vâng, nhờ anh/chị.",
+     "why": "Câu hỏi chọn nóng hay đá — はい không trả lời được."
+    }
+   ],
+   "note": "Cà phê ở cửa hàng tiện lợi thường trả tiền ở quầy rồi tự lấy ở máy. Cỡ cốc: S・M・L hoặc レギュラー・ラージ."
+  },
+  {
+   "id": "cb-en",
+   "p": "conbini",
+   "lv": "N5",
+   "s": "780円[えん]になります。",
+   "sv": "Của bạn hết 780 yên ạ.",
+   "y": "Bạn đưa tờ 1000 yên.",
+   "ok": {
+    "jp": "千円[せんえん]でお願[ねが]いします。",
+    "vi": "Tôi gửi 1000 yên ạ."
+   },
+   "bad": [
+    {
+     "jp": "千円[せんえん]になります。",
+     "vi": "Thành 1000 yên.",
+     "why": "〜になります là câu nhân viên báo giá; khách đưa tiền nói 千円[せんえん]で / 千円[せんえん]でお願[ねが]いします."
+    },
+    {
+     "jp": "780円[えん]ですか。高[たか]いですね。",
+     "vi": "780 yên à? Đắt nhỉ.",
+     "why": "Không phải câu đưa tiền, và chê giá ở quầy là bất lịch sự."
+    }
+   ],
+   "note": "〜になります ở quầy chỉ là cách nói lịch sự của 〜です. Nhận tiền nhân viên nói 千円[せんえん]お預[あず]かりします; trả tiền thừa: 220円[えん]のお返[かえ]しです."
+  },
+  {
+   "id": "cb-otsugi",
+   "p": "conbini",
+   "lv": "N5",
+   "s": "お次[つぎ]のお客様[きゃくさま]、こちらのレジへどうぞ。",
+   "sv": "Mời vị khách tiếp theo qua quầy này ạ.",
+   "y": "Bạn đứng đầu hàng, bước tới quầy để tính tiền.",
+   "ok": {
+    "jp": "あ、お願[ねが]いします。",
+    "vi": "À, nhờ anh/chị ạ."
+   },
+   "bad": [
+    {
+     "jp": "どうぞ。",
+     "vi": "Mời.",
+     "why": "どうぞ là mời người khác — nhân viên đang mời bạn."
+    },
+    {
+     "jp": "いいえ、ここで待[ま]ちます。",
+     "vi": "Không, tôi chờ ở đây.",
+     "why": "Từ chối lời mời — bạn sẽ mất lượt và cản người sau."
+    }
+   ],
+   "note": "Đặt giỏ lên quầy và nói お願[ねが]いします là đủ lịch sự. Nhiều cửa hàng xếp một hàng chung rồi gọi khách sang quầy trống."
+  },
+  {
+   "id": "cb-point",
+   "p": "conbini",
+   "lv": "N5",
+   "s": "ポイントカードはお持[も]ちですか。",
+   "sv": "Quý khách có thẻ tích điểm không ạ?",
+   "y": "Bạn không có thẻ tích điểm.",
+   "ok": {
+    "jp": "いえ、ないです。",
+    "vi": "Dạ không có ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、お願[ねが]いします。",
+     "vi": "Vâng, nhờ anh/chị.",
+     "why": "Nhân viên hỏi bạn CÓ thẻ không — câu này làm họ đứng chờ bạn đưa thẻ."
+    },
+    {
+     "jp": "ポイントカード、ください。",
+     "vi": "Cho tôi thẻ tích điểm.",
+     "why": "Nghĩa là xin làm thẻ — không phải ý bạn."
+    }
+   ],
+   "note": "Cũng nghe ポイントカードはございますか. Không có thì nói ないです hoặc khẽ lắc tay là đủ."
+  },
+  {
+   "id": "cb-receipt",
+   "p": "conbini",
+   "lv": "N5",
+   "s": "レシートはご入用[いりよう]ですか。",
+   "sv": "Quý khách có lấy hóa đơn không ạ?",
+   "y": "Bạn không cần hóa đơn.",
+   "ok": {
+    "jp": "大丈夫[だいじょうぶ]です。",
+    "vi": "Không cần ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、ください。",
+     "vi": "Vâng, cho tôi.",
+     "why": "Là lấy hóa đơn — ngược ý."
+    },
+    {
+     "jp": "はい、ご入用[いりよう]です。",
+     "vi": "Vâng, tôi cần (kính ngữ).",
+     "why": "Không tự dùng kính ngữ ご入用[いりよう] cho mình; và はい lại là nhận hóa đơn."
+    }
+   ],
+   "note": "Cũng nghe: レシートいりますか / レシートはお付[つ]けしますか. Muốn lấy: はい、ください.",
+   "g": "receipt"
+  },
+  {
+   "id": "cb-karaage",
+   "p": "conbini",
+   "lv": "N5",
+   "s": "ご一緒[いっしょ]に、からあげはいかがですか。",
+   "sv": "Quý khách có muốn lấy thêm gà rán không ạ?",
+   "y": "Bạn không muốn mua thêm.",
+   "ok": {
+    "jp": "いえ、大丈夫[だいじょうぶ]です。",
+    "vi": "Dạ thôi ạ."
+   },
+   "bad": [
+    {
+     "jp": "からあげが好[す]きです。",
+     "vi": "Tôi thích gà rán.",
+     "why": "Nói 'thích' — nhân viên dễ hiểu là bạn muốn mua."
+    },
+    {
+     "jp": "一緒[いっしょ]に食[た]べましょう。",
+     "vi": "Cùng ăn nhé.",
+     "why": "Hiểu nhầm ご一緒[いっしょ]に là mời ăn cùng — thật ra là mời MUA thêm."
+    }
+   ],
+   "note": "ご一緒[いっしょ]に〜はいかがですか = mời mua thêm món kèm. Từ chối nhẹ: 大丈夫[だいじょうぶ]です / 今日[きょう]はいいです."
+  },
+  {
+   "id": "cb-receipt-yoroshii",
+   "p": "conbini",
+   "lv": "N4",
+   "s": "レシートはよろしいですか。",
+   "sv": "Quý khách không lấy hóa đơn, đúng không ạ?",
+   "y": "Bạn cần hóa đơn để ghi sổ chi tiêu.",
+   "ok": {
+    "jp": "あ、ください。",
+    "vi": "À, cho tôi xin ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい。",
+     "vi": "Vâng.",
+     "why": "よろしいですか ở đây = 'không cần hóa đơn, đúng không?' — はい là đồng ý KHÔNG lấy."
+    },
+    {
+     "jp": "大丈夫[だいじょうぶ]です。",
+     "vi": "Không cần ạ.",
+     "why": "Nghĩa là không cần — ngược ý."
+    }
+   ],
+   "note": "Câu hỏi kiểu 〜はよろしいですか thường ngầm hiểu 'không cần ~ nhé?'. Muốn lấy thì nói rõ: ください / お願[ねが]いします.",
+   "g": "receipt"
+  },
+  {
+   "id": "cb-nenrei",
+   "p": "conbini",
+   "lv": "N4",
+   "s": "年齢[ねんれい]確認[かくにん]の画面[がめん]にタッチをお願[ねが]いします。",
+   "sv": "Xin chạm vào màn hình xác nhận tuổi ạ.",
+   "y": "Bạn mua bia, đã đủ 20 tuổi; bạn bấm xong và báo cho nhân viên.",
+   "ok": {
+    "jp": "はい、押[お]しました。",
+    "vi": "Vâng, tôi bấm rồi ạ."
+   },
+   "bad": [
+    {
+     "jp": "二十歳[はたち]じゃないです。",
+     "vi": "Tôi chưa 20 tuổi.",
+     "why": "Nghĩa là bạn CHƯA đủ 20 — nhân viên sẽ không bán."
+    },
+    {
+     "jp": "タッチをお願[ねが]いします。",
+     "vi": "Xin hãy chạm vào.",
+     "why": "Lặp lại câu của nhân viên — nghe như bảo người khác chạm."
+    }
+   ],
+   "note": "Mua rượu, bia, thuốc lá phải bấm xác nhận đủ 20 tuổi. Nếu trông trẻ, nhân viên có thể hỏi thêm 身分証[みぶんしょう]をお願[ねが]いします — đưa 在留[ざいりゅう]カード.",
+   "g": "tuoi"
+  },
+  {
+   "id": "cb-meshiagari",
+   "p": "conbini",
+   "lv": "N4",
+   "s": "こちらでお召[め]し上[あ]がりですか。",
+   "sv": "Quý khách ăn tại cửa hàng phải không ạ?",
+   "y": "Bạn mang về ăn ở nhà.",
+   "ok": {
+    "jp": "いえ、持[も]ち帰[かえ]りで。",
+    "vi": "Dạ không, mang về ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、お召[め]し上[あ]がりです。",
+     "vi": "Vâng, tôi dùng bữa ở đây.",
+     "why": "お召[め]し上[あ]がり là kính ngữ cho người khác; và はい lại là ăn tại chỗ."
+    },
+    {
+     "jp": "はい、食[た]べます。",
+     "vi": "Vâng, tôi ăn.",
+     "why": "Nhân viên hiểu là ăn tại chỗ — ngược ý."
+    }
+   ],
+   "note": "Ăn tại chỗ hay mang về có thể tính thuế khác nhau nên nhân viên hay hỏi. Cũng nghe: イートインですか / 店内[てんない]でお召[め]し上[あ]がりですか."
+  },
+  {
+   "id": "cb-shiharai",
+   "p": "conbini",
+   "lv": "N4",
+   "s": "お支払[しはら]い方法[ほうほう]はいかがなさいますか。",
+   "sv": "Quý khách thanh toán bằng cách nào ạ?",
+   "y": "Bạn muốn trả bằng thẻ.",
+   "ok": {
+    "jp": "カードでお願[ねが]いします。",
+    "vi": "Trả bằng thẻ ạ."
+   },
+   "bad": [
+    {
+     "jp": "現金[げんきん]で。",
+     "vi": "Tiền mặt.",
+     "why": "現金[げんきん] = tiền mặt — ngược ý."
+    },
+    {
+     "jp": "はい、お願[ねが]いします。",
+     "vi": "Vâng, nhờ anh/chị.",
+     "why": "Nhân viên hỏi CÁCH trả — はい không trả lời được."
+    }
+   ],
+   "note": "Tiền mặt: 現金[げんきん]で. Mã QR: QRコードで. Thẻ IC: 電子[でんし]マネーで. Nhiều cửa hàng cho khách tự chọn trên màn hình."
+  },
+  {
+   "id": "cb-koukyou",
+   "p": "conbini",
+   "lv": "N4",
+   "s": "こちらのお支払[しはら]いは、現金[げんきん]のみとなります。",
+   "sv": "Khoản thanh toán này chỉ nhận tiền mặt ạ.",
+   "y": "Bạn định quẹt thẻ, nhưng có mang tiền mặt nên đồng ý trả tiền mặt.",
+   "ok": {
+    "jp": "そうですか。じゃあ、現金[げんきん]で。",
+    "vi": "Vậy ạ. Thế thì trả tiền mặt."
+   },
+   "bad": [
+    {
+     "jp": "カードでお願[ねが]いします。",
+     "vi": "Trả bằng thẻ ạ.",
+     "why": "Nhân viên vừa nói chỉ nhận tiền mặt."
+    },
+    {
+     "jp": "現金[げんきん]になります。",
+     "vi": "Thành tiền mặt.",
+     "why": "〜になります là kiểu câu của nhân viên; khách nói 現金[げんきん]で."
+    }
+   ],
+   "note": "Tiền điện, nước, gas… trả bằng giấy 払込票[はらいこみひょう] ở cửa hàng tiện lợi; nhiều nơi chỉ nhận tiền mặt. Nhân viên trả lại phần biên nhận 控[ひか]え — giữ làm bằng chứng đã trả."
+  },
+  {
+   "id": "cb-seal",
+   "p": "conbini",
+   "lv": "N4",
+   "s": "シールでよろしいですか。",
+   "sv": "Chỉ dán tem, không bỏ túi được không ạ?",
+   "y": "Bạn chỉ mua một chai nước, đồng ý dán tem.",
+   "ok": {
+    "jp": "はい、それで大丈夫[だいじょうぶ]です。",
+    "vi": "Vâng, vậy được ạ."
+   },
+   "bad": [
+    {
+     "jp": "袋[ふくろ]、お願[ねが]いします。",
+     "vi": "Cho tôi túi.",
+     "why": "Bạn lại xin túi — ngược ý."
+    },
+    {
+     "jp": "シールはいりません。",
+     "vi": "Tôi không cần tem.",
+     "why": "Từ chối dán tem — nhưng tem để chứng minh đã trả tiền, và bạn đồng ý dán."
+    }
+   ],
+   "note": "Mua 1–2 món nhỏ không lấy túi, nhân viên dán một miếng băng dính (シール / テープ) lên món đồ. Cũng nghe: テープでよろしいですか.",
+   "g": "tui"
+  },
+  {
+   "id": "cb-charge",
+   "p": "conbini",
+   "lv": "N4",
+   "s": "おいくらチャージなさいますか。",
+   "sv": "Quý khách nạp bao nhiêu tiền ạ?",
+   "y": "Bạn muốn nạp 3000 yên vào thẻ IC.",
+   "ok": {
+    "jp": "三千円[さんぜんえん]お願[ねが]いします。",
+    "vi": "Nạp 3000 yên ạ."
+   },
+   "bad": [
+    {
+     "jp": "三千円[さんぜんえん]になります。",
+     "vi": "Thành 3000 yên.",
+     "why": "Câu báo giá của nhân viên — không phải câu khách yêu cầu."
+    },
+    {
+     "jp": "三千円[さんぜんえん]ありますか。",
+     "vi": "Có 3000 yên không?",
+     "why": "Nghĩa là hỏi 'có 3000 yên không' — không phải yêu cầu nạp."
+    }
+   ],
+   "note": "Đưa thẻ cho nhân viên rồi nói số tiền. Nạp thẻ IC ở quầy thường phải trả bằng tiền mặt."
+  },
+  {
+   "id": "cb-atatame-jikan",
+   "p": "conbini",
+   "lv": "N4",
+   "s": "温[あたた]めに少[すこ]しお時間[じかん]がかかりますが、よろしいですか。",
+   "sv": "Hâm nóng sẽ mất một chút thời gian, có được không ạ?",
+   "y": "Bạn đang vội, thôi không hâm nữa.",
+   "ok": {
+    "jp": "じゃあ、そのままで大丈夫[だいじょうぶ]です。",
+    "vi": "Vậy để nguyên không hâm cũng được ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、大丈夫[だいじょうぶ]です。",
+     "vi": "Vâng, không sao ạ.",
+     "why": "Nghĩa là 'được, tôi chờ' — ngược ý."
+    },
+    {
+     "jp": "早[はや]くしてください。",
+     "vi": "Làm nhanh lên.",
+     "why": "Thúc nhân viên là bất lịch sự, và không trả lời câu hỏi."
+    }
+   ],
+   "note": "そのままで = để nguyên như vậy (không hâm). Đồ đông lạnh, hộp cơm lớn thường hâm lâu hơn.",
+   "g": "ham"
+  },
+  {
+   "id": "qa-nanmei",
+   "p": "quan",
+   "lv": "N5",
+   "s": "いらっしゃいませ。何名様[なんめいさま]ですか。",
+   "sv": "Xin chào quý khách. Mấy người ạ?",
+   "y": "Bạn đi hai người.",
+   "ok": {
+    "jp": "二人[ふたり]です。",
+    "vi": "Hai người ạ."
+   },
+   "bad": [
+    {
+     "jp": "二名様[にめいさま]です。",
+     "vi": "Hai vị ạ.",
+     "why": "〜様[さま] là kính ngữ cho khách — không tự gọi mình bằng 様[さま]."
+    },
+    {
+     "jp": "二[ふた]つです。",
+     "vi": "Hai cái.",
+     "why": "二[ふた]つ dùng đếm đồ vật, không đếm người."
+    }
+   ],
+   "note": "Có thể giơ ngón tay kèm 二人[ふたり]です. Đếm người: 一人[ひとり]・二人[ふたり]・三人[さんにん]. Nói 二名[にめい]です cũng được."
+  },
+  {
+   "id": "qa-seki",
+   "p": "quan",
+   "lv": "N5",
+   "s": "こちらのお席[せき]へどうぞ。",
+   "sv": "Mời quý khách ngồi chỗ này ạ.",
+   "y": "Bạn đi một mình, muốn ngồi ghế quầy thay vì bàn lớn.",
+   "ok": {
+    "jp": "すみません、カウンターでもいいですか。",
+    "vi": "Xin lỗi, ngồi quầy có được không ạ?"
+   },
+   "bad": [
+    {
+     "jp": "いいえ。",
+     "vi": "Không.",
+     "why": "Từ chối trống không là cộc — hãy nói nguyện vọng của mình."
+    },
+    {
+     "jp": "カウンター、どうぞ。",
+     "vi": "Quầy, mời.",
+     "why": "どうぞ là lời mời người khác — không phải câu xin ngồi quầy."
+    }
+   ],
+   "note": "カウンター = dãy ghế ngồi trước quầy bếp. Muốn ngồi bàn: テーブル席[せき]でもいいですか."
+  },
+  {
+   "id": "qa-reji",
+   "p": "quan",
+   "lv": "N5",
+   "s": "お会計[かいけい]はレジでお願[ねが]いします。",
+   "sv": "Quý khách thanh toán ở quầy thu ngân ạ.",
+   "y": "Bạn muốn hỏi có trả bằng thẻ được không.",
+   "ok": {
+    "jp": "カードは使[つか]えますか。",
+    "vi": "Có dùng thẻ được không ạ?"
+   },
+   "bad": [
+    {
+     "jp": "ここで払[はら]います。",
+     "vi": "Tôi trả ở đây.",
+     "why": "Nhân viên vừa nói trả ở quầy thu ngân — không trả tại bàn."
+    },
+    {
+     "jp": "レジをお願[ねが]いします。",
+     "vi": "Nhờ cái quầy.",
+     "why": "Câu vô nghĩa, và chưa hỏi chuyện thẻ."
+    }
+   ],
+   "note": "Ở nhiều quán, ăn xong cầm phiếu 伝票[でんぴょう] trên bàn ra quầy レジ để trả. お会計[かいけい] = thanh toán."
+  },
+  {
+   "id": "qa-chuumon",
+   "p": "quan",
+   "lv": "N5",
+   "s": "ご注文[ちゅうもん]はお決[き]まりですか。",
+   "sv": "Quý khách đã chọn món chưa ạ?",
+   "y": "Bạn chưa chọn xong, muốn thêm thời gian.",
+   "ok": {
+    "jp": "すみません、もう少[すこ]し待[ま]ってください。",
+    "vi": "Xin lỗi, đợi tôi thêm chút ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、お決[き]まりです。",
+     "vi": "Vâng, đã chọn ạ.",
+     "why": "Tự dùng kính ngữ お〜 cho mình là sai; và はい là đã chọn xong — ngược ý."
+    },
+    {
+     "jp": "決[き]まりました。",
+     "vi": "Tôi chọn xong rồi.",
+     "why": "Ngược ý — nhân viên sẽ đứng chờ ghi món."
+    }
+   ],
+   "note": "Chọn xong thì bấm chuông gọi (呼[よ]び出[だ]しボタン) hoặc giơ tay gọi すみません！"
+  },
+  {
+   "id": "qa-okawari",
+   "p": "quan",
+   "lv": "N5",
+   "s": "ご飯[はん]のおかわりはいかがですか。",
+   "sv": "Quý khách có muốn thêm cơm không ạ?",
+   "y": "Bạn đã no.",
+   "ok": {
+    "jp": "いえ、大丈夫[だいじょうぶ]です。ありがとうございます。",
+    "vi": "Dạ thôi ạ, cảm ơn."
+   },
+   "bad": [
+    {
+     "jp": "おかわり、お願[ねが]いします。",
+     "vi": "Cho tôi thêm.",
+     "why": "Là xin thêm cơm — ngược ý."
+    },
+    {
+     "jp": "はい、いかがです。",
+     "vi": "Vâng, thế nào ạ.",
+     "why": "Lặp lại いかが — sai ngữ pháp, nghe vô nghĩa."
+    }
+   ],
+   "note": "おかわり = thêm bát nữa (cơm, canh, nước). Có quán ghi おかわり自由[じゆう] = thêm thoải mái.",
+   "g": "com"
+  },
+  {
+   "id": "qa-nomimono",
+   "p": "quan",
+   "lv": "N5",
+   "s": "お飲[の]み物[もの]はいかがですか。",
+   "sv": "Quý khách có dùng đồ uống không ạ?",
+   "y": "Bạn chỉ uống nước lọc, không gọi đồ uống.",
+   "ok": {
+    "jp": "いえ、お水[みず]で大丈夫[だいじょうぶ]です。",
+    "vi": "Dạ thôi, nước lọc là được ạ."
+   },
+   "bad": [
+    {
+     "jp": "コーヒーをお願[ねが]いします。",
+     "vi": "Cho tôi cà phê.",
+     "why": "Gọi cà phê (tính tiền) — ngược ý."
+    },
+    {
+     "jp": "お飲[の]み物[もの]です。",
+     "vi": "Là đồ uống.",
+     "why": "Lặp lại danh từ — không trả lời có gọi hay không."
+    }
+   ],
+   "note": "Ở nhiều quán ăn, nước lọc (お水[みず] / お冷[ひや]) được mang ra miễn phí."
+  },
+  {
+   "id": "qa-oomori",
+   "p": "quan",
+   "lv": "N5",
+   "s": "ご飯[はん]は大盛[おおも]りにしますか。",
+   "sv": "Quý khách có lấy cơm phần lớn không ạ?",
+   "y": "Bạn ăn ít, muốn ít cơm.",
+   "ok": {
+    "jp": "いえ、少[すく]なめでお願[ねが]いします。",
+    "vi": "Dạ không, cho tôi ít cơm thôi ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、お願[ねが]いします。",
+     "vi": "Vâng, nhờ anh/chị.",
+     "why": "Đồng ý lấy phần lớn — ngược ý."
+    },
+    {
+     "jp": "小[ちい]さいご飯[はん]です。",
+     "vi": "Là cơm nhỏ.",
+     "why": "Không tự nhiên — muốn ít cơm nói 少[すく]なめで hoặc 小盛[こも]りで."
+    }
+   ],
+   "note": "大盛[おおも]り = phần lớn (có quán tính thêm tiền), 普通[ふつう] = phần thường, 少[すく]なめ = ít hơn.",
+   "g": "com"
+  },
+  {
+   "id": "qa-tabako",
+   "p": "quan",
+   "lv": "N4",
+   "s": "おタバコはお吸[す]いになりますか。",
+   "sv": "Quý khách có hút thuốc không ạ?",
+   "y": "Bạn không hút thuốc.",
+   "ok": {
+    "jp": "いいえ、吸[す]いません。",
+    "vi": "Dạ không ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、お吸[す]いになります。",
+     "vi": "Vâng, tôi hút.",
+     "why": "Kính ngữ お〜になる không dùng cho mình; và はい là CÓ hút — ngược ý."
+    },
+    {
+     "jp": "タバコはありません。",
+     "vi": "Tôi không có thuốc lá.",
+     "why": "Nghĩa là 'không có thuốc lá' — không trả lời có hút hay không."
+    }
+   ],
+   "note": "Câu này để xếp chỗ 禁煙席[きんえんせき] (cấm hút) hay 喫煙席[きつえんせき] (được hút). Nay nhiều quán cấm hút hoàn toàn nên ít gặp hơn."
+  },
+  {
+   "id": "qa-ijou",
+   "p": "quan",
+   "lv": "N4",
+   "s": "ご注文[ちゅうもん]は以上[いじょう]でよろしいですか。",
+   "sv": "Quý khách gọi chừng đó thôi phải không ạ?",
+   "y": "Bạn muốn gọi thêm một ly nước cam.",
+   "ok": {
+    "jp": "あ、オレンジジュースもお願[ねが]いします。",
+    "vi": "À, cho tôi thêm ly nước cam ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、以上[いじょう]です。",
+     "vi": "Vâng, thế thôi ạ.",
+     "why": "Nghĩa là 'đủ rồi' — bạn sẽ không gọi thêm được."
+    },
+    {
+     "jp": "はい、よろしいです。",
+     "vi": "Vâng, được ạ.",
+     "why": "Khách không đáp bằng よろしい; và はい là xác nhận không gọi thêm."
+    }
+   ],
+   "note": "Nhân viên thường đọc lại món đã gọi rồi hỏi câu này. Đủ rồi thì đáp: はい / 大丈夫[だいじょうぶ]です."
+  },
+  {
+   "id": "qa-shokuzen",
+   "p": "quan",
+   "lv": "N4",
+   "s": "お飲[の]み物[もの]は食前[しょくぜん]と食後[しょくご]、どちらにお持[も]ちしましょうか。",
+   "sv": "Đồ uống mang ra trước hay sau bữa ăn ạ?",
+   "y": "Bạn muốn uống cà phê sau khi ăn.",
+   "ok": {
+    "jp": "食後[しょくご]でお願[ねが]いします。",
+    "vi": "Sau bữa ăn ạ."
+   },
+   "bad": [
+    {
+     "jp": "食前[しょくぜん]でお願[ねが]いします。",
+     "vi": "Trước bữa ăn ạ.",
+     "why": "食前[しょくぜん] = trước bữa ăn — ngược ý."
+    },
+    {
+     "jp": "はい、お持[も]ちします。",
+     "vi": "Vâng, tôi mang.",
+     "why": "お持[も]ちします là câu nhân viên nói; và không chọn trước hay sau."
+    }
+   ],
+   "note": "Cũng nghe: お飲[の]み物[もの]はお食事[しょくじ]と一緒[いっしょ]でよろしいですか / 先[さき]にお持[も]ちしますか."
+  },
+  {
+   "id": "qa-lo",
+   "p": "quan",
+   "lv": "N4",
+   "s": "ラストオーダーのお時間[じかん]ですが、ご注文[ちゅうもん]はよろしいですか。",
+   "sv": "Đã đến giờ gọi món cuối, quý khách có gọi thêm không ạ?",
+   "y": "Bạn không gọi thêm gì.",
+   "ok": {
+    "jp": "大丈夫[だいじょうぶ]です。",
+    "vi": "Không cần thêm ạ."
+   },
+   "bad": [
+    {
+     "jp": "もっとください。",
+     "vi": "Cho thêm nữa.",
+     "why": "Là xin thêm — ngược ý, mà cũng không nói thêm món gì."
+    },
+    {
+     "jp": "はい、ラストオーダーです。",
+     "vi": "Vâng, là gọi món cuối.",
+     "why": "Lặp lại lời nhân viên — không rõ có gọi hay không."
+    }
+   ],
+   "note": "ご注文[ちゅうもん]はよろしいですか ở đây = 'không gọi thêm nữa nhé?'. Muốn gọi thì nói tên món luôn."
+  },
+  {
+   "id": "qa-osage",
+   "p": "quan",
+   "lv": "N4",
+   "s": "お皿[さら]、お下[さ]げしてもよろしいですか。",
+   "sv": "Tôi dọn đĩa đi được không ạ?",
+   "y": "Bạn chưa ăn xong.",
+   "ok": {
+    "jp": "すみません、まだ食[た]べています。",
+    "vi": "Xin lỗi, tôi vẫn đang ăn ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、どうぞ。",
+     "vi": "Vâng, mời.",
+     "why": "Đồng ý cho dọn — đĩa của bạn sẽ bị mang đi."
+    },
+    {
+     "jp": "はい、お下[さ]げします。",
+     "vi": "Vâng, tôi dọn.",
+     "why": "お下[さ]げします là khiêm ngữ của nhân viên; và vẫn là đồng ý dọn."
+    }
+   ],
+   "note": "Ăn xong rồi thì đáp はい、お願[ねが]いします. Cũng nghe: お済[す]みのお皿[さら]お下[さ]げします."
+  },
+  {
+   "id": "qa-betsubetsu",
+   "p": "quan",
+   "lv": "N4",
+   "s": "お会計[かいけい]はご一緒[いっしょ]でよろしいですか。",
+   "sv": "Quý khách thanh toán chung một lần phải không ạ?",
+   "y": "Bạn và đồng nghiệp muốn trả riêng.",
+   "ok": {
+    "jp": "別々[べつべつ]でお願[ねが]いします。",
+    "vi": "Cho chúng tôi trả riêng ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、一緒[いっしょ]です。",
+     "vi": "Vâng, chung ạ.",
+     "why": "Đồng ý trả chung — ngược ý."
+    },
+    {
+     "jp": "半分[はんぶん]ください。",
+     "vi": "Cho tôi một nửa.",
+     "why": "Nghĩa là xin 'một nửa' (đồ) — không phải trả riêng."
+    }
+   ],
+   "note": "Quán đông có thể không tách hóa đơn; tốt nhất hỏi lúc gọi món: 会計[かいけい]は別々[べつべつ]にできますか."
+  },
+  {
+   "id": "qa-omatase",
+   "p": "quan",
+   "lv": "N4",
+   "s": "お待[ま]たせいたしました。ラーメンになります。",
+   "sv": "Xin lỗi đã để quý khách chờ. Mì ramen đây ạ.",
+   "y": "Bạn gọi cơm chiên, không gọi ramen.",
+   "ok": {
+    "jp": "すみません、それは頼[たの]んでいません。",
+    "vi": "Xin lỗi, tôi không gọi món đó ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、ありがとうございます。",
+     "vi": "Vâng, cảm ơn ạ.",
+     "why": "Nhận món không phải của mình — lát nữa khó đổi, và có thể bị tính tiền."
+    },
+    {
+     "jp": "これ、違[ちが]う！",
+     "vi": "Cái này sai!",
+     "why": "Quá cộc với nhân viên; nói すみません + 頼[たの]んでいません."
+    }
+   ],
+   "note": "お待[ま]たせいたしました = xin lỗi đã để chờ (câu quen khi mang món ra). Món mình gọi chờ lâu chưa ra: すみません、チャーハンはまだですか."
+  },
+  {
+   "id": "qa-tennai",
+   "p": "quan",
+   "lv": "N4",
+   "s": "店内[てんない]でお召[め]し上[あ]がりですか、お持[も]ち帰[かえ]りですか。",
+   "sv": "Quý khách ăn tại quán hay mang về ạ?",
+   "y": "Bạn ăn tại quán.",
+   "ok": {
+    "jp": "店内[てんない]でお願[ねが]いします。",
+    "vi": "Ăn tại quán ạ."
+   },
+   "bad": [
+    {
+     "jp": "持[も]ち帰[かえ]りで。",
+     "vi": "Mang về.",
+     "why": "Ngược ý — đây là mang về."
+    },
+    {
+     "jp": "ここでお召[め]し上[あ]がります。",
+     "vi": "Tôi dùng bữa ở đây.",
+     "why": "お召[め]し上[あ]がり là kính ngữ cho khách; nói về mình dùng 食[た]べます."
+    }
+   ],
+   "note": "Cũng nghe: こちらでお召[め]し上[あ]がりですか. Mang về có thể nói テイクアウトで."
+  },
+  {
+   "id": "qa-shokken",
+   "p": "quan",
+   "lv": "N4",
+   "s": "先[さき]に食券[しょっけん]をお買[か]い求[もと]めください。",
+   "sv": "Quý khách vui lòng mua vé ăn trước ạ.",
+   "y": "Bạn chưa thấy máy bán vé ở đâu.",
+   "ok": {
+    "jp": "すみません、券売機[けんばいき]はどこですか。",
+    "vi": "Xin lỗi, máy bán vé ở đâu ạ?"
+   },
+   "bad": [
+    {
+     "jp": "お金[かね]、どうぞ。",
+     "vi": "Tiền đây ạ.",
+     "why": "Quán dùng máy bán vé — không đưa tiền cho nhân viên."
+    },
+    {
+     "jp": "食券[しょっけん]はいりません。",
+     "vi": "Tôi không cần vé.",
+     "why": "Quán bắt buộc mua vé — không mua thì không gọi món được."
+    }
+   ],
+   "note": "Quán mì, quán cơm bò hay đặt 券売機[けんばいき] gần cửa: chọn món, trả tiền ở máy, rồi đưa vé cho nhân viên."
+  },
+  {
+   "id": "qa-men",
+   "p": "quan",
+   "lv": "N4",
+   "s": "麺[めん]のかたさはどうなさいますか。",
+   "sv": "Sợi mì quý khách muốn cứng hay mềm ạ?",
+   "y": "Bạn thích sợi mì hơi cứng.",
+   "ok": {
+    "jp": "かためでお願[ねが]いします。",
+    "vi": "Cho tôi sợi hơi cứng ạ."
+   },
+   "bad": [
+    {
+     "jp": "かたいです。",
+     "vi": "Cứng quá.",
+     "why": "Nghe như than phiền 'cứng'; khi chọn thì nói かためで."
+    },
+    {
+     "jp": "やわらかめで。",
+     "vi": "Hơi mềm.",
+     "why": "やわらかめ = hơi mềm — ngược ý."
+    }
+   ],
+   "note": "〜め = hơi ~ một chút: かため (hơi cứng)・普通[ふつう]・やわらかめ (hơi mềm). Vị nước dùng cũng chọn kiểu này: 濃[こ]いめ・薄[うす]め."
+  },
+  {
+   "id": "st-sagasu",
+   "p": "sieuthi",
+   "lv": "N5",
+   "s": "何[なに]かお探[さが]しですか。",
+   "sv": "Quý khách đang tìm gì ạ?",
+   "y": "Bạn chỉ xem thôi.",
+   "ok": {
+    "jp": "いえ、見[み]ているだけです。",
+    "vi": "Dạ, tôi chỉ xem thôi ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、お探[さが]しです。",
+     "vi": "Vâng, tôi đang tìm.",
+     "why": "Tự dùng お〜です cho mình là sai, và はい là có đang tìm."
+    },
+    {
+     "jp": "何[なに]もないです。",
+     "vi": "Không có gì.",
+     "why": "Nghe lạ — câu đúng là 見[み]ているだけです."
+    }
+   ],
+   "note": "Đang tìm thật thì nói: はい、〜を探[さが]しています."
+  },
+  {
+   "id": "st-kochira",
+   "p": "sieuthi",
+   "lv": "N5",
+   "s": "こちらですか。",
+   "sv": "Cái này phải không ạ?",
+   "y": "Nhân viên cầm cái màu đỏ, bạn muốn cái màu xanh bên cạnh.",
+   "ok": {
+    "jp": "いいえ、その青[あお]いのです。",
+    "vi": "Dạ không, cái màu xanh đó ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、そうです。",
+     "vi": "Vâng, đúng rồi.",
+     "why": "Đồng ý — nhưng bạn muốn cái màu xanh."
+    },
+    {
+     "jp": "こちらです。",
+     "vi": "Cái này ạ.",
+     "why": "Lặp lại lời nhân viên — không rõ bạn muốn cái nào."
+    }
+   ],
+   "note": "Chỉ đồ: これ (gần mình)・それ (gần người nghe)・あれ (xa cả hai). Lịch sự: こちら・そちら・あちら."
+  },
+  {
+   "id": "st-size",
+   "p": "sieuthi",
+   "lv": "N5",
+   "s": "サイズはSとM、どちらにしますか。",
+   "sv": "Quý khách lấy size S hay size M ạ?",
+   "y": "Bạn muốn size M.",
+   "ok": {
+    "jp": "Mでお願[ねが]いします。",
+    "vi": "Cho tôi size M ạ."
+   },
+   "bad": [
+    {
+     "jp": "Sでいいです。",
+     "vi": "Size S được rồi.",
+     "why": "Ngược ý — bạn muốn M."
+    },
+    {
+     "jp": "どちらもいいです。",
+     "vi": "Cái nào cũng được.",
+     "why": "Nhân viên không biết nên đưa cái nào; nói rõ cỡ bạn muốn."
+    }
+   ],
+   "note": "Muốn mặc thử: 試着[しちゃく]してもいいですか. Cũng nghe: どちらになさいますか."
+  },
+  {
+   "id": "st-gram",
+   "p": "sieuthi",
+   "lv": "N5",
+   "s": "お肉[にく]は何[なん]グラムにしましょうか。",
+   "sv": "Thịt lấy bao nhiêu gam ạ?",
+   "y": "Bạn muốn khoảng 300 gam.",
+   "ok": {
+    "jp": "300グラムぐらいお願[ねが]いします。",
+    "vi": "Cho tôi khoảng 300 gam ạ."
+   },
+   "bad": [
+    {
+     "jp": "300円[えん]お願[ねが]いします。",
+     "vi": "Cho tôi 300 yên.",
+     "why": "Nhầm đơn vị: 円[えん] là yên, グラム là gam."
+    },
+    {
+     "jp": "三[みっ]つください。",
+     "vi": "Cho tôi ba cái.",
+     "why": "Nhân viên hỏi số gam, không hỏi số cái."
+    }
+   ],
+   "note": "Quầy thịt, cá bán theo cân: 〜グラムぐらい (khoảng ~ gam). Cũng nghe: 何[なん]グラムにしますか."
+  },
+  {
+   "id": "st-pan",
+   "p": "sieuthi",
+   "lv": "N5",
+   "s": "このパンは今日[きょう]までです。",
+   "sv": "Bánh mì này hạn đến hôm nay ạ.",
+   "y": "Bạn định để mai mới ăn, muốn loại có hạn dài hơn.",
+   "ok": {
+    "jp": "明日[あした]までのはありますか。",
+    "vi": "Có cái hạn đến mai không ạ?"
+   },
+   "bad": [
+    {
+     "jp": "はい、今日[きょう]食[た]べます。",
+     "vi": "Vâng, hôm nay tôi ăn.",
+     "why": "Bạn định ăn ngày mai — câu này sai ý."
+    },
+    {
+     "jp": "今日[きょう]は何日[なんにち]ですか。",
+     "vi": "Hôm nay ngày mấy?",
+     "why": "Hỏi ngày — không giải quyết điều bạn cần."
+    }
+   ],
+   "note": "Trên bao bì: 賞味期限[しょうみきげん] (hạn ăn ngon nhất), 消費期限[しょうひきげん] (hạn sử dụng — quá hạn không nên ăn)."
+  },
+  {
+   "id": "st-yasui",
+   "p": "sieuthi",
+   "lv": "N5",
+   "s": "もう少[すこ]し安[やす]いのもありますよ。",
+   "sv": "Cũng có loại rẻ hơn một chút đấy ạ.",
+   "y": "Bạn muốn xem loại rẻ hơn.",
+   "ok": {
+    "jp": "本当[ほんとう]ですか。見[み]せてください。",
+    "vi": "Thật ạ? Cho tôi xem với."
+   },
+   "bad": [
+    {
+     "jp": "高[たか]いのをください。",
+     "vi": "Cho tôi cái đắt.",
+     "why": "Ngược ý."
+    },
+    {
+     "jp": "安[やす]くしてください。",
+     "vi": "Giảm giá cho tôi đi.",
+     "why": "Ở cửa hàng Nhật thường không mặc cả — nhân viên chỉ gợi ý loại rẻ hơn."
+    }
+   ],
+   "note": "〜のもあります = cũng có loại ~. Ở Nhật giá ghi sẵn, hầu như không mặc cả."
+  },
+  {
+   "id": "st-fukurowake",
+   "p": "sieuthi",
+   "lv": "N4",
+   "s": "袋[ふくろ]はお分[わ]けしますか。",
+   "sv": "Có tách riêng ra túi khác không ạ?",
+   "y": "Bạn mua cá sống và bột giặt, muốn để riêng.",
+   "ok": {
+    "jp": "はい、分[わ]けてください。",
+    "vi": "Vâng, tách riêng giúp tôi ạ."
+   },
+   "bad": [
+    {
+     "jp": "いえ、一緒[いっしょ]で大丈夫[だいじょうぶ]です。",
+     "vi": "Không, để chung được ạ.",
+     "why": "Đồng ý để chung — ngược ý."
+    },
+    {
+     "jp": "はい、お分[わ]けします。",
+     "vi": "Vâng, tôi tách.",
+     "why": "お分[わ]けします là khiêm ngữ nhân viên dùng; khách nói 分[わ]けてください."
+    }
+   ],
+   "note": "Đồ sống, đồ ướt thường được bỏ thêm túi nhỏ. Tự xếp đồ vào túi ở bàn サッカー台[だい] sau quầy tính tiền.",
+   "g": "bag"
+  },
+  {
+   "id": "st-jikan",
+   "p": "sieuthi",
+   "lv": "N4",
+   "s": "お持[も]ち帰[かえ]りのお時間[じかん]はどのくらいですか。",
+   "sv": "Quý khách mang về mất bao lâu ạ?",
+   "y": "Từ cửa hàng về nhà bạn mất khoảng 30 phút.",
+   "ok": {
+    "jp": "三十分[さんじゅっぷん]ぐらいです。",
+    "vi": "Khoảng 30 phút ạ."
+   },
+   "bad": [
+    {
+     "jp": "三十分[さんじゅっぷん]待[ま]ちます。",
+     "vi": "Tôi chờ 30 phút.",
+     "why": "Hiểu nhầm là phải chờ — nhân viên hỏi đường về nhà mất bao lâu."
+    },
+    {
+     "jp": "三時[さんじ]です。",
+     "vi": "3 giờ.",
+     "why": "三時[さんじ] là giờ đồng hồ, không phải khoảng thời gian."
+    }
+   ],
+   "note": "Tiệm bánh kem, quầy đồ tươi hỏi câu này để bỏ 保冷剤[ほれいざい] (túi gel giữ lạnh) cho đủ."
+  },
+  {
+   "id": "st-atatakai",
+   "p": "sieuthi",
+   "lv": "N4",
+   "s": "こちら、温[あたた]かいものと一緒[いっしょ]でよろしいですか。",
+   "sv": "Món này để chung với đồ nóng được không ạ?",
+   "y": "Bạn mua kem, không muốn để chung với đồ nóng.",
+   "ok": {
+    "jp": "あ、別[べつ]にしてください。",
+    "vi": "À, để riêng giúp tôi ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、大丈夫[だいじょうぶ]です。",
+     "vi": "Vâng, được ạ.",
+     "why": "Đồng ý để chung — kem dễ chảy."
+    },
+    {
+     "jp": "温[あたた]かくないです。",
+     "vi": "Nó không nóng.",
+     "why": "Không trả lời câu hỏi để chung hay để riêng."
+    }
+   ],
+   "note": "別[べつ]に = riêng ra. Cũng nghe: 冷[つめ]たいものと温[あたた]かいもの、袋[ふくろ]お分[わ]けしますか.",
+   "g": "bag"
+  },
+  {
+   "id": "st-sale",
+   "p": "sieuthi",
+   "lv": "N4",
+   "s": "こちらはセール品[ひん]のため、返品[へんぴん]・交換[こうかん]はお受[う]けできませんが、よろしいですか。",
+   "sv": "Đây là hàng giảm giá nên không đổi trả được, có được không ạ?",
+   "y": "Bạn đồng ý, vẫn mua.",
+   "ok": {
+    "jp": "はい、大丈夫[だいじょうぶ]です。",
+    "vi": "Vâng, được ạ."
+   },
+   "bad": [
+    {
+     "jp": "いいえ、買[か]います。",
+     "vi": "Không, tôi mua.",
+     "why": "いいえ ở đây = 'không được' — mâu thuẫn với 'vẫn mua'."
+    },
+    {
+     "jp": "じゃあ、返品[へんぴん]します。",
+     "vi": "Vậy tôi trả hàng.",
+     "why": "返品[へんぴん] = trả lại hàng — bạn đang mua mà."
+    }
+   ],
+   "note": "返品[へんぴん] = trả hàng, 交換[こうかん] = đổi hàng. Hàng giảm giá thường không đổi trả được."
+  },
+  {
+   "id": "st-henpin",
+   "p": "sieuthi",
+   "lv": "N4",
+   "s": "返品[へんぴん]ですね。レシートはお持[も]ちですか。",
+   "sv": "Quý khách trả hàng phải không ạ. Có mang hóa đơn không ạ?",
+   "y": "Bạn có mang hóa đơn.",
+   "ok": {
+    "jp": "はい、これです。",
+    "vi": "Vâng, đây ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、お持[も]ちです。",
+     "vi": "Vâng, tôi có mang.",
+     "why": "お持[も]ちです là kính ngữ cho người khác; nói về mình: 持[も]っています / あります."
+    },
+    {
+     "jp": "レシートはいりません。",
+     "vi": "Tôi không cần hóa đơn.",
+     "why": "Nhân viên hỏi bạn CÓ MANG không, không hỏi có cần không."
+    }
+   ],
+   "note": "Đổi trả thường cần hóa đơn và hàng còn nguyên. Muốn đổi cỡ: サイズを交換[こうかん]したいです."
+  },
+  {
+   "id": "st-jitaku",
+   "p": "sieuthi",
+   "lv": "N4",
+   "s": "ご自宅[じたく]用[よう]ですか、プレゼント用[よう]ですか。",
+   "sv": "Quý khách mua để dùng ở nhà hay để tặng ạ?",
+   "y": "Bạn mua làm quà sinh nhật.",
+   "ok": {
+    "jp": "プレゼント用[よう]でお願[ねが]いします。",
+    "vi": "Để tặng ạ."
+   },
+   "bad": [
+    {
+     "jp": "ご自宅[じたく]用[よう]です。",
+     "vi": "Dùng ở nhà ạ.",
+     "why": "Ngược ý (sẽ không được gói quà); và không tự dùng ご cho nhà mình."
+    },
+    {
+     "jp": "プレゼントをください。",
+     "vi": "Cho tôi quà.",
+     "why": "Nghe như xin quà tặng."
+    }
+   ],
+   "note": "Mua làm quà, nhân viên có thể hỏi tiếp: お包[つつ]みしますか (có gói không) / リボンはおつけしますか."
+  },
+  {
+   "id": "st-urikire",
+   "p": "sieuthi",
+   "lv": "N4",
+   "s": "申[もう]し訳[わけ]ございません。そちらは売[う]り切[き]れです。",
+   "sv": "Xin lỗi, món đó đã bán hết rồi ạ.",
+   "y": "Bạn muốn hỏi có món tương tự không.",
+   "ok": {
+    "jp": "似[に]ているものはありますか。",
+    "vi": "Có món nào giống vậy không ạ?"
+   },
+   "bad": [
+    {
+     "jp": "じゃあ、それをください。",
+     "vi": "Vậy cho tôi món đó.",
+     "why": "Món đó đã hết — xin nữa là chưa hiểu câu."
+    },
+    {
+     "jp": "売[う]ってください。",
+     "vi": "Bán cho tôi đi.",
+     "why": "売[う]り切[き]れ = đã bán hết, không còn để bán."
+    }
+   ],
+   "note": "売[う]り切[き]れ = hết hàng. Hỏi ngày có hàng lại: いつ入[はい]りますか.",
+   "g": "hethang"
+  },
+  {
+   "id": "st-ikko",
+   "p": "sieuthi",
+   "lv": "N4",
+   "s": "こちらはお一人様[ひとりさま]一点[いってん]限[かぎ]りとなっております。",
+   "sv": "Món này mỗi khách chỉ được mua một ạ.",
+   "y": "Bạn cầm 2 hộp trứng giảm giá, giờ bỏ lại 1.",
+   "ok": {
+    "jp": "あ、すみません。じゃあ、一[ひと]つにします。",
+    "vi": "À, xin lỗi. Vậy tôi lấy một thôi."
+   },
+   "bad": [
+    {
+     "jp": "二[ふた]つください。",
+     "vi": "Cho tôi hai.",
+     "why": "Nhân viên vừa nói mỗi người chỉ một."
+    },
+    {
+     "jp": "一人[ひとり]です。",
+     "vi": "Một người ạ.",
+     "why": "Nghe như trả lời 'đi mấy người' — hiểu sai câu."
+    }
+   ],
+   "note": "お一人様[ひとりさま]〜限[かぎ]り = mỗi khách tối đa ~. Hay gặp ở hàng giảm giá mạnh."
+  },
+  {
+   "id": "st-kikai",
+   "p": "sieuthi",
+   "lv": "N4",
+   "s": "お支払[しはら]いは3番[ばん]の機械[きかい]でお願[ねが]いします。",
+   "sv": "Quý khách thanh toán ở máy số 3 ạ.",
+   "y": "Bạn nghe không rõ số máy.",
+   "ok": {
+    "jp": "すみません、何番[なんばん]ですか。",
+    "vi": "Xin lỗi, máy số mấy ạ?"
+   },
+   "bad": [
+    {
+     "jp": "はい、わかりました。",
+     "vi": "Vâng, tôi hiểu rồi.",
+     "why": "Nói đã hiểu khi chưa nghe rõ — bạn sẽ đứng nhầm máy."
+    },
+    {
+     "jp": "もう一度[いちど]。",
+     "vi": "Lại lần nữa.",
+     "why": "Cộc lốc; nói đủ もう一度[いちど]お願[ねが]いします."
+    }
+   ],
+   "note": "Nhiều siêu thị để nhân viên quét mã, khách tự trả tiền ở máy (セミセルフレジ). Số máy thường hiện trên màn hình."
+  },
+  {
+   "id": "st-shishoku",
+   "p": "sieuthi",
+   "lv": "N4",
+   "s": "よろしければ、ご試食[ししょく]どうぞ。",
+   "sv": "Mời quý khách ăn thử ạ.",
+   "y": "Bạn muốn ăn thử.",
+   "ok": {
+    "jp": "あ、いただきます。",
+    "vi": "À, tôi xin ạ."
+   },
+   "bad": [
+    {
+     "jp": "お金[かね]を払[はら]います。",
+     "vi": "Tôi trả tiền.",
+     "why": "試食[ししょく] là ăn thử miễn phí — không cần trả tiền."
+    },
+    {
+     "jp": "はい、ご試食[ししょく]します。",
+     "vi": "Vâng, tôi ăn thử.",
+     "why": "Không tự dùng ご cho việc của mình; nói いただきます."
+    }
+   ],
+   "note": "よろしければ = nếu quý khách muốn. Ăn thử xong không mua cũng được; nói ありがとうございます."
+  },
+  {
+   "id": "ga-dochira",
+   "p": "ga",
+   "lv": "N5",
+   "s": "どちらまでですか。",
+   "sv": "Quý khách đi đến đâu ạ?",
+   "y": "Bạn đi taxi đến ga Himeji.",
+   "ok": {
+    "jp": "姫路駅[ひめじえき]までお願[ねが]いします。",
+    "vi": "Cho tôi đến ga Himeji ạ."
+   },
+   "bad": [
+    {
+     "jp": "姫路駅[ひめじえき]から来[き]ました。",
+     "vi": "Tôi từ ga Himeji đến.",
+     "why": "Nghĩa là 'tôi đến từ ga Himeji' — ngược hướng."
+    },
+    {
+     "jp": "姫路駅[ひめじえき]へ行[い]け。",
+     "vi": "Đi ga Himeji.",
+     "why": "Thể mệnh lệnh — rất bất lịch sự với tài xế."
+    }
+   ],
+   "note": "Không nói được địa chỉ thì đưa điện thoại: ここまでお願[ねが]いします. どちら = どこ (lịch sự).",
+   "g": "dest"
+  },
+  {
+   "id": "ga-kippu",
+   "p": "ga",
+   "lv": "N5",
+   "s": "どちらまでの切符[きっぷ]ですか。",
+   "sv": "Vé đi đến ga nào ạ?",
+   "y": "Bạn mua một vé người lớn đi Osaka.",
+   "ok": {
+    "jp": "大阪[おおさか]まで、大人[おとな]一枚[いちまい]お願[ねが]いします。",
+    "vi": "Một vé người lớn đi Osaka ạ."
+   },
+   "bad": [
+    {
+     "jp": "大阪[おおさか]から一[ひと]つ。",
+     "vi": "Từ Osaka, một cái.",
+     "why": "から = TỪ — ngược hướng; vé đếm 一枚[いちまい]."
+    },
+    {
+     "jp": "大阪[おおさか]まで、子[こ]ども一枚[いちまい]。",
+     "vi": "Một vé trẻ em đi Osaka.",
+     "why": "子[こ]ども là vé trẻ em — bạn là người lớn."
+    }
+   ],
+   "note": "片道[かたみち] = một chiều, 往復[おうふく] = khứ hồi. Dùng thẻ IC thì không cần mua vé giấy.",
+   "g": "dest"
+  },
+  {
+   "id": "ga-trunk",
+   "p": "ga",
+   "lv": "N5",
+   "s": "お荷物[にもつ]はトランクに入[い]れますか。",
+   "sv": "Hành lý có cho vào cốp xe không ạ?",
+   "y": "Bạn mang vali to, muốn để vào cốp.",
+   "ok": {
+    "jp": "はい、お願[ねが]いします。",
+    "vi": "Vâng, nhờ anh/chị ạ."
+   },
+   "bad": [
+    {
+     "jp": "いいえ、持[も]っています。",
+     "vi": "Không, tôi cầm.",
+     "why": "Từ chối — vali to sẽ phải ôm trên ghế."
+    },
+    {
+     "jp": "荷物[にもつ]は重[おも]いです。",
+     "vi": "Hành lý nặng.",
+     "why": "Chỉ nói 'nặng' — chưa trả lời có để cốp không."
+    }
+   ],
+   "note": "Tài xế thường xuống mở cốp và giúp xếp đồ. Lúc xuống xe nhớ nhắc: 荷物[にもつ]をお願[ねが]いします."
+  },
+  {
+   "id": "ga-wasuremono",
+   "p": "ga",
+   "lv": "N5",
+   "s": "どんなかばんですか。",
+   "sv": "Cái túi như thế nào ạ?",
+   "y": "Bạn để quên ba lô đen trên tàu, trong có ví.",
+   "ok": {
+    "jp": "黒[くろ]いリュックです。中[なか]に財布[さいふ]が入[はい]っています。",
+    "vi": "Ba lô màu đen ạ. Bên trong có cái ví."
+   },
+   "bad": [
+    {
+     "jp": "かばんがないです。",
+     "vi": "Không có túi.",
+     "why": "Chỉ nói 'không có túi' — nhân viên hỏi túi trông thế nào."
+    },
+    {
+     "jp": "私[わたし]のかばんです。",
+     "vi": "Là túi của tôi.",
+     "why": "Không tả hình dáng — nhân viên không tìm được."
+    }
+   ],
+   "note": "Báo đồ để quên: nói chuyến tàu mấy giờ, toa thứ mấy (何両目[なんりょうめ]), màu sắc, đồ bên trong."
+  },
+  {
+   "id": "ga-nanji",
+   "p": "ga",
+   "lv": "N5",
+   "s": "何時[なんじ]ごろの電車[でんしゃ]ですか。",
+   "sv": "Chuyến tàu khoảng mấy giờ ạ?",
+   "y": "Bạn đã đi chuyến tàu khoảng 8 giờ sáng.",
+   "ok": {
+    "jp": "朝[あさ]の8時[じ]ごろです。",
+    "vi": "Khoảng 8 giờ sáng ạ."
+   },
+   "bad": [
+    {
+     "jp": "8時間[じかん]です。",
+     "vi": "8 tiếng.",
+     "why": "8時間[じかん] = 8 TIẾNG (khoảng thời gian), không phải lúc 8 giờ."
+    },
+    {
+     "jp": "8時[じ]から乗[の]ります。",
+     "vi": "Từ 8 giờ tôi sẽ lên tàu.",
+     "why": "Nghe như chuyện chưa xảy ra — chuyến bạn đi đã qua rồi."
+    }
+   ],
+   "note": "〜ごろ = khoảng (mốc giờ). 〜ぐらい = khoảng (độ dài, số lượng): 1時間[じかん]ぐらい."
+  },
+  {
+   "id": "ga-ikimasen",
+   "p": "ga",
+   "lv": "N5",
+   "s": "この電車[でんしゃ]は大阪[おおさか]へは行[い]きません。",
+   "sv": "Tàu này không đi Osaka ạ.",
+   "y": "Bạn muốn hỏi tàu đi Osaka ở sân ga nào.",
+   "ok": {
+    "jp": "大阪[おおさか]へ行[い]く電車[でんしゃ]は何番線[なんばんせん]ですか。",
+    "vi": "Tàu đi Osaka ở sân ga số mấy ạ?"
+   },
+   "bad": [
+    {
+     "jp": "はい、行[い]きます。",
+     "vi": "Vâng, tôi đi.",
+     "why": "Nhân viên nói tàu KHÔNG đi Osaka — câu này như thể bạn vẫn lên."
+    },
+    {
+     "jp": "大阪[おおさか]は遠[とお]いですか。",
+     "vi": "Osaka có xa không?",
+     "why": "Không giúp bạn tìm đúng tàu."
+    }
+   ],
+   "note": "〜番線[ばんせん] = sân ga số ~. Trên bảng điện tử xem chữ 行[ゆ]き: 大阪[おおさか]行[ゆ]き = tàu đi Osaka."
+  },
+  {
+   "id": "ga-seatbelt",
+   "p": "ga",
+   "lv": "N5",
+   "s": "シートベルトをお願[ねが]いします。",
+   "sv": "Xin quý khách thắt dây an toàn ạ.",
+   "y": "Bạn ngồi ghế sau, không tìm thấy chỗ cài dây.",
+   "ok": {
+    "jp": "すみません、これはどこに入[い]れますか。",
+    "vi": "Xin lỗi, cái này cài vào đâu ạ?"
+   },
+   "bad": [
+    {
+     "jp": "後[うし]ろの席[せき]だから、いりません。",
+     "vi": "Ghế sau nên không cần.",
+     "why": "Ở Nhật ngồi ghế sau cũng phải thắt dây an toàn."
+    },
+    {
+     "jp": "ベルトを買[か]いたいです。",
+     "vi": "Tôi muốn mua thắt lưng.",
+     "why": "Hiểu nhầm ベルト là thắt lưng — ở đây là dây an toàn."
+    }
+   ],
+   "note": "シートベルトを締[し]める = thắt dây an toàn. Đi taxi, xe buýt đường dài đều hay được nhắc câu này."
+  },
+  {
+   "id": "ga-norikae",
+   "p": "ga",
+   "lv": "N4",
+   "s": "乗[の]り換[か]えは、あちらの階段[かいだん]を上[のぼ]って5番線[ばんせん]です。",
+   "sv": "Đổi tàu thì lên cầu thang đằng kia, ra sân ga số 5 ạ.",
+   "y": "Bạn nghe không kịp, muốn nhân viên nói chậm lại.",
+   "ok": {
+    "jp": "すみません、もう少[すこ]しゆっくりお願[ねが]いします。",
+    "vi": "Xin lỗi, nói chậm hơn chút giúp tôi ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、わかりました。",
+     "vi": "Vâng, tôi hiểu rồi.",
+     "why": "Nói hiểu khi chưa hiểu — bạn dễ đi lạc."
+    },
+    {
+     "jp": "ゆっくりして。",
+     "vi": "Thong thả đi.",
+     "why": "Quá suồng sã, và ゆっくりして còn nghe như 'cứ thong thả, nghỉ ngơi đi'."
+    }
+   ],
+   "note": "Nhờ nói chậm: ゆっくり話[はな]してください. Nhờ viết ra: 書[か]いてもらえますか."
+  },
+  {
+   "id": "ga-seisan",
+   "p": "ga",
+   "lv": "N4",
+   "s": "残高[ざんだか]が足[た]りないので、あちらの精算機[せいさんき]で精算[せいさん]をお願[ねが]いします。",
+   "sv": "Số dư không đủ, xin bù tiền ở máy bù vé đằng kia ạ.",
+   "y": "Bạn không biết máy bù vé là máy nào.",
+   "ok": {
+    "jp": "すみません、どの機械[きかい]ですか。",
+    "vi": "Xin lỗi, máy nào ạ?"
+   },
+   "bad": [
+    {
+     "jp": "お金[かね]がありません。",
+     "vi": "Tôi không có tiền.",
+     "why": "Nghĩa là 'tôi không có tiền' — nhân viên sẽ hiểu sai tình huống."
+    },
+    {
+     "jp": "カードが壊[こわ]れました。",
+     "vi": "Thẻ hỏng rồi.",
+     "why": "Thẻ không hỏng — chỉ là không đủ tiền."
+    }
+   ],
+   "note": "精算機[せいさんき] đặt gần cổng soát vé, có chữ のりこし精算[せいさん]. Thẻ thiếu tiền hoặc đi quá ga thì nạp thêm ở đây rồi qua cổng."
+  },
+  {
+   "id": "ga-chien",
+   "p": "ga",
+   "lv": "N4",
+   "s": "遅延[ちえん]証明書[しょうめいしょ]が必要[ひつよう]な方[かた]は、こちらでお配[くば]りしております。",
+   "sv": "Ai cần giấy xác nhận tàu trễ thì nhận ở đây ạ.",
+   "y": "Bạn đi làm trễ vì tàu, cần giấy nộp cho công ty.",
+   "ok": {
+    "jp": "すみません、一枚[いちまい]お願[ねが]いします。",
+    "vi": "Xin lỗi, cho tôi một tờ ạ."
+   },
+   "bad": [
+    {
+     "jp": "いいえ、大丈夫[だいじょうぶ]です。",
+     "vi": "Dạ không cần ạ.",
+     "why": "Từ chối — bạn sẽ không có giấy nộp công ty."
+    },
+    {
+     "jp": "遅[おく]れてすみません。",
+     "vi": "Xin lỗi vì đến trễ.",
+     "why": "Câu này nói với công ty, không phải với nhân viên ga."
+    }
+   ],
+   "note": "遅延[ちえん] = tàu trễ. Nhiều công ty cần giấy này khi đi làm muộn vì tàu; một số hãng tàu cho tải trên trang web."
+  },
+  {
+   "id": "ga-miawase",
+   "p": "ga",
+   "lv": "N4",
+   "s": "ただいま、大雨[おおあめ]のため運転[うんてん]を見合[みあ]わせております。",
+   "sv": "Hiện tàu đang tạm ngừng chạy do mưa lớn ạ.",
+   "y": "Bạn muốn hỏi khoảng khi nào tàu chạy lại.",
+   "ok": {
+    "jp": "いつごろ動[うご]きますか。",
+    "vi": "Khoảng khi nào tàu chạy lại ạ?"
+   },
+   "bad": [
+    {
+     "jp": "見合[みあ]わせはどこですか。",
+     "vi": "'Miawase' ở đâu ạ?",
+     "why": "見合[みあ]わせ không phải địa điểm — nghĩa là 'tạm ngừng chạy'."
+    },
+    {
+     "jp": "じゃあ、乗[の]ります。",
+     "vi": "Vậy tôi lên tàu.",
+     "why": "Tàu đang ngừng — lên cũng không đi được."
+    }
+   ],
+   "note": "運転[うんてん]見合[みあ]わせ = tạm ngừng chạy; 運転[うんてん]再開[さいかい] = chạy lại. Báo công ty: 電車[でんしゃ]が止[と]まっていて、遅[おく]れます."
+  },
+  {
+   "id": "ga-michi",
+   "p": "ga",
+   "lv": "N4",
+   "s": "高速[こうそく]を使[つか]ってもよろしいですか。",
+   "sv": "Đi đường cao tốc có được không ạ?",
+   "y": "Bạn không muốn đi cao tốc vì tốn thêm phí.",
+   "ok": {
+    "jp": "いえ、下[した]の道[みち]でお願[ねが]いします。",
+    "vi": "Dạ không, đi đường thường ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、どうぞ。",
+     "vi": "Vâng, cứ đi.",
+     "why": "Đồng ý đi cao tốc — phí cao tốc thường do khách trả thêm."
+    },
+    {
+     "jp": "下[した]です。",
+     "vi": "Ở dưới.",
+     "why": "Nói thiếu, nghe như 'ở dưới' — nói 下[した]の道[みち]で."
+    }
+   ],
+   "note": "高速[こうそく] = đường cao tốc; 下[した]の道[みち] = đường thường."
+  },
+  {
+   "id": "ga-konohen",
+   "p": "ga",
+   "lv": "N4",
+   "s": "この辺[へん]でよろしいですか。",
+   "sv": "Dừng quanh đây được không ạ?",
+   "y": "Bạn muốn đi thêm một đoạn, đến trước cửa tòa nhà.",
+   "ok": {
+    "jp": "もう少[すこ]し先[さき]までお願[ねが]いします。",
+    "vi": "Đi thêm chút nữa giúp tôi ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、ここで。",
+     "vi": "Vâng, ở đây.",
+     "why": "Đồng ý dừng ở đây — ngược ý."
+    },
+    {
+     "jp": "この辺[へん]です。",
+     "vi": "Quanh đây ạ.",
+     "why": "Lặp lại — tài xế sẽ hiểu là dừng luôn."
+    }
+   ],
+   "note": "Muốn dừng: ここで止[と]めてください. Chỉ đường: 次[つぎ]の信号[しんごう]を右[みぎ]へお願[ねが]いします."
+  },
+  {
+   "id": "ga-ryoushuusho",
+   "p": "ga",
+   "lv": "N4",
+   "s": "領収書[りょうしゅうしょ]はご入用[いりよう]ですか。",
+   "sv": "Quý khách có cần biên lai không ạ?",
+   "y": "Bạn cần biên lai để công ty thanh toán lại.",
+   "ok": {
+    "jp": "はい、お願[ねが]いします。",
+    "vi": "Vâng, cho tôi xin ạ."
+   },
+   "bad": [
+    {
+     "jp": "大丈夫[だいじょうぶ]です。",
+     "vi": "Không cần ạ.",
+     "why": "Nghĩa là không cần — bạn sẽ không có giấy nộp công ty."
+    },
+    {
+     "jp": "領収書[りょうしゅうしょ]はいいです。",
+     "vi": "Biên lai thì thôi.",
+     "why": "〜はいいです thường hiểu là 'không cần' — ngược ý."
+    }
+   ],
+   "note": "ご入用[いりよう] = cần (lịch sự). 領収書[りょうしゅうしょ] là biên lai (giấy tờ chi phí); レシート là hóa đơn in máy."
+  },
+  {
+   "id": "ga-shitei",
+   "p": "ga",
+   "lv": "N4",
+   "s": "指定席[していせき]と自由席[じゆうせき]、どちらになさいますか。",
+   "sv": "Quý khách lấy ghế chỉ định (có số ghế) hay ghế tự do ạ?",
+   "y": "Bạn muốn ghế tự do cho rẻ hơn.",
+   "ok": {
+    "jp": "自由席[じゆうせき]でお願[ねが]いします。",
+    "vi": "Cho tôi ghế tự do ạ."
+   },
+   "bad": [
+    {
+     "jp": "指定席[していせき]でお願[ねが]いします。",
+     "vi": "Cho tôi ghế chỉ định ạ.",
+     "why": "指定席[していせき] là ghế có số, đắt hơn — ngược ý."
+    },
+    {
+     "jp": "自由[じゆう]です。",
+     "vi": "Tôi tự do.",
+     "why": "Nói thiếu, nghe như 'tôi tự do' — nói 自由席[じゆうせき]で."
+    }
+   ],
+   "note": "自由席[じゆうせき] không có số ghế, ai đến trước ngồi trước; ngày đông khách có thể phải đứng."
+  },
+  {
+   "id": "ga-seiriken",
+   "p": "ga",
+   "lv": "N4",
+   "s": "整理券[せいりけん]をお取[と]りください。",
+   "sv": "Xin quý khách lấy phiếu số khi lên xe ạ.",
+   "y": "Bạn đi xe buýt trả tiền mặt nhưng không thấy chỗ lấy phiếu.",
+   "ok": {
+    "jp": "すみません、整理券[せいりけん]はどこですか。",
+    "vi": "Xin lỗi, phiếu lấy ở đâu ạ?"
+   },
+   "bad": [
+    {
+     "jp": "お金[かね]を今[いま]払[はら]います。",
+     "vi": "Tôi trả tiền bây giờ.",
+     "why": "Xe buýt kiểu này trả tiền lúc XUỐNG — lúc lên chỉ lấy phiếu."
+    },
+    {
+     "jp": "整理券[せいりけん]はいりません。",
+     "vi": "Tôi không cần phiếu.",
+     "why": "Trả tiền mặt mà không có phiếu thì lúc xuống khó biết phải trả bao nhiêu."
+    }
+   ],
+   "note": "Nhiều tuyến xe buýt địa phương: lên xe lấy 整理券[せいりけん] (hoặc chạm thẻ IC); lúc xuống nhìn số trên phiếu và bảng giá phía trước để trả."
+  },
+  {
+   "id": "bd-nakami",
+   "p": "buudien",
+   "lv": "N5",
+   "s": "中身[なかみ]は何[なん]ですか。",
+   "sv": "Bên trong là gì ạ?",
+   "y": "Bạn gửi quần áo và bánh kẹo về Việt Nam.",
+   "ok": {
+    "jp": "服[ふく]とお菓子[かし]です。",
+    "vi": "Quần áo với bánh kẹo ạ."
+   },
+   "bad": [
+    {
+     "jp": "ベトナムです。",
+     "vi": "Việt Nam ạ.",
+     "why": "Nhân viên hỏi đồ bên trong, không hỏi gửi đi đâu."
+    },
+    {
+     "jp": "何[なに]もないです。",
+     "vi": "Không có gì.",
+     "why": "Nghe như hộp rỗng — đáng ngờ, và sai sự thật."
+    }
+   ],
+   "note": "Gửi quốc tế phải khai đồ bên trong. Một số thứ không gửi được hoặc bị hạn chế (pin, đồ dễ cháy…) — hỏi trước: これは送[おく]れますか."
+  },
+  {
+   "id": "bd-kitte",
+   "p": "buudien",
+   "lv": "N5",
+   "s": "何円[なんえん]の切手[きって]を何枚[なんまい]ですか。",
+   "sv": "Tem loại bao nhiêu yên, lấy mấy tờ ạ?",
+   "y": "Bạn muốn 5 con tem loại 100 yên.",
+   "ok": {
+    "jp": "100円[えん]のを5枚[まい]お願[ねが]いします。",
+    "vi": "Cho tôi 5 tem loại 100 yên ạ."
+   },
+   "bad": [
+    {
+     "jp": "5円[えん]のを100枚[まい]お願[ねが]いします。",
+     "vi": "Cho tôi 100 tem loại 5 yên.",
+     "why": "Đảo ngược giá tem và số lượng."
+    },
+    {
+     "jp": "切手[きって]を100円[えん]ください。",
+     "vi": "Cho tôi tem 100 yên.",
+     "why": "Thiếu số lượng — nhân viên không biết bạn cần mấy tờ."
+    }
+   ],
+   "note": "Tem đếm bằng 〜枚[まい]. Không biết dán bao nhiêu thì đưa thư và hỏi: いくらの切手[きって]を貼[は]ればいいですか."
+  },
+  {
+   "id": "bd-dochira",
+   "p": "buudien",
+   "lv": "N5",
+   "s": "どちらへ送[おく]りますか。",
+   "sv": "Gửi đi đâu ạ?",
+   "y": "Bạn gửi về Hà Nội, Việt Nam.",
+   "ok": {
+    "jp": "ベトナムのハノイです。",
+    "vi": "Hà Nội, Việt Nam ạ."
+   },
+   "bad": [
+    {
+     "jp": "ベトナム人[じん]です。",
+     "vi": "Tôi là người Việt Nam.",
+     "why": "Nói quốc tịch — không phải nơi nhận."
+    },
+    {
+     "jp": "郵便局[ゆうびんきょく]から送[おく]ります。",
+     "vi": "Gửi từ bưu điện.",
+     "why": "Nói nơi gửi — nhân viên hỏi gửi ĐẾN đâu."
+    }
+   ],
+   "note": "Gửi quốc tế thường điền phiếu bằng chữ La-tinh: tên, địa chỉ, số điện thoại người nhận."
+  },
+  {
+   "id": "bd-otodoke",
+   "p": "buudien",
+   "lv": "N5",
+   "s": "お荷物[にもつ]のお届[とど]けです。",
+   "sv": "Tôi giao hàng đây ạ.",
+   "y": "Bạn đang ở nhà, ra mở cửa ngay.",
+   "ok": {
+    "jp": "はい、今[いま]行[い]きます。",
+    "vi": "Vâng, tôi ra ngay ạ."
+   },
+   "bad": [
+    {
+     "jp": "いりません。",
+     "vi": "Không cần.",
+     "why": "Nghĩa là 'không cần' — người giao có thể mang hàng đi."
+    },
+    {
+     "jp": "はい、来[き]てください。",
+     "vi": "Vâng, hãy đến đây.",
+     "why": "Người giao đã đứng trước cửa — nói 今[いま]行[い]きます hoặc 少々[しょうしょう]お待[ま]ちください."
+    }
+   ],
+   "note": "Thường nghe qua chuông cửa (インターホン). Nhận hàng có thể được nhờ: ハンコかサインをお願[ねが]いします."
+  },
+  {
+   "id": "bd-hako",
+   "p": "buudien",
+   "lv": "N5",
+   "s": "箱[はこ]はお持[も]ちですか。",
+   "sv": "Quý khách có mang hộp không ạ?",
+   "y": "Bạn không có hộp, muốn mua hộp ở đây.",
+   "ok": {
+    "jp": "いいえ、ないです。ここで買[か]えますか。",
+    "vi": "Dạ không có. Ở đây có bán không ạ?"
+   },
+   "bad": [
+    {
+     "jp": "はい、持[も]っています。",
+     "vi": "Vâng, tôi có.",
+     "why": "Nói có hộp — sai sự thật."
+    },
+    {
+     "jp": "箱[はこ]は大[おお]きいです。",
+     "vi": "Hộp to.",
+     "why": "Không trả lời có mang hay không."
+    }
+   ],
+   "note": "Bưu điện thường có bán hộp các cỡ và băng dính."
+  },
+  {
+   "id": "bd-namae",
+   "p": "buudien",
+   "lv": "N5",
+   "s": "こちらにお名前[なまえ]とご住所[じゅうしょ]をお願[ねが]いします。",
+   "sv": "Xin ghi tên và địa chỉ vào đây ạ.",
+   "y": "Bạn muốn hỏi viết bằng chữ La-tinh có được không.",
+   "ok": {
+    "jp": "ローマ字[じ]でもいいですか。",
+    "vi": "Viết bằng chữ La-tinh được không ạ?"
+   },
+   "bad": [
+    {
+     "jp": "私[わたし]の名前[なまえ]はグエンです。",
+     "vi": "Tên tôi là Nguyễn.",
+     "why": "Nhân viên bảo VIẾT vào giấy, không hỏi tên."
+    },
+    {
+     "jp": "お名前[なまえ]とご住所[じゅうしょ]です。",
+     "vi": "Quý danh và quý địa chỉ.",
+     "why": "Lặp lại câu, lại tự dùng お / ご cho tên, địa chỉ của mình."
+    }
+   ],
+   "note": "Gửi trong nước nên viết địa chỉ bằng chữ Nhật; có thể chép từ 在留[ざいりゅう]カード."
+  },
+  {
+   "id": "bd-sokutatsu",
+   "p": "buudien",
+   "lv": "N4",
+   "s": "速達[そくたつ]にしますか。",
+   "sv": "Có gửi nhanh không ạ?",
+   "y": "Bạn không gấp, gửi thường.",
+   "ok": {
+    "jp": "いえ、普通[ふつう]でお願[ねが]いします。",
+    "vi": "Dạ không, gửi thường ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、速達[そくたつ]で。",
+     "vi": "Vâng, gửi nhanh.",
+     "why": "Gửi nhanh tốn thêm phí — ngược ý."
+    },
+    {
+     "jp": "早[はや]くないです。",
+     "vi": "Không nhanh.",
+     "why": "Nghĩa là 'nó không nhanh' — không trả lời có chọn gửi nhanh không."
+    }
+   ],
+   "note": "速達[そくたつ] = gửi nhanh (tốn thêm phí). 普通[ふつう] = gửi thường."
+  },
+  {
+   "id": "bd-fuzai",
+   "p": "buudien",
+   "lv": "N4",
+   "s": "ご不在[ふざい]連絡票[れんらくひょう]はお持[も]ちですか。",
+   "sv": "Quý khách có mang phiếu báo vắng nhà không ạ?",
+   "y": "Bạn có mang phiếu theo.",
+   "ok": {
+    "jp": "はい、これです。",
+    "vi": "Vâng, đây ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、不在[ふざい]です。",
+     "vi": "Vâng, tôi vắng nhà.",
+     "why": "不在[ふざい] = vắng nhà — nói vậy khi đang đứng ở quầy là vô lý."
+    },
+    {
+     "jp": "連絡[れんらく]しません。",
+     "vi": "Tôi không liên lạc.",
+     "why": "Hiểu sai — nhân viên hỏi có mang tờ phiếu không."
+    }
+   ],
+   "note": "Khi bạn vắng nhà, người giao để tờ 不在[ふざい]連絡票[れんらくひょう] vào hộp thư; mang tờ đó và 在留[ざいりゅう]カード ra bưu điện để nhận."
+  },
+  {
+   "id": "bd-saihaitatsu",
+   "p": "buudien",
+   "lv": "N4",
+   "s": "再配達[さいはいたつ]はいつがよろしいですか。",
+   "sv": "Quý khách muốn giao lại vào lúc nào ạ?",
+   "y": "Ban ngày bạn đi làm, muốn giao tối mai từ 19 đến 21 giờ.",
+   "ok": {
+    "jp": "明日[あした]の19時[じ]から21時[じ]でお願[ねが]いします。",
+    "vi": "Tối mai từ 19 đến 21 giờ ạ."
+   },
+   "bad": [
+    {
+     "jp": "明日[あした]の朝[あさ]でお願[ねが]いします。",
+     "vi": "Sáng mai ạ.",
+     "why": "Buổi sáng bạn đi làm — hàng lại không ai nhận."
+    },
+    {
+     "jp": "いつでもいいです。",
+     "vi": "Lúc nào cũng được.",
+     "why": "Ban ngày bạn vắng nhà — 'lúc nào cũng được' sẽ lại bị giao hụt."
+    }
+   ],
+   "note": "再配達[さいはいたつ] = giao lại. Thường đặt qua mã QR hoặc số điện thoại in trên phiếu báo vắng nhà."
+  },
+  {
+   "id": "bd-inkan",
+   "p": "buudien",
+   "lv": "N4",
+   "s": "ご印鑑[いんかん]かサインをお願[ねが]いします。",
+   "sv": "Xin đóng dấu hoặc ký tên ạ.",
+   "y": "Bạn không có con dấu, muốn ký tên.",
+   "ok": {
+    "jp": "サインでいいですか。",
+    "vi": "Ký tên được không ạ?"
+   },
+   "bad": [
+    {
+     "jp": "印鑑[いんかん]がないので、受[う]け取[と]れません。",
+     "vi": "Tôi không có dấu nên không nhận được.",
+     "why": "Không có dấu thì ký tên cũng được — không cần từ chối nhận."
+    },
+    {
+     "jp": "はい、ご印鑑[いんかん]を押[お]します。",
+     "vi": "Vâng, tôi đóng quý dấu.",
+     "why": "ご印鑑[いんかん] là kính ngữ — dấu của mình chỉ gọi 印鑑[いんかん] / ハンコ; mà bạn cũng không có dấu."
+    }
+   ],
+   "note": "Ký tên bằng chữ La-tinh hay katakana đều được. ハンコ = 印鑑[いんかん] (cách nói thường)."
+  },
+  {
+   "id": "bd-chakubarai",
+   "p": "buudien",
+   "lv": "N4",
+   "s": "送料[そうりょう]は元払[もとばら]いですか、着払[ちゃくばら]いですか。",
+   "sv": "Phí gửi quý khách trả bây giờ hay người nhận trả ạ?",
+   "y": "Bạn trả phí luôn bây giờ.",
+   "ok": {
+    "jp": "今[いま]払[はら]います。",
+    "vi": "Tôi trả bây giờ ạ."
+   },
+   "bad": [
+    {
+     "jp": "着払[ちゃくばら]いでお願[ねが]いします。",
+     "vi": "Người nhận trả ạ.",
+     "why": "着払[ちゃくばら]い = người nhận trả khi nhận hàng — ngược ý."
+    },
+    {
+     "jp": "払[はら]いません。",
+     "vi": "Tôi không trả.",
+     "why": "Nghĩa là 'tôi không trả tiền'."
+    }
+   ],
+   "note": "元払[もとばら]い = người gửi trả trước; 着払[ちゃくばら]い = người nhận trả. Cũng có thể đáp 元払[もとばら]いで."
+  },
+  {
+   "id": "bd-okihai",
+   "p": "buudien",
+   "lv": "N4",
+   "s": "置[お]き配[はい]をご希望[きぼう]ですか。",
+   "sv": "Quý khách có muốn để hàng trước cửa không ạ?",
+   "y": "Bạn đang ở nhà, muốn nhận tận tay.",
+   "ok": {
+    "jp": "いえ、家[いえ]にいるので、受[う]け取[と]ります。",
+    "vi": "Dạ không, tôi ở nhà nên nhận luôn ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、置[お]いてください。",
+     "vi": "Vâng, cứ để đó.",
+     "why": "Đồng ý để trước cửa — ngược ý."
+    },
+    {
+     "jp": "家[いえ]にいません。",
+     "vi": "Tôi không có nhà.",
+     "why": "Sai sự thật — người giao sẽ để hàng lại hoặc mang về."
+    }
+   ],
+   "note": "置[お]き配[はい] = để hàng trước cửa, không cần ký nhận. Đồ đắt tiền nên nhận tận tay."
+  },
+  {
+   "id": "bd-funabin",
+   "p": "buudien",
+   "lv": "N4",
+   "s": "航空便[こうくうびん]と船便[ふなびん]、どちらにしますか。",
+   "sv": "Gửi đường hàng không hay đường biển ạ?",
+   "y": "Bạn không gấp, muốn gửi cho rẻ.",
+   "ok": {
+    "jp": "船便[ふなびん]でお願[ねが]いします。",
+    "vi": "Gửi đường biển ạ."
+   },
+   "bad": [
+    {
+     "jp": "航空便[こうくうびん]でお願[ねが]いします。",
+     "vi": "Gửi đường hàng không ạ.",
+     "why": "Hàng không nhanh nhưng đắt hơn — ngược ý."
+    },
+    {
+     "jp": "安[やす]いです。",
+     "vi": "Rẻ ạ.",
+     "why": "Nghĩa là 'nó rẻ' — chưa chọn cách gửi."
+    }
+   ],
+   "note": "航空便[こうくうびん] nhanh, đắt hơn; 船便[ふなびん] rẻ hơn nhưng chậm hơn nhiều. Hỏi giá: それぞれいくらですか."
+  },
+  {
+   "id": "bd-omosa",
+   "p": "buudien",
+   "lv": "N4",
+   "s": "重[おも]さを量[はか]りますので、こちらに載[の]せてください。",
+   "sv": "Xin đặt lên đây để cân ạ.",
+   "y": "Bạn muốn biết phí gửi bao nhiêu.",
+   "ok": {
+    "jp": "いくらになりますか。",
+    "vi": "Hết bao nhiêu tiền ạ?"
+   },
+   "bad": [
+    {
+     "jp": "重[おも]さは量[はか]らないでください。",
+     "vi": "Đừng cân.",
+     "why": "Không cân thì không tính được phí — mà bạn đang muốn biết giá."
+    },
+    {
+     "jp": "重[おも]いです。",
+     "vi": "Nặng lắm.",
+     "why": "Chỉ nói 'nặng' — chưa hỏi phí."
+    }
+   ],
+   "note": "Phí gửi tính theo cân nặng, kích thước và nơi nhận. いくらになりますか = hết bao nhiêu (lịch sự)."
+  },
+  {
+   "id": "dv-kyou",
+   "p": "dichvu",
+   "lv": "N5",
+   "s": "今日[きょう]はどうされますか。",
+   "sv": "Hôm nay quý khách muốn làm kiểu gì ạ?",
+   "y": "Bạn đến tiệm tóc, chỉ muốn cắt.",
+   "ok": {
+    "jp": "カットをお願[ねが]いします。",
+    "vi": "Cho tôi cắt tóc ạ."
+   },
+   "bad": [
+    {
+     "jp": "元気[げんき]です。",
+     "vi": "Tôi khỏe.",
+     "why": "Hiểu nhầm thành hỏi thăm sức khỏe — ở tiệm tóc, câu này hỏi bạn muốn làm gì."
+    },
+    {
+     "jp": "どうもしません。",
+     "vi": "Tôi không làm gì cả.",
+     "why": "Vô lý — bạn đến để cắt tóc."
+    }
+   ],
+   "note": "Dịch vụ: カット (cắt)・シャンプー (gội)・カラー (nhuộm)・パーマ (uốn). Có thể đưa ảnh mẫu: こんな感[かん]じにしたいです."
+  },
+  {
+   "id": "dv-nagasa",
+   "p": "dichvu",
+   "lv": "N5",
+   "s": "長[なが]さはどのくらいにしますか。",
+   "sv": "Muốn để tóc dài chừng nào ạ?",
+   "y": "Bạn muốn cắt bớt khoảng 3 cm.",
+   "ok": {
+    "jp": "3センチぐらい切[き]ってください。",
+    "vi": "Cắt bớt khoảng 3 cm giúp tôi ạ."
+   },
+   "bad": [
+    {
+     "jp": "3センチにしてください。",
+     "vi": "Để còn 3 cm.",
+     "why": "Nghĩa là để tóc CÒN 3 cm — sẽ rất ngắn."
+    },
+    {
+     "jp": "長[なが]いです。",
+     "vi": "Dài ạ.",
+     "why": "Chỉ nói 'dài' — thợ không biết cắt bao nhiêu."
+    }
+   ],
+   "note": "〜切[き]ってください = cắt BỚT ~; 〜にしてください = để CÒN ~. Chỉ tay lên tóc cho chắc: ここまで."
+  },
+  {
+   "id": "dv-shampoo",
+   "p": "dichvu",
+   "lv": "N5",
+   "s": "シャンプーはどうしますか。",
+   "sv": "Có gội đầu không ạ?",
+   "y": "Bạn không muốn gội.",
+   "ok": {
+    "jp": "シャンプーはなしでお願[ねが]いします。",
+    "vi": "Không gội ạ."
+   },
+   "bad": [
+    {
+     "jp": "シャンプーをください。",
+     "vi": "Cho tôi dầu gội.",
+     "why": "Nghe như xin chai dầu gội — mà bạn lại không muốn gội."
+    },
+    {
+     "jp": "はい、どうします。",
+     "vi": "Vâng, làm sao.",
+     "why": "Lặp lại câu hỏi — vô nghĩa."
+    }
+   ],
+   "note": "〜なしで = không có ~; 〜ありで = có ~."
+  },
+  {
+   "id": "dv-yoyaku",
+   "p": "dichvu",
+   "lv": "N5",
+   "s": "ご予約[よやく]はありますか。",
+   "sv": "Quý khách có đặt lịch trước không ạ?",
+   "y": "Bạn không đặt lịch trước.",
+   "ok": {
+    "jp": "いいえ、ないです。",
+    "vi": "Dạ không có ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、予約[よやく]します。",
+     "vi": "Vâng, tôi sẽ đặt.",
+     "why": "Nghĩa là 'sẽ đặt' — nhân viên hỏi bạn ĐÃ đặt chưa."
+    },
+    {
+     "jp": "はい、あります。",
+     "vi": "Vâng, có.",
+     "why": "Nói có đặt — sai sự thật."
+    }
+   ],
+   "note": "Không đặt trước thì hỏi: 今[いま]から大丈夫[だいじょうぶ]ですか. Có đặt: 〜時[じ]に予約[よやく]したグエンです."
+  },
+  {
+   "id": "dv-otsukare",
+   "p": "dichvu",
+   "lv": "N5",
+   "s": "お疲[つか]れさまでした。いかがですか。",
+   "sv": "Xong rồi ạ. Quý khách thấy thế nào ạ?",
+   "y": "Bạn hài lòng với kiểu tóc.",
+   "ok": {
+    "jp": "いいですね。ありがとうございます。",
+    "vi": "Đẹp quá. Cảm ơn anh/chị ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、疲[つか]れました。",
+     "vi": "Vâng, tôi mệt rồi.",
+     "why": "お疲[つか]れさまでした ở đây là lời báo xong việc — không hỏi bạn có mệt không."
+    },
+    {
+     "jp": "普通[ふつう]です。",
+     "vi": "Bình thường thôi.",
+     "why": "Nghe như chê, kém lịch sự — không thể hiện bạn hài lòng."
+    }
+   ],
+   "note": "お疲[つか]れさまでした ở đây = xong rồi ạ. Ra về: ありがとうございました.",
+   "g": "toc"
+  },
+  {
+   "id": "dv-bangoufuda",
+   "p": "dichvu",
+   "lv": "N4",
+   "s": "番号札[ばんごうふだ]をお取[と]りになって、お待[ま]ちください。",
+   "sv": "Xin lấy phiếu số thứ tự rồi chờ ạ.",
+   "y": "Bạn không thấy máy lấy số ở đâu.",
+   "ok": {
+    "jp": "すみません、番号札[ばんごうふだ]はどこで取[と]りますか。",
+    "vi": "Xin lỗi, lấy phiếu số ở đâu ạ?"
+   },
+   "bad": [
+    {
+     "jp": "はい、待[ま]ちます。",
+     "vi": "Vâng, tôi chờ.",
+     "why": "Chưa lấy số thì chờ mãi cũng không được gọi."
+    },
+    {
+     "jp": "番号[ばんごう]はありません。",
+     "vi": "Không có số.",
+     "why": "Chỉ nói 'không có số' — chưa hỏi chỗ lấy."
+    }
+   ],
+   "note": "Ngân hàng, cửa hàng điện thoại thường có máy phát 番号札[ばんごうふだ] ở lối vào; chọn loại việc trên màn hình rồi lấy phiếu."
+  },
+  {
+   "id": "dv-honnin",
+   "p": "dichvu",
+   "lv": "N4",
+   "s": "ご本人[ほんにん]確認[かくにん]書類[しょるい]はお持[も]ちですか。",
+   "sv": "Quý khách có mang giấy tờ tùy thân không ạ?",
+   "y": "Bạn có mang thẻ cư trú.",
+   "ok": {
+    "jp": "在留[ざいりゅう]カードでいいですか。",
+    "vi": "Thẻ cư trú được không ạ?"
+   },
+   "bad": [
+    {
+     "jp": "はい、本人[ほんにん]です。",
+     "vi": "Vâng, tôi là chính chủ.",
+     "why": "Nhân viên hỏi GIẤY TỜ, không hỏi bạn có phải chính chủ không."
+    },
+    {
+     "jp": "書類[しょるい]は会社[かいしゃ]にあります。",
+     "vi": "Giấy tờ ở công ty.",
+     "why": "Sai — bạn đang mang thẻ cư trú theo người."
+    }
+   ],
+   "note": "本人[ほんにん]確認[かくにん]書類[しょるい] = giấy tờ tùy thân: 在留[ざいりゅう]カード, hộ chiếu, マイナンバーカード…"
+  },
+  {
+   "id": "dv-ansho",
+   "p": "dichvu",
+   "lv": "N4",
+   "s": "暗証番号[あんしょうばんごう]をご入力[にゅうりょく]ください。",
+   "sv": "Xin nhập mã PIN ạ.",
+   "y": "Bạn quên mã PIN.",
+   "ok": {
+    "jp": "すみません、暗証番号[あんしょうばんごう]を忘[わす]れてしまいました。",
+    "vi": "Xin lỗi, tôi quên mất mã PIN rồi."
+   },
+   "bad": [
+    {
+     "jp": "はい、入力[にゅうりょく]します。",
+     "vi": "Vâng, tôi nhập.",
+     "why": "Bạn quên mã — nhập bừa nhiều lần có thể bị khóa thẻ."
+    },
+    {
+     "jp": "暗証番号[あんしょうばんごう]は1234です。",
+     "vi": "Mã PIN là 1234.",
+     "why": "Không bao giờ đọc mã PIN ra miệng — và bạn cũng không nhớ mã."
+    }
+   ],
+   "note": "Nhập sai nhiều lần thẻ có thể bị khóa. 〜てしまいました = lỡ ~ mất rồi."
+  },
+  {
+   "id": "dv-madoguchi",
+   "p": "dichvu",
+   "lv": "N4",
+   "s": "ATMのご利用[りよう]ですか、窓口[まどぐち]のご利用[りよう]ですか。",
+   "sv": "Quý khách dùng ATM hay làm ở quầy giao dịch ạ?",
+   "y": "Bạn muốn đổi địa chỉ đăng ký tài khoản ngân hàng.",
+   "ok": {
+    "jp": "窓口[まどぐち]です。住所[じゅうしょ]を変[か]えたいです。",
+    "vi": "Ở quầy ạ. Tôi muốn đổi địa chỉ."
+   },
+   "bad": [
+    {
+     "jp": "ATMでお願[ねが]いします。",
+     "vi": "Dùng ATM ạ.",
+     "why": "ATM không đổi địa chỉ được — việc này làm ở quầy."
+    },
+    {
+     "jp": "窓[まど]です。",
+     "vi": "Cửa sổ ạ.",
+     "why": "窓[まど] là cửa sổ — quầy giao dịch là 窓口[まどぐち]."
+    }
+   ],
+   "note": "Chuyển nhà nhớ báo đổi địa chỉ với ngân hàng, nhà mạng… 住所[じゅうしょ]変更[へんこう] = đổi địa chỉ."
+  },
+  {
+   "id": "dv-yuusou",
+   "p": "dichvu",
+   "lv": "N4",
+   "s": "キャッシュカードは後日[ごじつ]、ご自宅[じたく]に郵送[ゆうそう]いたします。",
+   "sv": "Thẻ ATM sẽ được gửi về nhà quý khách sau ạ.",
+   "y": "Bạn muốn hỏi mất khoảng bao lâu.",
+   "ok": {
+    "jp": "どのくらいかかりますか。",
+    "vi": "Mất khoảng bao lâu ạ?"
+   },
+   "bad": [
+    {
+     "jp": "今日[きょう]ください。",
+     "vi": "Cho tôi hôm nay.",
+     "why": "Nhân viên vừa nói thẻ gửi sau — đòi hôm nay không được."
+    },
+    {
+     "jp": "郵便局[ゆうびんきょく]に取[と]りに行[い]きます。",
+     "vi": "Tôi sẽ ra bưu điện lấy.",
+     "why": "Thẻ được gửi về nhà — không cần ra bưu điện (trừ khi bạn vắng nhà lúc giao)."
+    }
+   ],
+   "note": "後日[ごじつ] = hôm khác, sau này. Thẻ thường gửi bằng thư phải ký nhận — để ý phiếu báo vắng nhà."
+  },
+  {
+   "id": "dv-matsu",
+   "p": "dichvu",
+   "lv": "N4",
+   "s": "ただいま、1時間[じかん]ほどお待[ま]ちいただきますが、よろしいですか。",
+   "sv": "Bây giờ phải chờ khoảng 1 tiếng, có được không ạ?",
+   "y": "Bạn không chờ được, muốn đặt hẹn ngày khác.",
+   "ok": {
+    "jp": "じゃあ、別[べつ]の日[ひ]に予約[よやく]できますか。",
+    "vi": "Vậy tôi đặt hẹn ngày khác được không ạ?"
+   },
+   "bad": [
+    {
+     "jp": "はい、大丈夫[だいじょうぶ]です。",
+     "vi": "Vâng, không sao ạ.",
+     "why": "Đồng ý chờ 1 tiếng — ngược ý."
+    },
+    {
+     "jp": "1時[じ]ですか。",
+     "vi": "1 giờ ạ?",
+     "why": "Nhầm 1時間[じかん] (1 tiếng) với 1時[じ] (1 giờ)."
+    }
+   ],
+   "note": "〜ほど = khoảng. お待[ま]ちいただきます = (quý khách) sẽ phải chờ — kính ngữ."
+  },
+  {
+   "id": "dv-kayui",
+   "p": "dichvu",
+   "lv": "N4",
+   "s": "かゆいところはございませんか。",
+   "sv": "Có chỗ nào ngứa không ạ?",
+   "y": "Không có chỗ nào ngứa.",
+   "ok": {
+    "jp": "大丈夫[だいじょうぶ]です。",
+    "vi": "Không có ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、かゆいです。",
+     "vi": "Vâng, ngứa.",
+     "why": "Nghĩa là có ngứa — ngược ý; thợ sẽ hỏi gãi chỗ nào."
+    },
+    {
+     "jp": "いいえ、ございます。",
+     "vi": "Không, có ạ.",
+     "why": "いいえ + ございます (có) — mâu thuẫn."
+    }
+   ],
+   "note": "Câu quen thuộc khi gội đầu. Có chỗ ngứa: 右[みぎ]の後[うし]ろをお願[ねが]いします."
+  },
+  {
+   "id": "dv-oyu",
+   "p": "dichvu",
+   "lv": "N4",
+   "s": "お湯[ゆ]加減[かげん]はいかがですか。",
+   "sv": "Nước nóng như vậy được chưa ạ?",
+   "y": "Bạn thấy nước hơi nóng.",
+   "ok": {
+    "jp": "ちょっと熱[あつ]いです。",
+    "vi": "Hơi nóng ạ."
+   },
+   "bad": [
+    {
+     "jp": "大丈夫[だいじょうぶ]です。",
+     "vi": "Ổn ạ.",
+     "why": "Thấy nóng mà nói ổn — sẽ bị gội nước nóng suốt."
+    },
+    {
+     "jp": "お湯[ゆ]をください。",
+     "vi": "Cho tôi nước nóng.",
+     "why": "Nghĩa là xin nước nóng — không phải trả lời nhiệt độ."
+    }
+   ],
+   "note": "加減[かげん] = mức độ. 熱[あつ]い (nóng)・ぬるい (hơi nguội)・ちょうどいいです (vừa)."
+  },
+  {
+   "id": "dv-ushiro",
+   "p": "dichvu",
+   "lv": "N4",
+   "s": "後[うし]ろはこんな感[かん]じでいかがですか。",
+   "sv": "Phía sau như thế này được chưa ạ?",
+   "y": "Bạn muốn phía sau ngắn thêm chút.",
+   "ok": {
+    "jp": "もう少[すこ]し短[みじか]くしてください。",
+    "vi": "Cắt ngắn thêm chút nữa giúp tôi ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、いいです。",
+     "vi": "Vâng, được rồi.",
+     "why": "Đồng ý — thợ sẽ dừng lại."
+    },
+    {
+     "jp": "長[なが]くしてください。",
+     "vi": "Làm dài ra giúp tôi.",
+     "why": "Tóc không dài ra được — bạn muốn NGẮN hơn."
+    }
+   ],
+   "note": "こんな感[かん]じ = kiểu như thế này. Sửa thêm: もう少[すこ]し〜 (thêm chút nữa).",
+   "g": "toc"
+  },
+  {
+   "id": "dv-megane",
+   "p": "dichvu",
+   "lv": "N4",
+   "s": "眼鏡[めがね]、お預[あず]かりしましょうか。",
+   "sv": "Tôi giữ kính giúp quý khách nhé?",
+   "y": "Bạn đưa kính cho thợ giữ.",
+   "ok": {
+    "jp": "はい、お願[ねが]いします。",
+    "vi": "Vâng, nhờ anh/chị ạ."
+   },
+   "bad": [
+    {
+     "jp": "眼鏡[めがね]は買[か]いません。",
+     "vi": "Tôi không mua kính.",
+     "why": "Hiểu nhầm là mời mua kính — thợ chỉ đề nghị giữ kính khi cắt."
+    },
+    {
+     "jp": "はい、お預[あず]かりします。",
+     "vi": "Vâng, tôi giữ ạ.",
+     "why": "お預[あず]かりします là câu của người giữ đồ (thợ) — bạn là người đưa."
+    }
+   ],
+   "note": "お預[あず]かりします = tôi xin giữ (đồ, tiền) giúp. Ở quầy thu ngân cũng nghe: 千円[せんえん]お預[あず]かりします."
+  },
+  {
+   "id": "bv-hokensho",
+   "p": "benhvien",
+   "lv": "N5",
+   "s": "保険証[ほけんしょう]をお願[ねが]いします。",
+   "sv": "Xin cho xem thẻ bảo hiểm y tế ạ.",
+   "y": "Bạn có thẻ My Number đã đăng ký dùng làm thẻ bảo hiểm.",
+   "ok": {
+    "jp": "はい、マイナ保険証[ほけんしょう]でお願[ねが]いします。",
+    "vi": "Vâng, tôi dùng thẻ My Number làm thẻ bảo hiểm ạ."
+   },
+   "bad": [
+    {
+     "jp": "保険[ほけん]はないです。",
+     "vi": "Tôi không có bảo hiểm.",
+     "why": "Sai — bạn có bảo hiểm; nói không có thì phải trả toàn bộ chi phí."
+    },
+    {
+     "jp": "保険証[ほけんしょう]を作[つく]ってください。",
+     "vi": "Làm thẻ bảo hiểm cho tôi.",
+     "why": "Phòng khám không làm thẻ bảo hiểm."
+    }
+   ],
+   "note": "Thẻ 保険証[ほけんしょう] kiểu cũ nay đã thôi dùng: ở quầy đưa マイナ保険証[ほけんしょう] (thẻ My Number đã đăng ký làm thẻ bảo hiểm — đặt lên máy đọc) hoặc 資格確認書[しかくかくにんしょ] (giấy xác nhận tư cách bảo hiểm). Nhân viên vẫn hay gọi chung là 保険証[ほけんしょう]."
+  },
+  {
+   "id": "bv-doushimashita",
+   "p": "benhvien",
+   "lv": "N5",
+   "s": "今日[きょう]はどうしましたか。",
+   "sv": "Hôm nay anh/chị bị làm sao ạ?",
+   "y": "Bạn bị sốt từ hôm qua.",
+   "ok": {
+    "jp": "昨日[きのう]から熱[ねつ]があります。",
+    "vi": "Tôi bị sốt từ hôm qua ạ."
+   },
+   "bad": [
+    {
+     "jp": "昨日[きのう]、熱[ねつ]でした。",
+     "vi": "Hôm qua là sốt.",
+     "why": "Nghe như hôm qua sốt, giờ hết rồi — nói 昨日[きのう]から〜があります."
+    },
+    {
+     "jp": "熱[あつ]いです。",
+     "vi": "Nóng quá.",
+     "why": "熱[あつ]い là (đồ vật) nóng — bị sốt nói 熱[ねつ]があります."
+    }
+   ],
+   "note": "Cũng nghe: どうされましたか. Kể triệu chứng: 〜から (từ khi nào) + 〜があります / 〜が痛[いた]いです."
+  },
+  {
+   "id": "bv-odaiji",
+   "p": "benhvien",
+   "lv": "N5",
+   "s": "お大事[だいじ]に。",
+   "sv": "Chúc mau khỏe ạ.",
+   "y": "Bạn muốn cảm ơn rồi ra về.",
+   "ok": {
+    "jp": "ありがとうございます。",
+    "vi": "Cảm ơn ạ."
+   },
+   "bad": [
+    {
+     "jp": "お大事[だいじ]に。",
+     "vi": "Chúc mau khỏe.",
+     "why": "Câu này nói với người ốm — bạn là người ốm, không nói lại."
+    },
+    {
+     "jp": "お元気[げんき]で。",
+     "vi": "Bảo trọng nhé.",
+     "why": "Là lời chào khi chia tay lâu ngày — không hợp ở phòng khám."
+    }
+   ],
+   "note": "Ra về: ありがとうございました / 失礼[しつれい]します. お大事[だいじ]に cũng dùng khi hỏi thăm đồng nghiệp bị ốm."
+  },
+  {
+   "id": "bv-nomikata",
+   "p": "benhvien",
+   "lv": "N5",
+   "s": "この薬[くすり]は一日[いちにち]三回[さんかい]、食後[しょくご]に飲[の]んでください。",
+   "sv": "Thuốc này uống ngày 3 lần, sau bữa ăn ạ.",
+   "y": "Bạn không ăn sáng, muốn hỏi như vậy có sao không.",
+   "ok": {
+    "jp": "朝[あさ]ごはんを食[た]べないんですが、大丈夫[だいじょうぶ]ですか。",
+    "vi": "Tôi không ăn sáng, như vậy có sao không ạ?"
+   },
+   "bad": [
+    {
+     "jp": "はい、三回[さんかい]食[た]べます。",
+     "vi": "Vâng, tôi ăn 3 lần.",
+     "why": "Nghe như hứa ăn 3 bữa — và chưa hỏi điều bạn lo."
+    },
+    {
+     "jp": "食後[しょくご]は何時[なんじ]ですか。",
+     "vi": "Sau bữa ăn là mấy giờ?",
+     "why": "食後[しょくご] không phải giờ cố định (thường trong khoảng 30 phút sau khi ăn) — điều bạn cần hỏi là chuyện bỏ bữa sáng."
+    }
+   ],
+   "note": "食前[しょくぜん] = trước ăn, 食後[しょくご] = sau ăn, 食間[しょっかん] = giữa hai bữa (không phải lúc đang ăn), 寝[ね]る前[まえ] = trước khi ngủ."
+  },
+  {
+   "id": "bv-allergy",
+   "p": "benhvien",
+   "lv": "N5",
+   "s": "薬[くすり]のアレルギーはありますか。",
+   "sv": "Có bị dị ứng thuốc không ạ?",
+   "y": "Bạn không bị dị ứng thuốc.",
+   "ok": {
+    "jp": "いいえ、ありません。",
+    "vi": "Dạ không có ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、ないです。",
+     "vi": "Vâng, không có.",
+     "why": "はい (có) rồi lại ないです (không) — mâu thuẫn, nhân viên phải hỏi lại."
+    },
+    {
+     "jp": "アレルギーです。",
+     "vi": "Tôi bị dị ứng.",
+     "why": "Ngược ý."
+    }
+   ],
+   "note": "Có dị ứng thì nói rõ: 〜のアレルギーがあります (tên thuốc hoặc đồ ăn)."
+  },
+  {
+   "id": "bv-netsu",
+   "p": "benhvien",
+   "lv": "N5",
+   "s": "熱[ねつ]を測[はか]ってください。",
+   "sv": "Xin đo nhiệt độ ạ.",
+   "y": "Bạn đo xong, nhiệt kế báo 38 độ.",
+   "ok": {
+    "jp": "38度[ど]でした。",
+    "vi": "38 độ ạ."
+   },
+   "bad": [
+    {
+     "jp": "38歳[さい]でした。",
+     "vi": "38 tuổi ạ.",
+     "why": "Nhầm 度[ど] (độ) với 歳[さい] (tuổi)."
+    },
+    {
+     "jp": "熱[ねつ]はないです。",
+     "vi": "Tôi không sốt.",
+     "why": "38 độ là có sốt — nói không sốt là sai."
+    }
+   ],
+   "note": "体温計[たいおんけい] = nhiệt kế. Đo xong máy kêu ピピッ thì rút ra đưa nhân viên."
+  },
+  {
+   "id": "bv-itai",
+   "p": "benhvien",
+   "lv": "N5",
+   "s": "どこが痛[いた]いですか。",
+   "sv": "Đau ở đâu ạ?",
+   "y": "Bạn bị đau bụng.",
+   "ok": {
+    "jp": "おなかが痛[いた]いです。",
+    "vi": "Tôi đau bụng ạ."
+   },
+   "bad": [
+    {
+     "jp": "おなかがすきました。",
+     "vi": "Tôi đói bụng.",
+     "why": "Nghĩa là đói — không phải đau."
+    },
+    {
+     "jp": "痛[いた]いです。",
+     "vi": "Đau ạ.",
+     "why": "Không nói chỗ nào — bác sĩ phải hỏi lại."
+    }
+   ],
+   "note": "頭[あたま] (đầu)・のど (họng)・おなか (bụng)・腰[こし] (thắt lưng)・歯[は] (răng) + が痛[いた]いです."
+  },
+  {
+   "id": "bv-isshuukan",
+   "p": "benhvien",
+   "lv": "N5",
+   "s": "一週間[いっしゅうかん]後[ご]に、また来[き]てください。",
+   "sv": "Một tuần sau quý khách quay lại khám nhé.",
+   "y": "Ngày đó bạn phải đi làm, muốn hỏi thứ Bảy có được không.",
+   "ok": {
+    "jp": "土曜日[どようび]でもいいですか。",
+    "vi": "Thứ Bảy có được không ạ?"
+   },
+   "bad": [
+    {
+     "jp": "一週間[いっしゅうかん]、休[やす]みます。",
+     "vi": "Tôi nghỉ một tuần.",
+     "why": "Hiểu nhầm là bác sĩ bảo nghỉ một tuần."
+    },
+    {
+     "jp": "一週間[いっしゅうかん]前[まえ]に来[き]ました。",
+     "vi": "Tôi đến một tuần trước rồi.",
+     "why": "前[まえ] = trước — bác sĩ nói tuần SAU quay lại."
+    }
+   ],
+   "note": "〜後[ご] = sau ~; 〜前[まえ] = trước ~. Nhiều phòng khám nghỉ chiều thứ Bảy và Chủ nhật — hỏi giờ: 土曜日[どようび]は何時[なんじ]までですか."
+  },
+  {
+   "id": "bv-shoshin",
+   "p": "benhvien",
+   "lv": "N4",
+   "s": "初診[しょしん]ですか。",
+   "sv": "Lần đầu khám ở đây phải không ạ?",
+   "y": "Tháng trước bạn đã khám ở đây rồi.",
+   "ok": {
+    "jp": "いいえ、先月[せんげつ]も来[き]ました。",
+    "vi": "Dạ không, tháng trước tôi cũng đến rồi ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、初診[しょしん]です。",
+     "vi": "Vâng, lần đầu ạ.",
+     "why": "Sai sự thật — bạn đã đến rồi."
+    },
+    {
+     "jp": "初[はじ]めまして。",
+     "vi": "Rất vui được gặp.",
+     "why": "Lời chào khi gặp lần đầu — không trả lời câu hỏi."
+    }
+   ],
+   "note": "初診[しょしん] = khám lần đầu; 再診[さいしん] = tái khám. Lần sau mang 診察券[しんさつけん] (thẻ khám) mà phòng khám đã đưa."
+  },
+  {
+   "id": "bv-monshin",
+   "p": "benhvien",
+   "lv": "N4",
+   "s": "こちらの問診票[もんしんひょう]にご記入[きにゅう]ください。",
+   "sv": "Xin điền vào phiếu hỏi bệnh này ạ.",
+   "y": "Bạn không đọc được chữ Hán trên phiếu.",
+   "ok": {
+    "jp": "すみません、漢字[かんじ]が読[よ]めないので、手伝[てつだ]ってもらえますか。",
+    "vi": "Xin lỗi, tôi không đọc được chữ Hán, giúp tôi được không ạ?"
+   },
+   "bad": [
+    {
+     "jp": "はい、わかりました。",
+     "vi": "Vâng, tôi hiểu rồi.",
+     "why": "Không đọc được mà nói hiểu — sẽ điền sai."
+    },
+    {
+     "jp": "ご記入[きにゅう]ください。",
+     "vi": "Xin hãy điền.",
+     "why": "Lặp lại câu của nhân viên — như ra lệnh cho họ."
+    }
+   ],
+   "note": "問診票[もんしんひょう] hỏi triệu chứng, từ khi nào, dị ứng, thuốc đang uống. Có nơi có phiếu tiếng nước ngoài: 外国語[がいこくご]の問診票[もんしんひょう]はありますか."
+  },
+  {
+   "id": "bv-techou",
+   "p": "benhvien",
+   "lv": "N4",
+   "s": "お薬[くすり]手帳[てちょう]はお持[も]ちですか。",
+   "sv": "Quý khách có mang sổ thuốc không ạ?",
+   "y": "Bạn chưa có sổ thuốc, muốn làm mới.",
+   "ok": {
+    "jp": "いいえ、ないです。作[つく]ってもらえますか。",
+    "vi": "Dạ chưa có. Làm cho tôi được không ạ?"
+   },
+   "bad": [
+    {
+     "jp": "はい、薬[くすり]を持[も]っています。",
+     "vi": "Vâng, tôi có mang thuốc.",
+     "why": "Nhân viên hỏi SỔ thuốc, không hỏi thuốc."
+    },
+    {
+     "jp": "手帳[てちょう]はいりません。",
+     "vi": "Tôi không cần sổ.",
+     "why": "Từ chối sổ — trong khi bạn muốn làm mới."
+    }
+   ],
+   "note": "お薬[くすり]手帳[てちょう] ghi các thuốc đã được cấp; mang theo mỗi lần đi khám, lấy thuốc để tránh trùng thuốc."
+  },
+  {
+   "id": "bv-generic",
+   "p": "benhvien",
+   "lv": "N4",
+   "s": "ジェネリック医薬品[いやくひん]でもよろしいですか。",
+   "sv": "Dùng thuốc generic (thuốc tương đương, rẻ hơn) được không ạ?",
+   "y": "Bạn đồng ý dùng thuốc generic.",
+   "ok": {
+    "jp": "はい、ジェネリックでお願[ねが]いします。",
+    "vi": "Vâng, cho tôi thuốc generic ạ."
+   },
+   "bad": [
+    {
+     "jp": "いいえ、大丈夫[だいじょうぶ]です。",
+     "vi": "Dạ không, không sao ạ.",
+     "why": "いいえ + 大丈夫[だいじょうぶ] — mơ hồ, dễ bị hiểu là không đồng ý; muốn dùng thì nói rõ はい."
+    },
+    {
+     "jp": "ジェネリックじゃない薬[くすり]をください。",
+     "vi": "Cho tôi thuốc không phải generic.",
+     "why": "Là xin thuốc gốc — ngược ý."
+    }
+   ],
+   "note": "ジェネリック = thuốc tương đương (cùng hoạt chất), thường rẻ hơn thuốc gốc."
+  },
+  {
+   "id": "bv-hoka",
+   "p": "benhvien",
+   "lv": "N4",
+   "s": "ほかに飲[の]んでいるお薬[くすり]はありますか。",
+   "sv": "Quý khách có đang uống thuốc nào khác không ạ?",
+   "y": "Bạn đang uống thuốc đau đầu mua ở hiệu thuốc.",
+   "ok": {
+    "jp": "はい、頭痛薬[ずつうやく]を飲[の]んでいます。",
+    "vi": "Có, tôi đang uống thuốc đau đầu ạ."
+   },
+   "bad": [
+    {
+     "jp": "いいえ、ありません。",
+     "vi": "Dạ không có.",
+     "why": "Giấu thuốc đang uống — uống chung có thể nguy hiểm."
+    },
+    {
+     "jp": "はい、飲[の]みたいです。",
+     "vi": "Vâng, tôi muốn uống.",
+     "why": "Nghĩa là 'muốn uống' — không phải 'đang uống'."
+    }
+   ],
+   "note": "Thuốc mua ở hiệu thuốc = 市販薬[しはんやく]. Mang theo vỏ hộp cho dễ nói."
+  },
+  {
+   "id": "bv-yobidashi",
+   "p": "benhvien",
+   "lv": "N4",
+   "s": "お名前[なまえ]をお呼[よ]びしますので、おかけになってお待[ま]ちください。",
+   "sv": "Chúng tôi sẽ gọi tên, xin mời ngồi chờ ạ.",
+   "y": "Bạn muốn đi vệ sinh trong lúc chờ, hỏi chỗ.",
+   "ok": {
+    "jp": "すみません、トイレはどこですか。",
+    "vi": "Xin lỗi, nhà vệ sinh ở đâu ạ?"
+   },
+   "bad": [
+    {
+     "jp": "はい、呼[よ]びます。",
+     "vi": "Vâng, tôi sẽ gọi.",
+     "why": "Nhân viên mới là người gọi — bạn là người chờ."
+    },
+    {
+     "jp": "トイレ、行[い]きたい。",
+     "vi": "Muốn đi vệ sinh.",
+     "why": "Thể thường nói với nhân viên là cộc; thêm すみません và hỏi chỗ."
+    }
+   ],
+   "note": "おかけになって = mời ngồi (kính ngữ của 座[すわ]る). Tên nước ngoài có thể được đọc hơi lạ — chú ý nghe."
+  },
+  {
+   "id": "bv-shohousen",
+   "p": "benhvien",
+   "lv": "N4",
+   "s": "処方箋[しょほうせん]をお預[あず]かりします。",
+   "sv": "Tôi xin nhận đơn thuốc ạ.",
+   "y": "Bạn muốn hỏi phải chờ bao lâu.",
+   "ok": {
+    "jp": "どのくらい待[ま]ちますか。",
+    "vi": "Phải chờ khoảng bao lâu ạ?"
+   },
+   "bad": [
+    {
+     "jp": "処方箋[しょほうせん]をください。",
+     "vi": "Cho tôi đơn thuốc.",
+     "why": "Ngược chiều — bạn là người đưa đơn."
+    },
+    {
+     "jp": "薬[くすり]はいらないです。",
+     "vi": "Tôi không cần thuốc.",
+     "why": "Nghĩa là không lấy thuốc — ngược ý."
+    }
+   ],
+   "note": "処方箋[しょほうせん] mang ra nhà thuốc (薬局[やっきょく]) để lấy thuốc; thường chỉ dùng được trong 4 ngày kể cả ngày cấp."
+  },
+  {
+   "id": "qy-tetsuzuki",
+   "p": "quay",
+   "lv": "N4",
+   "s": "今日[きょう]はどのような手続[てつづ]きですか。",
+   "sv": "Hôm nay quý khách làm thủ tục gì ạ?",
+   "y": "Bạn mới chuyển đến thành phố này, muốn làm đăng ký chuyển đến.",
+   "ok": {
+    "jp": "引[ひ]っ越[こ]してきたので、転入届[てんにゅうとどけ]を出[だ]したいです。",
+    "vi": "Tôi mới chuyển đến nên muốn nộp đăng ký chuyển đến ạ."
+   },
+   "bad": [
+    {
+     "jp": "引[ひ]っ越[こ]しします。",
+     "vi": "Tôi sắp chuyển nhà.",
+     "why": "Nghĩa là 'sẽ chuyển' — bạn đã chuyển đến rồi."
+    },
+    {
+     "jp": "手続[てつづ]きです。",
+     "vi": "Là thủ tục ạ.",
+     "why": "Không nói thủ tục gì."
+    }
+   ],
+   "note": "Chuyển đến thành phố mới phải nộp 転入届[てんにゅうとどけ] ở 市役所[しやくしょ] trong vòng 14 ngày, mang theo 在留[ざいりゅう]カード. Mang cả 転出証明書[てんしゅつしょうめいしょ] lấy ở thành phố cũ (hoặc đã làm 転出[てんしゅつ] online bằng マイナンバーカード).",
+   "g": "viec"
+  },
+  {
+   "id": "qy-kinyu",
+   "p": "quay",
+   "lv": "N4",
+   "s": "こちらの用紙[ようし]にご記入[きにゅう]ください。",
+   "sv": "Xin điền vào tờ đơn này ạ.",
+   "y": "Bạn không biết phải viết vào ô nào.",
+   "ok": {
+    "jp": "すみません、どこに書[か]けばいいですか。",
+    "vi": "Xin lỗi, tôi viết vào đâu ạ?"
+   },
+   "bad": [
+    {
+     "jp": "はい、書[か]きました。",
+     "vi": "Vâng, tôi viết rồi.",
+     "why": "Nói đã viết xong — trong khi chưa viết."
+    },
+    {
+     "jp": "書[か]いてください。",
+     "vi": "Viết đi.",
+     "why": "Như ra lệnh cho nhân viên; muốn nhờ thì nói 書[か]き方[かた]を教[おし]えてもらえますか."
+    }
+   ],
+   "note": "Thường có tờ mẫu 記入例[きにゅうれい] dán ở bàn viết — xem theo đó mà điền."
+  },
+  {
+   "id": "qy-zairyu",
+   "p": "quay",
+   "lv": "N4",
+   "s": "在留[ざいりゅう]カードを拝見[はいけん]します。",
+   "sv": "Xin phép xem thẻ cư trú ạ.",
+   "y": "Bạn đưa thẻ cho nhân viên.",
+   "ok": {
+    "jp": "はい、どうぞ。",
+    "vi": "Vâng, đây ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、拝見[はいけん]します。",
+     "vi": "Vâng, tôi xin xem.",
+     "why": "拝見[はいけん]します là khiêm ngữ của người XEM — bạn là người đưa."
+    },
+    {
+     "jp": "見[み]ないでください。",
+     "vi": "Đừng xem.",
+     "why": "Từ chối cho xem — thủ tục sẽ không làm được."
+    }
+   ],
+   "note": "拝見[はいけん]します = xin phép xem (khiêm ngữ của 見[み]る). Hay đi kèm: コピーを取[と]らせていただきます (xin phép photo)."
+  },
+  {
+   "id": "qy-shoushou",
+   "p": "quay",
+   "lv": "N4",
+   "s": "少々[しょうしょう]お待[ま]ちください。",
+   "sv": "Xin chờ một chút ạ.",
+   "y": "Bạn đồng ý chờ.",
+   "ok": {
+    "jp": "はい、わかりました。",
+    "vi": "Vâng ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、お待[ま]ちください。",
+     "vi": "Vâng, xin chờ.",
+     "why": "お待[ま]ちください là câu nhân viên nói với khách — bạn nói lại thành bảo họ chờ."
+    },
+    {
+     "jp": "待[ま]ちません。",
+     "vi": "Tôi không chờ.",
+     "why": "Từ chối chờ — thủ tục sẽ không xong."
+    }
+   ],
+   "note": "少々[しょうしょう] = một chút (trang trọng của 少[すこ]し). Quay lại họ hay nói: お待[ま]たせいたしました.",
+   "g": "cho"
+  },
+  {
+   "id": "qy-madoguchi",
+   "p": "quay",
+   "lv": "N4",
+   "s": "3番[ばん]の窓口[まどぐち]へどうぞ。",
+   "sv": "Mời qua quầy số 3 ạ.",
+   "y": "Bạn không thấy quầy số 3 ở đâu.",
+   "ok": {
+    "jp": "すみません、3番[ばん]はどこですか。",
+    "vi": "Xin lỗi, quầy số 3 ở đâu ạ?"
+   },
+   "bad": [
+    {
+     "jp": "3番[ばん]です。",
+     "vi": "Số 3 ạ.",
+     "why": "Chỉ lặp lại số — không hỏi chỗ."
+    },
+    {
+     "jp": "3回[かい]ですか。",
+     "vi": "3 lần ạ?",
+     "why": "Nhầm 番[ばん] (số thứ tự) với 回[かい] (số lần)."
+    }
+   ],
+   "note": "窓口[まどぐち] = quầy giao dịch. Trên bảng thường ghi số quầy và việc: 住民票[じゅうみんひょう]・転入[てんにゅう]・保険[ほけん]…"
+  },
+  {
+   "id": "qy-tesuuryou",
+   "p": "quay",
+   "lv": "N4",
+   "s": "発行[はっこう]には手数料[てすうりょう]がかかりますが、よろしいですか。",
+   "sv": "Cấp giấy này có mất lệ phí, có được không ạ?",
+   "y": "Bạn đồng ý trả lệ phí.",
+   "ok": {
+    "jp": "はい、大丈夫[だいじょうぶ]です。",
+    "vi": "Vâng, được ạ."
+   },
+   "bad": [
+    {
+     "jp": "無料[むりょう]ですね。じゃあ、お願[ねが]いします。",
+     "vi": "Miễn phí nhỉ. Vậy nhờ anh/chị.",
+     "why": "Nhân viên vừa nói CÓ phí — bạn hiểu nhầm là miễn phí."
+    },
+    {
+     "jp": "手数料[てすうりょう]をください。",
+     "vi": "Cho tôi lệ phí.",
+     "why": "Ngược chiều — bạn là người trả."
+    }
+   ],
+   "note": "手数料[てすうりょう] = lệ phí. Hỏi số tiền: おいくらですか. Có nơi thu lệ phí ở quầy riêng."
+  },
+  {
+   "id": "qy-nantsuu",
+   "p": "quay",
+   "lv": "N4",
+   "s": "住民票[じゅうみんひょう]は何通[なんつう]必要[ひつよう]ですか。",
+   "sv": "Quý khách cần mấy bản giấy chứng nhận cư trú ạ?",
+   "y": "Bạn cần 2 bản.",
+   "ok": {
+    "jp": "2通[つう]お願[ねが]いします。",
+    "vi": "Cho tôi 2 bản ạ."
+   },
+   "bad": [
+    {
+     "jp": "二人[ふたり]です。",
+     "vi": "Hai người.",
+     "why": "Nhân viên hỏi số BẢN giấy, không hỏi số người."
+    },
+    {
+     "jp": "必要[ひつよう]です。",
+     "vi": "Cần ạ.",
+     "why": "Chỉ nói 'cần' — không nói số lượng."
+    }
+   ],
+   "note": "Giấy tờ đếm bằng 〜通[つう]: 1通[つう] (いっつう), 2通[つう] (につう). Nói 〜枚[まい] cũng thường được hiểu."
+  },
+  {
+   "id": "qy-yobidashi",
+   "p": "quay",
+   "lv": "N4",
+   "s": "番号[ばんごう]でお呼[よ]びしますので、あちらでお待[ま]ちください。",
+   "sv": "Chúng tôi sẽ gọi theo số, xin chờ ở đằng kia ạ.",
+   "y": "Bạn sợ không nghe được, muốn hỏi số có hiện lên màn hình không.",
+   "ok": {
+    "jp": "番号[ばんごう]は画面[がめん]に出[で]ますか。",
+    "vi": "Số có hiện lên màn hình không ạ?"
+   },
+   "bad": [
+    {
+     "jp": "番号[ばんごう]を呼[よ]びます。",
+     "vi": "Tôi sẽ gọi số.",
+     "why": "Nghĩa là 'tôi gọi số' — bạn không phải người gọi."
+    },
+    {
+     "jp": "ここで待[ま]ちます。",
+     "vi": "Tôi chờ ở đây.",
+     "why": "Nhân viên bảo chờ ĐẰNG KIA — đứng ở quầy làm cản người sau."
+    }
+   ],
+   "note": "お呼[よ]びします = (chúng tôi) gọi — khiêm ngữ. Số thường hiện trên màn hình kèm số quầy.",
+   "g": "cho"
+  },
+  {
+   "id": "qy-honnin",
+   "p": "quay",
+   "lv": "N4",
+   "s": "ご本人[ほんにん]様[さま]ですか。",
+   "sv": "Quý khách là chính chủ phải không ạ?",
+   "y": "Bạn làm hộ bạn cùng phòng, có giấy ủy quyền.",
+   "ok": {
+    "jp": "いいえ、友達[ともだち]の代[か]わりに来[き]ました。委任状[いにんじょう]があります。",
+    "vi": "Dạ không, tôi đến thay bạn. Tôi có giấy ủy quyền ạ."
+   },
+   "bad": [
+    {
+     "jp": "はい、本人[ほんにん]様[さま]です。",
+     "vi": "Vâng, tôi là chính chủ ạ.",
+     "why": "Không tự thêm 様[さま]; và はい = chính chủ — sai sự thật."
+    },
+    {
+     "jp": "本人[ほんにん]じゃないけど、大丈夫[だいじょうぶ]です。",
+     "vi": "Không phải chính chủ nhưng không sao.",
+     "why": "Bạn không tự quyết được — phải nói có 委任状[いにんじょう]."
+    }
+   ],
+   "note": "委任状[いにんじょう] = giấy ủy quyền (người nhờ tự viết, ký). Người làm hộ cũng phải mang giấy tờ tùy thân của mình."
+  },
+  {
+   "id": "qy-seinen",
+   "p": "quay",
+   "lv": "N4",
+   "s": "お名前[なまえ]と生年月日[せいねんがっぴ]をお願[ねが]いします。",
+   "sv": "Xin cho biết họ tên và ngày tháng năm sinh ạ.",
+   "y": "Bạn tên Nguyễn Văn An, sinh ngày 15/5/1997.",
+   "ok": {
+    "jp": "グエン・ヴァン・アンです。1997年[ねん]5月[がつ]15日[にち]です。",
+    "vi": "Tôi là Nguyễn Văn An. Sinh ngày 15 tháng 5 năm 1997 ạ."
+   },
+   "bad": [
+    {
+     "jp": "15日[にち]5月[がつ]1997年[ねん]です。",
+     "vi": "Ngày 15 tháng 5 năm 1997.",
+     "why": "Đọc theo thứ tự kiểu Việt — tiếng Nhật nói năm → tháng → ngày."
+    },
+    {
+     "jp": "誕生日[たんじょうび]は5月[がつ]です。",
+     "vi": "Sinh nhật tháng 5.",
+     "why": "Thiếu năm và ngày."
+    }
+   ],
+   "note": "Ngày tháng tiếng Nhật: 年[ねん] → 月[がつ] → 日[にち]. Có nơi hỏi theo niên hiệu Nhật; nói năm dương lịch cũng được: 西暦[せいれき]で1997年[ねん]です."
+  },
+  {
+   "id": "qy-furigana",
+   "p": "quay",
+   "lv": "N4",
+   "s": "お名前[なまえ]にふりがなをお書[か]きください。",
+   "sv": "Xin ghi cách đọc (furigana) cho tên ạ.",
+   "y": "Bạn muốn hỏi viết bằng hiragana có được không.",
+   "ok": {
+    "jp": "ひらがなでもいいですか。",
+    "vi": "Viết bằng hiragana được không ạ?"
+   },
+   "bad": [
+    {
+     "jp": "ふりがなはありません。",
+     "vi": "Không có furigana.",
+     "why": "Nhân viên bảo bạn tự viết cách đọc — không hỏi có hay không."
+    },
+    {
+     "jp": "ローマ字[じ]で書[か]きます。",
+     "vi": "Tôi viết bằng chữ La-tinh.",
+     "why": "ふりがな phải viết bằng chữ kana, không phải chữ La-tinh."
+    }
+   ],
+   "note": "Ô ghi フリガナ (katakana) thì viết katakana; ghi ふりがな (hiragana) thì viết hiragana. Tên tiếng Việt thường viết katakana: グエン・ヴァン・アン."
+  },
+  {
+   "id": "qy-juusho",
+   "p": "quay",
+   "lv": "N4",
+   "s": "ご住所[じゅうしょ]はこちらでお間違[まちが]いないですか。",
+   "sv": "Địa chỉ ghi ở đây có đúng không ạ?",
+   "y": "Số phòng bị ghi sai, đúng phải là 105.",
+   "ok": {
+    "jp": "すみません、部屋[へや]番号[ばんごう]が違[ちが]います。105です。",
+    "vi": "Xin lỗi, số phòng sai rồi ạ. Là 105."
+   },
+   "bad": [
+    {
+     "jp": "はい、間違[まちが]いないです。",
+     "vi": "Vâng, không sai.",
+     "why": "Xác nhận đúng khi số phòng sai — giấy tờ sẽ gửi nhầm."
+    },
+    {
+     "jp": "はい、間違[まちが]いです。",
+     "vi": "Vâng, sai.",
+     "why": "はい + 間違[まちが]い — dễ gây hiểu lầm, lại không nói sai chỗ nào."
+    }
+   ],
+   "note": "お間違[まちが]いないですか = có đúng không ạ (hỏi lại để xác nhận). Sai thì nói rõ chỗ sai."
+  },
+  {
+   "id": "qy-hoka",
+   "p": "quay",
+   "lv": "N4",
+   "s": "ほかに何[なに]かございますか。",
+   "sv": "Quý khách còn việc gì khác không ạ?",
+   "y": "Bạn còn muốn lấy giấy chứng nhận thuế.",
+   "ok": {
+    "jp": "あと、課税[かぜい]証明書[しょうめいしょ]もお願[ねが]いします。",
+    "vi": "À, cho tôi xin thêm giấy chứng nhận thuế ạ."
+   },
+   "bad": [
+    {
+     "jp": "いいえ、ございません。",
+     "vi": "Dạ không còn gì ạ.",
+     "why": "Nói hết việc — bạn sẽ phải xếp hàng lại."
+    },
+    {
+     "jp": "ほかの人[ひと]はいません。",
+     "vi": "Không có ai khác.",
+     "why": "ほかに何[なに]か = còn VIỆC gì khác, không phải hỏi còn ai khác."
+    }
+   ],
+   "note": "課税[かぜい]証明書[しょうめいしょ] (giấy chứng nhận thu nhập và thuế) thường cần khi gia hạn visa. あと = thêm nữa là.",
+   "g": "viec"
+  },
+  {
+   "id": "qy-mibun",
+   "p": "quay",
+   "lv": "N4",
+   "s": "身分[みぶん]証明書[しょうめいしょ]がないと、発行[はっこう]できません。",
+   "sv": "Không có giấy tờ tùy thân thì không cấp được ạ.",
+   "y": "Bạn quên thẻ cư trú ở nhà, sẽ quay lại sau.",
+   "ok": {
+    "jp": "わかりました。また来[き]ます。",
+    "vi": "Tôi hiểu rồi. Tôi sẽ quay lại ạ."
+   },
+   "bad": [
+    {
+     "jp": "大丈夫[だいじょうぶ]です。お願[ねが]いします。",
+     "vi": "Không sao đâu, nhờ anh/chị.",
+     "why": "Nhân viên đã nói không cấp được — nài tiếp vô ích."
+    },
+    {
+     "jp": "身分[みぶん]はベトナム人[じん]です。",
+     "vi": "Thân phận tôi là người Việt.",
+     "why": "Hiểu sai — 身分[みぶん]証明書[しょうめいしょ] là giấy tờ tùy thân (thẻ cư trú, hộ chiếu)."
+    }
+   ],
+   "note": "〜がないと、〜できません = không có ~ thì không ~ được. Người nước ngoài phải luôn mang theo 在留[ざいりゅう]カード."
+  },
+  {
+   "id": "qy-kaisha",
+   "p": "quay",
+   "lv": "N4",
+   "s": "お勤[つと]め先[さき]はどちらですか。",
+   "sv": "Quý khách làm việc ở đâu ạ?",
+   "y": "Bạn làm ở một xưởng chế biến thủy sản ở Himeji.",
+   "ok": {
+    "jp": "姫路[ひめじ]の水産[すいさん]加工[かこう]の工場[こうじょう]です。",
+    "vi": "Ở một xưởng chế biến thủy sản tại Himeji ạ."
+   },
+   "bad": [
+    {
+     "jp": "姫路[ひめじ]に住[す]んでいます。",
+     "vi": "Tôi sống ở Himeji.",
+     "why": "Nói nơi SỐNG — câu hỏi là nơi LÀM VIỆC."
+    },
+    {
+     "jp": "お勤[つと]め先[さき]は工場[こうじょう]です。",
+     "vi": "Nơi làm của tôi là xưởng ạ.",
+     "why": "お勤[つと]め先[さき] là kính ngữ cho người khác; nói về mình: 勤[つと]め先[さき]は〜 / 〜で働[はたら]いています."
+    }
+   ],
+   "note": "Cũng nghe: 会社名[かいしゃめい]をお願[ねが]いします (xin tên công ty). Nên ghi sẵn tên và số điện thoại công ty."
+  }
+ ]
+}

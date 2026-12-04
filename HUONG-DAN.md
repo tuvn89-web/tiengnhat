@@ -1637,3 +1637,33 @@ Bài học → tab Từ mới → **Luyện từ đã tim → tab "Chuyển th�
 - Mục **Bắt đầu trong 5 phút** cho người mới: mở link, cài lên màn hình chính, học kana, học ở trang Hôm nay, đăng nhập để giữ tiến độ.
 
 **Tệp:** thêm `js/maucau.js`, `js/gioithieu.js`, `data/maucau.json`; sửa `js/app.js`, `js/nav.js`, `js/reader.js`, `js/lesson.js`, `js/heart.js`, `js/wordx.js`, `js/tracthe.js`, `css/app.css`, `js/util.js`, `sw.js`, `HUONG-DAN.md`.
+
+## 88. Bản v79 (04/12/2026): Bộ "Đi ăn ở Nhật" — 33 bài hội thoại và bài đọc có chú thích
+
+**Hội thoại & bài đọc → Theo chủ đề đời sống → Đi ăn ở Nhật** (mới)
+- Trang Hội thoại & bài đọc có thêm mục **Theo chủ đề đời sống**; chạm thẻ **Đi ăn ở Nhật** để xem cả bộ, xếp theo cấp và theo thứ tự nên học.
+- Mỗi bài có **chú thích dưới bài**: câu nói tắt / tiếng Kansai kèm câu nói chuẩn, câu cố định của nhân viên (いらっしゃいませ, 何名様[なんめいさま]ですか, お預[あず]かりします, 〜になります…), từ khó, mẹo văn hóa.
+- **N5:** vào quán, gọi món ở quán cơm phần, trả tiền mặt và xin giấy biên nhận, quán ăn gia đình, quán cà phê, quán đồ ăn nhanh, được rủ đi ăn (nhận lời / từ chối khéo); đọc thực đơn, biển giờ mở cửa.
+- **N4:** trả tiền nhiều cách (thẻ, mã QR, thẻ IC, trả riêng, chia đều), thịt nướng ăn thả ga (食[た]べ放題[ほうだい]), buffet, sushi băng chuyền, ramen mua phiếu bằng máy, quán nhậu (お通[とお]し, とりあえず生[なま]), cửa hàng tiện lợi, mua mang về; tiệc cuối năm (忘年会[ぼうねんかい]), tiệc chào người mới – chia tay, được mời ăn ở nhà người Nhật, nói món mình không ăn được (dị ứng), món chưa ra / ra nhầm, cơm hộp ở xưởng, hẹn đi ăn qua LINE, giới thiệu món Việt, ăn Tết Nhật (年越[としこ]しそば, おせち), ngắm hoa và nướng BBQ; đọc biển cách thanh toán, hóa đơn (thuế 10% / 8%), bảng luật quán ăn thả ga, bài hướng dẫn đi ăn ở quán Nhật.
+- **N3** (theo lộ trình đã mở): gọi điện đặt bàn cho tiệc, bài đọc phép lịch sự khi ăn ở Nhật. Chưa mở thì xem trước được nội dung tiếng Nhật.
+- Mức thuế tiêu dùng trong bài (ăn tại quán 10%, mang về 8%) ghi theo ngày tra 04/12/2026.
+
+**Việc của quản trị viên:** Quản trị → **Nội dung** → chọn tệp **`noidung-khoa-v79.zip`** (bó N3 có thêm 2 bài; N2, N1 không đổi nên app tự bỏ qua).
+
+**Tệp:** thêm `data/chude.json`, các gói `data/packs/hoithoai-an-*.json`, `data/packs/baidoc-an-*.json` (kèm bản xem trước N3 `-xem`), bó dữ liệu mới trong `data/bundles/`; sửa `data/manifest.json`, `js/util.js`, `sw.js`, `HUONG-DAN.md`.
+
+## 89. Bản v80 (04/12/2026): Đi chơi ở Nhật, Giao lưu – làm quen, bài "Nhân viên nói gì – mình đáp gì"
+
+**Hội thoại & bài đọc → Theo chủ đề đời sống** có thêm hai chủ đề (mỗi bài có chú thích dưới bài):
+- **Đi chơi ở Nhật** (13 bài): mua vé tàu ở máy, nhờ người chụp ảnh, karaoke, rạp phim (N5); vé 新幹線[しんかんせん], suối nước nóng / nhà tắm công cộng, tham quan lâu đài Himeji, thủy cung, lễ đầu năm 初詣[はつもうで], lễ hội địa phương, câu cá ở cảng, mua quà về Việt Nam (N4); thuê xe đạp dùng chung (N3).
+- **Giao lưu – làm quen** (8 bài): tự giới thiệu, chuyện phiếm giờ nghỉ (N5); kể chuyện cuối tuần, chúc mừng đồng nghiệp, thăm người ốm, nhóm chat hẹn đi chơi, bác đồng nghiệp nói tiếng Kansai rủ đi ăn (N4); nói chuyện với hàng xóm chung cư (N3).
+
+**Bài luyện mới: Nhân viên nói gì – mình đáp gì** (Luyện → Nghe, đọc & dịch)
+- Khoảng 150 câu nhân viên hay nói ở cửa hàng tiện lợi, quán ăn, siêu thị, ga – tàu xe, bưu điện, ngân hàng – tiệm cắt tóc, phòng khám – nhà thuốc, quầy hành chính.
+- Hai kiểu câu: **hiểu câu nhân viên** (nghe hoặc đọc → chọn nghĩa) và **chọn câu đáp** (biết mình muốn gì → chọn câu đáp tự nhiên). Chọn nơi, kiểu câu, cách hỏi (Nghe ẩn chữ / Đọc).
+- Đáp xong có chú thích: vì sao "大丈夫[だいじょうぶ]です" ở đây là "không cần", vì sao "はい" với "レシートはよろしいですか" lại là không lấy hóa đơn…
+- Câu cấp N3 có thêm khi đã mở lộ trình N3.
+
+**Việc của quản trị viên:** Quản trị → **Nội dung** → chọn tệp **`noidung-khoa-v80.zip`** (bó N3 có thêm 2 hội thoại và câu nhân viên cấp N3).
+
+**Tệp:** thêm `js/nhanvien.js`, `data/nhanvien.json`, gói `data/packs/hoithoai-choi-*.json`, `data/packs/hoithoai-giaoluu-*.json` (kèm bản xem trước N3), bó dữ liệu mới trong `data/bundles/`; sửa `data/manifest.json`, `data/chude.json`, `js/app.js`, `js/nav.js`, `js/practice.js`, `js/util.js`, `sw.js`, `HUONG-DAN.md`.

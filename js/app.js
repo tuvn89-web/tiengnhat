@@ -96,6 +96,7 @@ const ROUTES = [
   // v55 (đợt 8)
   [/^luyen\/dongtu$/, async v => (await import('./dot8.js')).renderViVerb(v, ctx)],
   [/^luyen\/khaungu$/, async v => (await import('./dot8.js')).renderKhauNgu(v, ctx)],
+  [/^luyen\/nhanvien$/, async v => (await import('./nhanvien.js')).renderNhanVien(v, ctx)], // v80
   [/^luyen\/tiento$/, async v => (await import('./dot8.js')).renderTienTo(v, ctx)],
   [/^giayto$/, async v => (await import('./giayto.js')).renderDocs(v, ctx)],
   [/^giayto\/([^/?]+)(?:\/(hoi))?$/, async (v, m) => { const G = await import('./giayto.js'); return m[2] ? G.runDocQuiz(v, ctx, decodeURIComponent(m[1])) : G.renderPaper(v, ctx, decodeURIComponent(m[1])); }],

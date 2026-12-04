@@ -571,6 +571,7 @@ const HUB = [
   ['doc', 'chat', 'Nghe, đọc & dịch', [
     ['#/doc', 'Hội thoại & bài đọc', 'Đọc song ngữ, đóng vai, nghe cả bài', 'doc'], ['#/dich', 'Luyện dịch theo câu', 'Nhật ↔ Việt theo cấp', 'sent'],
     ['#/luyen/truongam', 'Nghe: trường âm, âm ngắt', 'おばさん / おばあさん, きて / きって'], ['#/luyen/khaungu', 'Nghe khẩu ngữ rút gọn', '〜てる, 〜ちゃう, Kansai 〜へん'],
+    ['#/luyen/nhanvien', 'Nhân viên nói gì – mình đáp gì', 'Cửa hàng, quán ăn, ga, bưu điện, phòng khám'],
     ['#/giayto', 'Đọc giấy tờ thật', 'Phiếu lương, bảng ca, hợp đồng, thuế']]],
   ['han', 'han', 'Chữ Hán & Hán Việt', [
     ['#/chuhan/on', 'Ôn chữ Hán', 'Chữ → Hán Việt, Hán Việt → chữ'], ['#/luyen/hanviet', 'Đoán nghĩa từ Hán Việt', 'Thấy âm Hán Việt → chọn nghĩa'],

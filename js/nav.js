@@ -25,6 +25,7 @@ const PAGES = [
   [/^luyen\/the$/, () => 'Thể động từ trong câu', ['luyen']],
   [/^luyen\/tinhtu$/, () => 'Tính từ trong câu', ['luyen']],
   [/^luyen\/dem$/, () => 'Đếm số', ['luyen']],
+  [/^luyen\/nhanvien$/, () => 'Nhân viên nói gì', ['luyen']],
   [/^luyen\/chia\?g=(.+)$/, m => { const g = D.items.get(decodeURIComponent(m[1])); return 'Luyện thể · ' + (g ? g.pattern : ''); }, ['nguphap']],
   [/^luyen\/chia$/, () => 'Luyện thể', ['luyen']],
   [/^luyen\/chuyenthe(\?[fw]=.+)?$/, () => 'Chuyển thể', ['luyen']],

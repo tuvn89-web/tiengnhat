@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-10-23",
+ "updated": "2026-12-04",
  "packs": [
   {
    "id": "doisong-01",
@@ -1600,6 +1600,162 @@
    "version": 2,
    "hash": "65980b94a4",
    "turns": 54
+  },
+  {
+   "id": "hoithoai-an-n3~xem",
+   "file": "hoithoai-an-n3-xem.json",
+   "title": "Đi ăn ở Nhật – hội thoại N3 · xem trước",
+   "type": "dialog",
+   "level": "N3",
+   "topics": [
+    "doisong"
+   ],
+   "count": 1,
+   "version": 1,
+   "hash": "3cc301bc21",
+   "turns": 16
+  },
+  {
+   "id": "hoithoai-an-n4-01",
+   "file": "hoithoai-an-n4-01.json",
+   "title": "Đi ăn ở Nhật – hội thoại N4 (1)",
+   "type": "dialog",
+   "level": "N4",
+   "topics": [
+    "doisong"
+   ],
+   "count": 8,
+   "version": 1,
+   "hash": "996bd2b37a",
+   "turns": 127
+  },
+  {
+   "id": "hoithoai-an-n4-02",
+   "file": "hoithoai-an-n4-02.json",
+   "title": "Đi ăn ở Nhật – hội thoại N4 (2)",
+   "type": "dialog",
+   "level": "N4",
+   "topics": [
+    "doisong",
+    "xuong"
+   ],
+   "count": 8,
+   "version": 1,
+   "hash": "4a1f49b0b9",
+   "turns": 127
+  },
+  {
+   "id": "hoithoai-an-n4-03",
+   "file": "hoithoai-an-n4-03.json",
+   "title": "Đi ăn ở Nhật – hội thoại N4 (3): ăn theo mùa",
+   "type": "dialog",
+   "level": "N4",
+   "topics": [
+    "doisong"
+   ],
+   "count": 2,
+   "version": 1,
+   "hash": "022a4025e3",
+   "turns": 32
+  },
+  {
+   "id": "hoithoai-an-n5",
+   "file": "hoithoai-an-n5.json",
+   "title": "Đi ăn ở Nhật – hội thoại N5",
+   "type": "dialog",
+   "level": "N5",
+   "topics": [
+    "doisong"
+   ],
+   "count": 7,
+   "version": 1,
+   "hash": "641bf74944",
+   "turns": 98
+  },
+  {
+   "id": "hoithoai-choi-n3~xem",
+   "file": "hoithoai-choi-n3-xem.json",
+   "title": "Đi chơi ở Nhật – hội thoại N3 · xem trước",
+   "type": "dialog",
+   "level": "N3",
+   "topics": [
+    "doisong"
+   ],
+   "count": 1,
+   "version": 1,
+   "hash": "169d0bb524",
+   "turns": 16
+  },
+  {
+   "id": "hoithoai-choi-n4",
+   "file": "hoithoai-choi-n4.json",
+   "title": "Đi chơi ở Nhật – hội thoại N4",
+   "type": "dialog",
+   "level": "N4",
+   "topics": [
+    "doisong"
+   ],
+   "count": 8,
+   "version": 1,
+   "hash": "9952a8b2f1",
+   "turns": 126
+  },
+  {
+   "id": "hoithoai-choi-n5",
+   "file": "hoithoai-choi-n5.json",
+   "title": "Đi chơi ở Nhật – hội thoại N5",
+   "type": "dialog",
+   "level": "N5",
+   "topics": [
+    "doisong"
+   ],
+   "count": 4,
+   "version": 1,
+   "hash": "980b2f7044",
+   "turns": 62
+  },
+  {
+   "id": "hoithoai-giaoluu-n3~xem",
+   "file": "hoithoai-giaoluu-n3-xem.json",
+   "title": "Giao lưu – làm quen – hội thoại N3 · xem trước",
+   "type": "dialog",
+   "level": "N3",
+   "topics": [
+    "doisong"
+   ],
+   "count": 1,
+   "version": 1,
+   "hash": "bb390fdf0c",
+   "turns": 16
+  },
+  {
+   "id": "hoithoai-giaoluu-n4",
+   "file": "hoithoai-giaoluu-n4.json",
+   "title": "Giao lưu – làm quen – hội thoại N4",
+   "type": "dialog",
+   "level": "N4",
+   "topics": [
+    "doisong",
+    "xuong"
+   ],
+   "count": 5,
+   "version": 1,
+   "hash": "c4f18ebfba",
+   "turns": 78
+  },
+  {
+   "id": "hoithoai-giaoluu-n5",
+   "file": "hoithoai-giaoluu-n5.json",
+   "title": "Giao lưu – làm quen – hội thoại N5",
+   "type": "dialog",
+   "level": "N5",
+   "topics": [
+    "doisong"
+   ],
+   "count": 2,
+   "version": 1,
+   "hash": "df2944b962",
+   "turns": 32
   },
   {
    "id": "hoithoai-n1-01~xem",
@@ -4382,6 +4538,62 @@
    "sents": 11
   },
   {
+   "id": "baidoc-an-n3~xem",
+   "file": "baidoc-an-n3-xem.json",
+   "title": "Đi ăn ở Nhật – bài đọc N3: phép lịch sự khi ăn · xem trước",
+   "type": "text",
+   "level": "N3",
+   "topics": [
+    "doisong"
+   ],
+   "count": 1,
+   "version": 1,
+   "hash": "a359b67272",
+   "sents": 24
+  },
+  {
+   "id": "baidoc-an-n4",
+   "file": "baidoc-an-n4.json",
+   "title": "Đi ăn ở Nhật – bài đọc N4",
+   "type": "text",
+   "level": "N4",
+   "topics": [
+    "doisong"
+   ],
+   "count": 3,
+   "version": 1,
+   "hash": "40b08ce3cc",
+   "sents": 46
+  },
+  {
+   "id": "baidoc-an-n4-02",
+   "file": "baidoc-an-n4-02.json",
+   "title": "Đi ăn ở Nhật – bài đọc N4: hướng dẫn",
+   "type": "text",
+   "level": "N4",
+   "topics": [
+    "doisong"
+   ],
+   "count": 1,
+   "version": 1,
+   "hash": "c2f3874092",
+   "sents": 22
+  },
+  {
+   "id": "baidoc-an-n5",
+   "file": "baidoc-an-n5.json",
+   "title": "Đi ăn ở Nhật – bài đọc N5",
+   "type": "text",
+   "level": "N5",
+   "topics": [
+    "doisong"
+   ],
+   "count": 2,
+   "version": 1,
+   "hash": "6331b98e92",
+   "sents": 25
+  },
+  {
    "id": "baidoc-n1-01~xem",
    "file": "baidoc-n1-01-xem.json",
    "title": "Bài đọc luyện thêm N1 · xem trước",
@@ -5222,6 +5434,37 @@
    ],
    "size": 624728,
    "gz": 162836
+  },
+  {
+   "id": "an79",
+   "file": "an79-645808ddfb.json",
+   "packs": [
+    "hoithoai-an-n5",
+    "baidoc-an-n5",
+    "hoithoai-an-n4-01",
+    "baidoc-an-n4",
+    "hoithoai-an-n4-02",
+    "hoithoai-an-n4-03",
+    "baidoc-an-n4-02",
+    "hoithoai-an-n3~xem",
+    "baidoc-an-n3~xem"
+   ],
+   "size": 337027,
+   "gz": 81474
+  },
+  {
+   "id": "choi80",
+   "file": "choi80-5d09ce0042.json",
+   "packs": [
+    "hoithoai-choi-n5",
+    "hoithoai-choi-n4",
+    "hoithoai-giaoluu-n5",
+    "hoithoai-giaoluu-n4",
+    "hoithoai-choi-n3~xem",
+    "hoithoai-giaoluu-n3~xem"
+   ],
+   "size": 228081,
+   "gz": 56585
   }
  ]
 }

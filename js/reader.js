@@ -62,7 +62,7 @@ async function renderTheme(view, c) {
   const sorted = xs => xs.slice().sort((a, b) => (order.get(a.id) ?? 999) - (order.get(b.id) ?? 999));
   view.innerHTML = `<h1 class="h1">${esc(th.name)}</h1>${th.desc ? `<p class="muted">${esc(th.desc)}</p>` : ''}
     <p class="small muted">${all.length} bài · mỗi bài có chú thích dưới bài cho câu nói tắt, cách nói của quán và từ khó.</p>
-    ${LEVELS.filter(L => all.some(x => x.level === L)).map(L => `<h2 class="h2">${esc(L)}</h2><ul class="rows">${sorted(all.filter(x => x.level === L)).map(docRow).join('')}</ul>`).join('')}`;
+    ${LEVELS.filter(L => all.some(x => x.level === L)).map(L => `<h2 class="h2">${esc(L)}</h2><ul class="rows cd-list">${sorted(all.filter(x => x.level === L)).map(docRow).join('')}</ul>`).join('')}`;
 }
 // v55: tốc độ đọc gần đây (chế độ Đọc bấm giờ)
 function speedLine() {
