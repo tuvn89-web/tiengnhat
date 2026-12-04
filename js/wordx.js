@@ -88,7 +88,7 @@ function mBadge(it, kana) {
   return `<small class="ctab-m" title="Chuyển thể: đúng đủ ${MASTER} lần là thuộc nhuần nhuyễn">${r.m ? 'kiểm tra lại' : `${r.s}/${MASTER}`}</small>`;
 }
 // v74: mở bảng chia đầy đủ của từ này ở Tra cứu → Các thể (luật chia, nghĩa từng dạng, nói tắt, luyện từng dạng)
-const ctLink = it => `<p class="small"><a href="#/cacthe?w=${encodeURIComponent(it.id)}">Bảng chia đầy đủ ở Các thể ›</a></p>`;
+const ctLink = it => `<p class="small ct-links"><a href="#/cacthe?w=${encodeURIComponent(it.id)}">Bảng chia đầy đủ ở Các thể ›</a><a href="#/luyen/chuyenthe?w=${encodeURIComponent(it.id)}">Luyện thể từ này ›</a></p>`; // v78
 function conjTableHTML(it) {
   const v = verbInfo(it);
   if (!v) return '';

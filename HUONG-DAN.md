@@ -1612,3 +1612,28 @@ Bài học → tab Từ mới → **Luyện từ đã tim → tab "Chuyển th�
 - Biểu tượng app ngoài màn hình điện thoại vẫn là 実.
 
 **Tệp:** sửa `js/app.js`, `js/profile.js`, `css/app.css`, `js/util.js`, `sw.js`, `HUONG-DAN.md`.
+
+## 87. Bản v78 (04/12/2026): Mẫu câu công việc, chú thích dưới bài, luyện thể một từ, giới thiệu app
+
+**Mẫu câu công việc** (Tra cứu → Mẫu câu công việc — mới)
+- Câu soạn sẵn để nhắn LINE hay nói với đồng nghiệp, cấp trên, văn phòng công ty: xin nghỉ ốm, báo đến muộn, xin về sớm, xin nghỉ phép, đổi ca, làm thêm giờ, báo đã xong việc, báo đã nộp giấy tờ, hỏi lại chỉ thị, báo hàng lỗi / dị vật, báo máy hỏng, báo bị thương, xin lỗi, cảm ơn, chúc năm mới…
+- Chọn **gửi cho ai** (Đồng nghiệp · Cấp trên · Văn phòng) → câu đổi theo mức lịch sự.
+- Điền **tên, ngày, giờ, số phút, lý do** → app ghép thành câu đúng dạng, có furigana và nghĩa tiếng Việt.
+- Nút **Nghe** để nghe câu; nút **Chép câu tiếng Nhật** (chép chữ không furigana) để dán thẳng vào LINE. Tên bạn và mức nói được nhớ cho lần sau.
+
+**Chú thích dưới bài** (Hội thoại & bài đọc → mỗi bài, chế độ Đọc)
+- Dưới bài có khối **Chú thích**: câu nào có cách nói tắt / khẩu ngữ thì có **câu nói chuẩn**, cụm cách nói cố định, từ khó, ghi chú văn hóa.
+- Câu có chú thích mang số nhỏ ①②… ngay sau câu; chạm số trong khối Chú thích → nhảy tới đúng câu (tự mở cả bài nếu đang thu gọn).
+- Từ đã chú thích ở câu trước không lặp lại. Bài mở đầu của bài học cũng có khối này (thu gọn sẵn).
+
+**Luyện thể một từ**
+- Thẻ từ (bảng "Các dạng") và đầu bảng chia ở Các thể có nút **Luyện thể từ này ›** → mở Chuyển thể chỉ với từ đó (nguồn từ ghi "Từ này: …").
+- Chuyển thể vẫn có nguồn **Đã đánh dấu ★** để luyện các từ đã gắn sao.
+- Kết quả chỉ tính vào điểm theo thể, không làm lệch lịch ôn nghĩa của từ.
+
+**Giới thiệu app** (Tôi → Giới thiệu app — mới)
+- Mã QR đường link app, nút **Chia sẻ** (gửi qua LINE, Zalo, Messenger…), nút chép đường link.
+- Hai lời giới thiệu soạn sẵn (gửi đồng nghiệp · gửi người sắp sang Nhật) có nút Chép.
+- Mục **Bắt đầu trong 5 phút** cho người mới: mở link, cài lên màn hình chính, học kana, học ở trang Hôm nay, đăng nhập để giữ tiến độ.
+
+**Tệp:** thêm `js/maucau.js`, `js/gioithieu.js`, `data/maucau.json`; sửa `js/app.js`, `js/nav.js`, `js/reader.js`, `js/lesson.js`, `js/heart.js`, `js/wordx.js`, `js/tracthe.js`, `css/app.css`, `js/util.js`, `sw.js`, `HUONG-DAN.md`.

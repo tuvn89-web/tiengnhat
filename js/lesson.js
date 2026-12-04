@@ -303,7 +303,7 @@ export function renderLesson(view, ctx, id, openStep) {
       <h3 class="h2 lintro-h">${icon(intro._type === 'dialog' ? 'chat' : 'book')} ${esc(intro.title)}</h3>
       ${intro.setting ? `<p class="doc-set">${rich(intro.setting)}</p>` : ''}
       <div class="row-btns wrap lintro-t">${viToggleHTML(true)}<span class="small muted">Chạm vào câu để xem nghĩa từng từ, cụm từ, ngữ pháp.</span></div>
-      ${passageHTML(intro)}
+      ${passageHTML(intro, { notes: true, notesOpen: false })}
       <div class="row-btns wrap">${ttsReady() ? `<a class="btn btn-ghost" href="#/doc/${encodeURIComponent(intro.id)}?m=nghe">Nghe cả bài</a>` : ''}<a class="btn btn-ghost" href="#/doc/${encodeURIComponent(intro.id)}?m=dich">Dịch từng câu</a>${introDone ? '' : '<button type="button" class="btn btn-primary" data-p="introok">Đã đọc lướt xong</button>'}</div>`, introDone ? 'đã đọc ✓' : '', 'lintro') : ''}
 
     ${step(1, `${sv.new ? `<div class="row-btns"><a class="btn btn-primary" href="${here}/hoc">Học ${Math.min(sv.new, S.qCount)} từ mới</a></div>` : s.redo ? `<p class="small">Đi lại: xem lại danh sách từ, rồi làm một lượt trắc nghiệm.</p><div class="row-btns"><button type="button" class="btn ${s.flags[1] ? 'btn-ghost' : 'btn-primary'}" data-p="wre">Ôn lại ${p.vocab.length} từ của bài</button></div>` : '<p class="small">Đã học hết từ mới của bài.</p>'}

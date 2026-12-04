@@ -56,8 +56,8 @@ const NAV = [
   ['#/', 'home', 'Hôm nay', /^(?:|batdau|nhanh3|nhaclai|on|onchu|onngu|onhon)$/],
   ['#/lotrinh', 'route', 'Lộ trình', /^(?:lotrinh|kana|noiduoc|trinhdo|thithu|(?:bai|onbai|tonghop|hoclai|gocau)\/.*)/],
   ['#/luyen', 'quiz', 'Luyện', /^(?:luyen|hoc$|moi|ghep|dich|danhdau)/],
-  ['#/tracuu', 'book', 'Tra cứu', /^(?:tracuu|cacthe|kho|them|sua\/|chuhan|nguphap|giayto|doc)/],
-  ['#/toi', 'user', 'Tôi', /^(?:toi|taikhoan|hoso|xephang|quantri|dulieu|caidat|huongdan)/],
+  ['#/tracuu', 'book', 'Tra cứu', /^(?:tracuu|cacthe|kho|them|sua\/|chuhan|nguphap|giayto|doc|maucau)/],
+  ['#/toi', 'user', 'Tôi', /^(?:toi|taikhoan|hoso|xephang|quantri|dulieu|caidat|huongdan|gioithieu)/],
 ];
 // trang gốc của 5 mục: không có nút quay lại trên thanh trên
 const TOPS = new Set(['', 'lotrinh', 'luyen', 'tracuu', 'toi']);
@@ -77,6 +77,8 @@ const ROUTES = [
   [/^luyen\/dem$/, v => renderDem(v, ctx)],
   [/^luyen\/chia(?:\?g=(.+))?$/, (v, m) => renderForms(v, ctx, m[1] ? decodeURIComponent(m[1]) : null)],
   // v69: Chuyển thể (lối vào riêng, mặc định lấy từ đã học)
+  // v78: luyện thể riêng một từ (nút "Luyện thể từ này" ở thẻ từ, Các thể)
+  [/^luyen\/chuyenthe\?w=(.+)$/, (v, m) => { const it = D.items.get(decodeURIComponent(m[1])); return import('./heart.js').then(H => H.runHeart(v, ctx, it ? [it] : [], [], { formOnly: true, srcLabel: it ? `Từ này: ${it.kanji || it.kana}` : null })); }],
   [/^luyen\/chuyenthe(?:\?f=([\w:,]+))?$/, (v, m) => import('./heart.js').then(H => H.runHeart(v, ctx, [], [], { formOnly: true, only: m[1] ? decodeURIComponent(m[1]).split(',') : null }))],
   [/^onhon$/, v => renderMixed(v, ctx)],
   [/^hoc$/, v => renderQuizSetup(v, ctx)],
@@ -133,6 +135,9 @@ const ROUTES = [
   [/^batdau$/, v => renderStart(v, ctx)],
   [/^kana$/, v => renderKana(v, ctx)],
   [/^huongdan$/, v => renderGuides(v)],
+  [/^gioithieu$/, v => import('./gioithieu.js').then(m => m.renderGioiThieu(v))], // v78
+  [/^maucau$/, v => import('./maucau.js').then(m => m.renderMauCauList(v))], // v78: mẫu câu công việc
+  [/^maucau\/(.+)$/, (v, m) => import('./maucau.js').then(M => M.renderMauCau(v, decodeURIComponent(m[1])))],
   [/^huongdan\/(.+)$/, (v, m) => renderGuide(v, decodeURIComponent(m[1]))],
   [/^bai\/([^/?]+)(?:\?b=(\d))?$/, (v, m) => lockGuard(v, m[1], () => renderLesson(v, ctx, decodeURIComponent(m[1]), m[2] != null ? +m[2] : null))],
   [/^bai\/([^/?]+)\/hoc$/, (v, m) => lockGuard(v, m[1], () => learnLesson(v, ctx, decodeURIComponent(m[1])))],
@@ -143,7 +148,7 @@ const ROUTES = [
   [/^hoclai\/([^/?]+)(?:\/(kt|hoc))?$/, async (v, m) => { if (levelLocked(decodeURIComponent(m[1]))) return renderLockedLevel(v, decodeURIComponent(m[1])); if (lessonLocked(lessonById(decodeURIComponent(m[1])))) return renderLockedLesson(v, ctx, lessonById(decodeURIComponent(m[1]))); const R = await import('./relearn.js'); const k = decodeURIComponent(m[1]); return m[2] === 'kt' ? R.runQuickCheck(v, ctx, k) : m[2] === 'hoc' ? R.runRelearnItems(v, ctx, k) : R.renderRelearn(v, ctx, k); }],
   [/^tonghop\/([^/?]+)$/, (v, m) => lockGuard(v, m[1], () => runTongHop(v, ctx, decodeURIComponent(m[1])))],
   [/^noiduoc$/, v => renderCanDo(v)],
-  [/^doc$/, v => renderDocList(v)],
+  [/^doc(?:\?c=(\w+))?$/, (v, m) => renderDocList(v, m[1] || '')], // v79: ?c= chủ đề đời sống
   [/^doc\/([^/?]+)(?:\?m=(\w+))?$/, (v, m) => renderDoc(v, ctx, decodeURIComponent(m[1]), m[2] || 'doc')],
   // v56: tài khoản Google + trang quản trị (tải khi mở)
   [/^taikhoan(?:\?(.*))?$/, async (v, m) => (await import('./account.js')).renderAccount(v, ctx, m[1] || '')],
@@ -364,7 +369,8 @@ function renderTraCuu(v) {
   const tile = (h, ic, t, d, cls = '') => `<a class="tile-l${cls}" href="${h}">${icon(ic)}<b>${t}</b><small>${esc(d)}</small></a>`;
   v.innerHTML = `<h1 class="h1">Tra cứu</h1>
     <nav class="tiles" aria-label="Tra cứu">
-      <a class="tile-l is-new" href="#/cacthe">${icon('quiz')}<b>Các thể</b><small>Động từ 3 nhóm · tính từ · danh từ · kính ngữ</small><span class="tile-new">MỚI</span></a>
+      <a class="tile-l is-new" href="#/maucau">${icon('pen')}<b>Mẫu câu công việc</b><small>Xin nghỉ, báo muộn, báo sự cố… chép gửi LINE</small><span class="tile-new">MỚI</span></a>
+      ${tile('#/cacthe', 'quiz', 'Các thể', 'Động từ 3 nhóm · tính từ · danh từ · kính ngữ')}
       ${tile('#/kho', 'list', 'Từ vựng', `${D.vocab.length} từ · tìm, sửa, thêm`)}
       ${tile('#/chuhan', 'han', 'Chữ Hán', `${D.kanji.length} thẻ chữ · câu lục bát`)}
       ${tile('#/nguphap', 'book', 'Ngữ pháp', `${D.grammar.length} mẫu · theo cấp, theo nhóm`)}
@@ -412,6 +418,7 @@ function renderToi(v) {
       ${row('#/trinhdo', 'gauge', 'Kiểm tra trình độ', 'Xếp lớp nhanh, thi vượt cấp, đề thi thử JLPT')}
       ${row('#/dulieu', 'box', 'Dữ liệu', 'Bật / tắt nhóm gói, cập nhật dữ liệu')}
       ${row('#/huongdan', 'help', 'Hướng dẫn học', 'Cho người mới, theo cấp, giấy tờ thuế')}
+      ${row('#/gioithieu', 'qr', 'Giới thiệu app', 'Mã QR, gửi link cho đồng nghiệp, bạn bè')}
       ${row('#/caidat', 'gear', 'Cài đặt', 'Cỡ chữ, màu nền, hiệu ứng, giọng đọc')}
       ${cloudEnabled() ? row('#/taikhoan', 'user', 'Tài khoản', u ? 'Đồng bộ tiến độ, lộ trình đã mở' : 'Đăng nhập Google để lưu tiến độ') : ''}
     </nav>`;

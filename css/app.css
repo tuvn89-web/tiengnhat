@@ -1803,3 +1803,50 @@ a.xw-b { text-decoration: none; color: var(--ink); }
 .brand-av.is-av .fr { margin: -8px; } /* khung 52px, ảnh ~28px — chiếm chỗ 36px như logo cũ */
 .me-av-i.has-fr { width: 56px; height: 56px; margin: 8px 4px 8px 6px; background: none; overflow: visible; border-radius: 0; } /* chừa chỗ cho phần trang trí của khung */
 .me-av-i.has-fr .fr { margin: -14px; } /* khung 84px, ảnh ~45px */
+
+/* ===================== v78 ===================== */
+/* E7: luyện thể một từ */
+.ct-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.ct-drill { margin: -4px 0 12px; }
+/* E9: chú thích dưới bài */
+.nt-mk { font-size: .62em; color: var(--blue); margin-left: 2px; font-family: var(--ui); vertical-align: super; line-height: 0; }
+.doc-notes { margin: 14px 0 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.doc-notes > summary { padding: 12px 14px; cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.doc-notes > summary::-webkit-details-marker { display: none; }
+.doc-notes > summary::after { content: "▾"; margin-left: auto; color: var(--ink-2); }
+.doc-notes[open] > summary::after { content: "▴"; }
+.nt-list { list-style: none; margin: 0; padding: 0 12px 10px; display: grid; gap: 8px; }
+.nt { display: grid; grid-template-columns: 30px 1fr; gap: 6px; align-items: start; padding-top: 8px; border-top: 1px dashed var(--line); }
+.nt-n { min-width: 28px; min-height: 28px; border: 0; background: var(--blue); color: #fff; border-radius: 50%; font: 600 14px/1 var(--ui); cursor: pointer; }
+.nt ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: .95em; }
+.nt-k { display: inline-block; font-size: .78em; padding: 0 6px; border-radius: 6px; background: var(--surface-2); color: var(--ink-2); margin-right: 4px; }
+.nt-std .nt-k { background: var(--ok-soft); color: var(--ok); }
+.nt-flash { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 10px; transition: outline-color .4s; }
+/* E21: giới thiệu app */
+.gt-card { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.gt-qr { width: min(240px, 70vw); background: #fff; padding: 8px; border-radius: 12px; }
+.gt-qr svg { width: 100%; height: auto; display: block; }
+.gt-url { word-break: break-all; margin: 0; }
+.gt-msg .gt-txt { white-space: normal; line-height: 1.55; }
+.gt-steps { padding-left: 1.4em; display: grid; gap: 10px; }
+.gt-steps li { display: grid; gap: 2px; }
+.gt-steps span { color: var(--ink-2); }
+/* E2: mẫu câu công việc */
+.mc-lv { margin: 8px 0 10px; }
+.mc-form { display: grid; gap: 10px; }
+.mc-f { display: grid; gap: 4px; }
+.mc-f > span { font-size: .9em; color: var(--ink-2); }
+.mc-day, .mc-time { display: flex; gap: 8px; flex-wrap: wrap; }
+.mc-day .input, .mc-time .input { flex: 1 1 140px; min-width: 0; }
+.mc-out { margin-top: 12px; border-color: var(--blue); }
+.mc-jp { font-family: var(--jp); font-size: 1.2em; line-height: 2.1; margin: 0 0 6px; }
+.mc-vi { color: var(--ink-2); margin: 0 0 10px; }
+.mc-note { color: var(--ink-2); }
+/* v79: chủ đề đời sống (Hội thoại & bài đọc) */
+.cd-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; margin-bottom: 8px; }
+.cd-tile { display: grid; gap: 2px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-decoration: none; }
+.cd-tile b { font-size: 1.08em; }
+.cd-tile small { color: var(--blue); }
+.cd-tile span { color: var(--ink-2); font-size: .9em; }
+.mc-row { display: grid; gap: 2px; justify-items: start; text-align: left; }
+.mc-row small { color: var(--ink-2); font-size: .86em; line-height: 1.4; }

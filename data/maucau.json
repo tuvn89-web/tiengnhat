@@ -1,0 +1,872 @@
+{
+  "note": "Mẫu câu soạn sẵn cho công việc (v78).",
+  "groups": [
+    {"k": "nghi", "name": "Nghỉ · đến muộn · về sớm"},
+    {"k": "ca", "name": "Ca làm · lịch"},
+    {"k": "baocao", "name": "Báo cáo · hỏi lại"},
+    {"k": "suco", "name": "Sự cố · hàng lỗi · an toàn"},
+    {"k": "giayto", "name": "Giấy tờ · thủ tục"},
+    {"k": "xagiao", "name": "Xin lỗi · cảm ơn · chúc"}
+  ],
+  "items": [
+    {
+      "id": "nghi-om",
+      "g": "nghi",
+      "title": "Xin nghỉ vì ốm",
+      "when": "Nhắn trước giờ vào ca, càng sớm càng tốt.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "ngay", "label": "Ngày nghỉ", "type": "day"},
+        {"k": "lydo", "label": "Lý do", "type": "pick", "opts": [
+          {"jp": "熱[ねつ]がある", "vi": "bị sốt"},
+          {"jp": "頭[あたま]が痛[いた]い", "vi": "đau đầu"},
+          {"jp": "お腹[なか]の調子[ちょうし]が悪[わる]い", "vi": "đau bụng"},
+          {"jp": "風邪[かぜ]をひいた", "vi": "bị cảm"},
+          {"jp": "吐[は]き気[け]がする", "vi": "buồn nôn"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "ごめん、{lydo}から、{ngay}は休[やす]むわ。迷惑[めいわく]かけるけど、よろしくな。", "vi": "Xin lỗi nhé, mình {lydo} nên {ngay} mình nghỉ. Làm phiền bạn rồi, nhờ bạn nhé."},
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。申[もう]し訳[わけ]ありませんが、{lydo}ので、{ngay}は休[やす]ませていただけないでしょうか。よろしくお願[ねが]いします。", "vi": "Em chào anh/chị ạ. Em là {ten}. Em xin lỗi, em {lydo} nên cho em xin nghỉ {ngay} được không ạ? Mong anh/chị thông cảm ạ."},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{lydo}ため、大変[たいへん]申[もう]し訳[わけ]ございませんが、{ngay}はお休[やす]みをいただきたく、ご連絡[れんらく]いたしました。どうぞよろしくお願[ねが]いいたします。", "vi": "Xin chào, tôi là {ten}. Do {lydo}, tôi rất xin lỗi nhưng xin phép được nghỉ {ngay}, nên liên lạc báo trước. Rất mong được thông cảm."}
+      },
+      "note": "Ở xưởng thực phẩm, nếu đau bụng, tiêu chảy hay buồn nôn thì nói rõ triệu chứng — xưởng thường không cho đứng line khi có các triệu chứng này. Nếu đi khám, thêm: 病院[びょういん]に行[い]ってきます。(Em sẽ đi khám.)"
+    },
+    {
+      "id": "den-muon",
+      "g": "nghi",
+      "title": "Báo đến muộn",
+      "when": "Nhắn ngay khi biết mình sẽ trễ, trước giờ vào ca.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "phut", "label": "Muộn bao lâu", "type": "mins"},
+        {"k": "lydo", "label": "Lý do", "type": "pick", "opts": [
+          {"jp": "電車[でんしゃ]が遅[おく]れている", "vi": "tàu bị trễ"},
+          {"jp": "寝坊[ねぼう]してしまった", "vi": "ngủ quên"},
+          {"jp": "道[みち]が混[こ]んでいる", "vi": "đường bị tắc"},
+          {"jp": "自転車[じてんしゃ]がパンクした", "vi": "xe đạp bị thủng lốp"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "ごめん、{lydo}から、{phut}遅[おく]れるわ。リーダーに伝[つた]えといてくれる？", "vi": "Xin lỗi nhé, {lydo} nên mình sẽ đến muộn {phut}. Bạn nói giúp với tổ trưởng được không?"},
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。申[もう]し訳[わけ]ありません。{lydo}ので、{phut}遅[おく]れます。着[つ]いたらすぐ準備[じゅんび]します。", "vi": "Em chào anh/chị ạ. Em là {ten}. Em xin lỗi ạ. Vì {lydo} nên em sẽ đến muộn {phut}. Đến nơi em sẽ chuẩn bị ngay ạ."},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。大変[たいへん]申[もう]し訳[わけ]ございません。{lydo}ため、{phut}遅[おく]れて出勤[しゅっきん]いたします。到着[とうちゃく]しましたら、改[あらた]めてご報告[ほうこく]いたします。", "vi": "Xin chào, tôi là {ten}. Tôi thành thật xin lỗi. Do {lydo}, tôi sẽ đến làm muộn {phut}. Khi đến nơi tôi sẽ báo lại."}
+      },
+      "note": "Tàu trễ thì lấy 遅延[ちえん]証明書[しょうめいしょ] (giấy xác nhận tàu trễ) ở ga phòng khi công ty cần. Ngủ quên thì đừng giải thích dài, xin lỗi ngắn gọn là đủ."
+    },
+    {
+      "id": "ve-som-om",
+      "g": "nghi",
+      "title": "Xin về sớm vì mệt giữa ca",
+      "when": "Nói với tổ trưởng khi đang làm mà thấy không khỏe.",
+      "how": "noi",
+      "fields": [
+        {"k": "lydo", "label": "Triệu chứng", "type": "pick", "opts": [
+          {"jp": "気分[きぶん]が悪[わる]い", "vi": "thấy khó chịu trong người"},
+          {"jp": "熱[ねつ]が出[で]てきた", "vi": "bắt đầu sốt"},
+          {"jp": "頭[あたま]が痛[いた]くなってきた", "vi": "bắt đầu đau đầu"},
+          {"jp": "お腹[なか]が痛[いた]い", "vi": "đau bụng"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "ごめん、{lydo}から、リーダーに言[い]うて早[はよ]う帰[かえ]らせてもらうわ。あと、よろしくな。", "vi": "Xin lỗi nhé, mình {lydo} nên sẽ xin tổ trưởng cho về sớm. Phần còn lại nhờ bạn nhé."},
+        "tren": {"jp": "すみません、{lydo}ので、今日[きょう]は早退[そうたい]させていただけないでしょうか。", "vi": "Xin lỗi anh/chị, em {lydo} nên hôm nay cho em xin về sớm được không ạ?"}
+      },
+      "note": "早退[そうたい] = về sớm. Đau bụng hay buồn nôn thì nói thật, vì làm hàng ăn sống phải giữ vệ sinh rất kỹ."
+    },
+    {
+      "id": "ve-som-viec-rieng",
+      "g": "nghi",
+      "title": "Xin về sớm vì việc riêng",
+      "when": "Xin trước ít nhất một ngày nếu được.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "ngay", "label": "Ngày", "type": "day"},
+        {"k": "gio", "label": "Giờ muốn về", "type": "time"},
+        {"k": "lydo", "label": "Lý do", "type": "pick", "opts": [
+          {"jp": "家族[かぞく]のことで用事[ようじ]がある", "vi": "có việc gia đình"},
+          {"jp": "病院[びょういん]の予約[よやく]がある", "vi": "có lịch hẹn ở bệnh viện"},
+          {"jp": "役所[やくしょ]で手続[てつづ]きがある", "vi": "có thủ tục ở cơ quan hành chính"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "{ngay}は{lydo}から、{gio}に上[あ]がるわ。ごめんやけど、あとお願[ねが]いな。", "vi": "Mình {lydo} nên {ngay} mình về lúc {gio}. Xin lỗi nhé, phần sau nhờ bạn."},
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{ngay}ですが、{lydo}ので、{gio}に早退[そうたい]させていただけないでしょうか。", "vi": "Em chào anh/chị ạ. Em là {ten}. Em {lydo} nên {ngay} cho em xin về sớm lúc {gio} được không ạ?"},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{ngay}、{lydo}ため、{gio}に早退[そうたい]させていただきたく、ご相談[そうだん]いたします。よろしくお願[ねが]いいたします。", "vi": "Xin chào, tôi là {ten}. Do {lydo}, tôi xin phép được về sớm lúc {gio} {ngay}. Mong được xem xét."}
+      },
+      "note": "上[あ]がる (khẩu ngữ) = tan ca, về. Xin trước để tổ trưởng kịp sắp người thay."
+    },
+    {
+      "id": "nghi-phep",
+      "g": "nghi",
+      "title": "Xin nghỉ phép có lương",
+      "when": "Xin trước vài ngày đến vài tuần, trước khi lịch ca được xếp.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "ngay", "label": "Ngày nghỉ", "type": "day"}
+      ],
+      "lv": {
+        "dong": {"jp": "{ngay}は有給[ゆうきゅう]取[と]ったから、休[やす]みやねん。よろしくな。", "vi": "Mình xin nghỉ phép rồi nên {ngay} mình nghỉ. Nhờ bạn nhé."},
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{ngay}は有給[ゆうきゅう]休暇[きゅうか]を使[つか]わせていただきたいのですが、よろしいでしょうか。", "vi": "Em chào anh/chị ạ. Em là {ten}. Em muốn xin dùng ngày phép có lương vào {ngay}, có được không ạ?"},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{ngay}、有給[ゆうきゅう]休暇[きゅうか]を取得[しゅとく]させていただきたく、ご連絡[れんらく]いたしました。申請書[しんせいしょ]が必要[ひつよう]でしたら、ご教示[きょうじ]いただけますと幸[さいわ]いです。", "vi": "Xin chào, tôi là {ten}. Tôi liên lạc để xin phép được nghỉ phép có lương vào {ngay}. Nếu cần đơn xin nghỉ, mong anh/chị chỉ giúp tôi."}
+      },
+      "note": "有給[ゆうきゅう] là cách nói tắt của 有給[ゆうきゅう]休暇[きゅうか]. Nhiều công ty có mẫu đơn riêng — hỏi văn phòng nếu chưa biết."
+    },
+    {
+      "id": "nghi-lam-thu-tuc",
+      "g": "nghi",
+      "title": "Xin nghỉ để đi làm thủ tục",
+      "when": "Nhắn khi đã biết ngày phải đến cơ quan, vì cơ quan thường mở cửa trùng giờ làm.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "ngay", "label": "Ngày đi", "type": "day"},
+        {"k": "noi", "label": "Nơi làm thủ tục", "type": "pick", "opts": [
+          {"jp": "市役所[しやくしょ]", "vi": "tòa thị chính"},
+          {"jp": "入管[にゅうかん]", "vi": "Cục xuất nhập cảnh"},
+          {"jp": "領事館[りょうじかん]", "vi": "Lãnh sự quán Việt Nam"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "{ngay}は{noi}に行[い]かなあかんから、休[やす]むわ。", "vi": "Mình phải đi {noi} nên {ngay} mình nghỉ nhé."},
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{ngay}は{noi}で手続[てつづ]きがあるので、お休[やす]みをいただけないでしょうか。よろしくお願[ねが]いします。", "vi": "Em chào anh/chị ạ. Em là {ten}. Em có thủ tục ở {noi} vào {ngay}, nên cho em xin nghỉ hôm đó được không ạ?"},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{ngay}、{noi}での手続[てつづ]きのため、お休[やす]みをいただきたく、ご連絡[れんらく]いたしました。よろしくお願[ねが]いいたします。", "vi": "Xin chào, tôi là {ten}. Tôi liên lạc để xin phép nghỉ {ngay} vì có thủ tục tại {noi}. Mong được xem xét."}
+      },
+      "note": "Nếu làm xong sớm có thể đi làm buổi chiều, thêm câu: 早[はや]く終[お]わったら、午後[ごご]から出勤[しゅっきん]します。"
+    },
+    {
+      "id": "di-lam-lai",
+      "g": "nghi",
+      "title": "Báo đã khỏi, sẽ đi làm lại",
+      "when": "Nhắn tối hôm trước ngày đi làm lại.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "ngay", "label": "Đi làm lại từ", "type": "day"}
+      ],
+      "lv": {
+        "dong": {"jp": "もう元気[げんき]になったから、{ngay}から行[い]くわ。休[やす]んでる間[あいだ]、カバーしてくれてありがとうな。", "vi": "Mình khỏe lại rồi nên từ {ngay} mình đi làm. Cảm ơn bạn đã gánh việc giúp mấy hôm mình nghỉ nhé."},
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。おかげさまで体調[たいちょう]が良[よ]くなりましたので、{ngay}から出勤[しゅっきん]します。お休[やす]みをいただき、ありがとうございました。", "vi": "Em chào anh/chị ạ. Em là {ten}. Nhờ mọi người quan tâm, em đã khỏe lại nên từ {ngay} em sẽ đi làm. Cảm ơn anh/chị đã cho em nghỉ ạ."},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。体調[たいちょう]が回復[かいふく]いたしましたので、{ngay}より出勤[しゅっきん]いたします。ご迷惑[めいわく]をおかけし、申[もう]し訳[わけ]ございませんでした。", "vi": "Xin chào, tôi là {ten}. Sức khỏe tôi đã hồi phục nên từ {ngay} tôi sẽ đi làm lại. Xin lỗi vì đã gây phiền phức."}
+      },
+      "note": "Nếu đã đi khám, hỏi xem có cần nộp giấy của bác sĩ không: 診断書[しんだんしょ]は必要[ひつよう]ですか。"
+    },
+    {
+      "id": "ve-nuoc",
+      "g": "nghi",
+      "title": "Xin nghỉ dài về Việt Nam",
+      "when": "Xin càng sớm càng tốt, trước khi mua vé máy bay.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "tu", "label": "Từ ngày", "type": "day"},
+        {"k": "den", "label": "Đến ngày", "type": "day"},
+        {"k": "lydo", "label": "Lý do", "type": "pick", "opts": [
+          {"jp": "家族[かぞく]の用事[ようじ]がある", "vi": "gia đình có việc"},
+          {"jp": "ベトナムの旧正月[きゅうしょうがつ]を家族[かぞく]と過[す]ごしたい", "vi": "muốn ăn Tết cùng gia đình"},
+          {"jp": "親[おや]の体調[たいちょう]がよくない", "vi": "bố mẹ không được khỏe"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "{tu}から{den}まで、ベトナムに帰[かえ]んねん。おらん間[あいだ]、よろしくな。", "vi": "Từ {tu} đến {den} mình về Việt Nam. Lúc mình vắng nhờ bạn nhé."},
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。ご相談[そうだん]があります。{lydo}ので、{tu}から{den}まで、ベトナムに一時帰国[いちじきこく]したいと考[かんが]えています。お休[やす]みをいただくことはできますでしょうか。", "vi": "Em chào anh/chị ạ. Em là {ten}. Em có việc muốn xin ý kiến ạ. Vì {lydo} nên em muốn về Việt Nam một thời gian, từ {tu} đến {den}. Em có thể xin nghỉ được không ạ?"},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{lydo}ため、{tu}から{den}まで一時帰国[いちじきこく]させていただきたく、ご相談[そうだん]申[もう]し上[あ]げます。必要[ひつよう]な手続[てつづ]きがございましたら、ご指示[しじ]いただけますと幸[さいわ]いです。", "vi": "Xin chào, tôi là {ten}. Vì {lydo} nên tôi xin phép được về nước tạm thời từ {tu} đến {den}. Nếu cần làm thủ tục gì, mong anh/chị hướng dẫn."}
+      },
+      "note": "一時帰国[いちじきこく] = về nước tạm thời. Hỏi luôn số ngày phép còn lại: 有給[ゆうきゅう]はあと何日[なんにち]残[のこ]っていますか。"
+    },
+    {
+      "id": "doi-ca",
+      "g": "ca",
+      "title": "Xin đổi ca",
+      "when": "Nhờ đồng nghiệp đổi trước, rồi xin tổ trưởng duyệt.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "ngay", "label": "Ngày muốn đổi", "type": "day"}
+      ],
+      "lv": {
+        "dong": {"jp": "{ngay}のシフト、代[か]わってくれへん？急[きゅう]に用事[ようじ]ができてしもてん。", "vi": "Bạn đổi ca {ngay} giúp mình được không? Mình tự nhiên có việc bận."},
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{ngay}のシフトですが、急[きゅう]に用事[ようじ]ができてしまいました。同[おな]じラインの人[ひと]が代[か]わってくれると言[い]ってくれたので、交代[こうたい]してもよろしいでしょうか。", "vi": "Em chào anh/chị ạ. Em là {ten}. Về ca {ngay}, em tự nhiên có việc bận. Một người cùng line đã nhận làm thay em, nên cho em đổi ca được không ạ?"}
+      },
+      "note": "Nói rõ tên người đổi: 〇〇さんが代[か]わってくれます。Luôn để tổ trưởng duyệt, đừng tự đổi với nhau."
+    },
+    {
+      "id": "hoi-lich-tuan-sau",
+      "g": "ca",
+      "title": "Hỏi lịch làm tuần sau",
+      "when": "Khi sắp hết tuần mà chưa thấy lịch ca mới.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"}
+      ],
+      "lv": {
+        "dong": {"jp": "来週[らいしゅう]のシフト、もう出[で]てる？", "vi": "Lịch ca tuần sau có chưa nhỉ?"},
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。来週[らいしゅう]のシフトはもう決[き]まっていますか。決[き]まったら教[おし]えていただけると助[たす]かります。", "vi": "Em chào anh/chị ạ. Em là {ten}. Lịch ca tuần sau đã xếp xong chưa ạ? Khi nào xong, anh/chị báo em với thì tốt quá ạ."},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。お忙[いそが]しいところ恐[おそ]れ入[い]りますが、来週[らいしゅう]の勤務[きんむ]予定[よてい]を教[おし]えていただけますでしょうか。", "vi": "Xin chào, tôi là {ten}. Xin lỗi làm phiền lúc anh/chị đang bận, anh/chị có thể cho tôi biết lịch làm việc tuần sau được không?"}
+      },
+      "note": "シフト = lịch ca. 勤務[きんむ]予定[よてい] là cách nói trang trọng hơn."
+    },
+    {
+      "id": "tang-ca-nhan",
+      "g": "ca",
+      "title": "Nhận làm thêm giờ",
+      "when": "Khi được hỏi có ở lại tăng ca được không.",
+      "how": "noi",
+      "fields": [
+        {"k": "gio", "label": "Ở lại đến mấy giờ", "type": "time"}
+      ],
+      "lv": {
+        "dong": {"jp": "うん、今日[きょう]は{gio}まで残[のこ]るわ。", "vi": "Ừ, hôm nay mình ở lại đến {gio}."},
+        "tren": {"jp": "はい、大丈夫[だいじょうぶ]です。{gio}まででしたら残[のこ]れます。", "vi": "Vâng, được ạ. Đến {gio} thì em ở lại được ạ."}
+      },
+      "note": "残業[ざんぎょう] = làm thêm giờ. Nếu chỉ ở lại được một lúc thì nói rõ giờ ngay từ đầu, khỏi phải xin về giữa chừng."
+    },
+    {
+      "id": "tang-ca-tu-choi",
+      "g": "ca",
+      "title": "Từ chối làm thêm giờ",
+      "when": "Khi được nhờ tăng ca nhưng hôm đó không ở lại được.",
+      "how": "noi",
+      "fields": [
+        {"k": "lydo", "label": "Lý do", "type": "pick", "opts": [
+          {"jp": "病院[びょういん]の予約[よやく]がある", "vi": "có hẹn ở bệnh viện"},
+          {"jp": "大事[だいじ]な用事[ようじ]がある", "vi": "có việc quan trọng"},
+          {"jp": "体調[たいちょう]があまりよくない", "vi": "không được khỏe lắm"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "ごめん、今日[きょう]は{lydo}から、残業[ざんぎょう]できへんねん。", "vi": "Xin lỗi nhé, hôm nay mình {lydo} nên không tăng ca được."},
+        "tren": {"jp": "すみません、今日[きょう]は{lydo}ので、残業[ざんぎょう]は難[むずか]しいです。次[つぎ]の機会[きかい]にはぜひやらせてください。", "vi": "Em xin lỗi, hôm nay em {lydo} nên khó ở lại tăng ca ạ. Lần sau nhất định cho em làm ạ."}
+      },
+      "note": "Từ chối nên kèm lý do ngắn và câu 次[つぎ]の機会[きかい]には… để giữ thiện cảm. 難[むずか]しいです nghe mềm hơn できません."
+    },
+    {
+      "id": "lam-ngay-nghi",
+      "g": "ca",
+      "title": "Xin đi làm vào ngày nghỉ",
+      "when": "Khi xưởng cần thêm người vào ngày nghỉ và bạn muốn đi làm.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "ngay", "label": "Ngày", "type": "day"}
+      ],
+      "lv": {
+        "dong": {"jp": "{ngay}の休日出勤[きゅうじつしゅっきん]、出[で]るつもりやで。一緒[いっしょ]に頑張[がんば]ろな。", "vi": "Buổi đi làm ngày nghỉ vào {ngay}, mình định đi đấy. Cùng cố gắng nhé."},
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{ngay}の休日出勤[きゅうじつしゅっきん]ですが、人[ひと]が足[た]りないようでしたら、私[わたし]も出勤[しゅっきん]できます。", "vi": "Em chào anh/chị ạ. Em là {ten}. Về buổi đi làm ngày nghỉ vào {ngay}, nếu thiếu người thì em cũng đi làm được ạ."}
+      },
+      "note": "休日出勤[きゅうじつしゅっきん] = đi làm vào ngày nghỉ. Muốn biết được tính lương thế nào thì hỏi văn phòng, đừng tự đoán."
+    },
+    {
+      "id": "hoi-gio-vao-ca",
+      "g": "ca",
+      "title": "Hỏi giờ vào ca",
+      "when": "Khi lịch thay đổi hoặc chưa chắc giờ bắt đầu.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "ngay", "label": "Ngày", "type": "day"}
+      ],
+      "lv": {
+        "dong": {"jp": "{ngay}って何時[なんじ]から？", "vi": "Ca {ngay} mấy giờ bắt đầu vậy?"},
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{ngay}は何時[なんじ]に出勤[しゅっきん]すればよろしいでしょうか。", "vi": "Em chào anh/chị ạ. Em là {ten}. Cho em hỏi {ngay} em nên có mặt lúc mấy giờ ạ?"}
+      },
+      "note": "出勤[しゅっきん] = đến chỗ làm. Nhớ tính thêm thời gian thay đồ bảo hộ và rửa tay trước giờ vào ca."
+    },
+    {
+      "id": "bao-xong-viec",
+      "g": "baocao",
+      "title": "Báo đã xong việc",
+      "when": "Làm xong phần được giao, báo ngay để nhận việc tiếp.",
+      "how": "noi",
+      "fields": [
+        {"k": "viec", "label": "Việc đã xong", "type": "pick", "opts": [
+          {"jp": "魚[さかな]の下処理[したしょり]", "vi": "sơ chế cá"},
+          {"jp": "箱詰[はこづ]め", "vi": "đóng thùng"},
+          {"jp": "ラベル貼[は]り", "vi": "dán nhãn"},
+          {"jp": "片付[かたづ]け", "vi": "dọn dẹp"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "{viec}、終[お]わったで。次[つぎ]、何[なに]したらええ？", "vi": "Phần {viec} xong rồi đó. Tiếp theo làm gì đây?"},
+        "tren": {"jp": "{viec}が終[お]わりました。次[つぎ]は何[なに]をすればいいですか。", "vi": "Phần {viec} em làm xong rồi ạ. Tiếp theo em làm gì ạ?"}
+      },
+      "note": "Báo xong ngay thay vì đứng chờ — người Nhật đánh giá cao việc chủ động 報告[ほうこく] (báo cáo)."
+    },
+    {
+      "id": "bao-da-nop-giay",
+      "g": "baocao",
+      "title": "Báo đã nộp giấy tờ",
+      "when": "Sau khi nộp giấy, nhắn để người phụ trách biết mà kiểm tra.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "giay", "label": "Giấy đã nộp", "type": "pick", "opts": [
+          {"jp": "年末調整[ねんまつちょうせい]の書類[しょるい]", "vi": "giấy tờ điều chỉnh thuế cuối năm"},
+          {"jp": "住所[じゅうしょ]変更[へんこう]の書類[しょるい]", "vi": "giấy báo đổi địa chỉ"},
+          {"jp": "健康[けんこう]診断[しんだん]の問診票[もんしんひょう]", "vi": "phiếu khai trước khi khám sức khỏe"}
+        ]}
+      ],
+      "lv": {
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{giay}を事務所[じむしょ]に提出[ていしゅつ]しました。ご確認[かくにん]をお願[ねが]いします。", "vi": "Em chào anh/chị ạ. Em là {ten}. Em đã nộp {giay} cho văn phòng rồi ạ. Nhờ anh/chị kiểm tra giúp em ạ."},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{giay}を提出[ていしゅつ]いたしました。不備[ふび]がございましたら、お知[し]らせいただけますと幸[さいわ]いです。よろしくお願[ねが]いいたします。", "vi": "Xin chào, tôi là {ten}. Tôi đã nộp {giay}. Nếu có chỗ nào thiếu sót, mong anh/chị báo cho tôi. Xin cảm ơn."}
+      },
+      "note": "不備[ふび] = thiếu sót trong giấy tờ. Chụp ảnh giấy trước khi nộp để tự giữ một bản."
+    },
+    {
+      "id": "hoi-lai-chi-thi",
+      "g": "baocao",
+      "title": "Hỏi lại khi chưa hiểu chỉ thị",
+      "when": "Hỏi ngay khi chưa hiểu — hỏi lại tốt hơn làm sai.",
+      "how": "noi",
+      "fields": [
+        {"k": "cho", "label": "Chỗ chưa hiểu", "type": "pick", "opts": [
+          {"jp": "最後[さいご]のところ", "vi": "đoạn cuối"},
+          {"jp": "数[かず]のところ", "vi": "phần số lượng"},
+          {"jp": "順番[じゅんばん]", "vi": "thứ tự làm"},
+          {"jp": "置[お]く場所[ばしょ]", "vi": "chỗ để đồ"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "ごめん、{cho}がよう分[わ]からんかった。もう一回[いっかい]言[い]うてくれへん？", "vi": "Xin lỗi, mình chưa hiểu {cho} lắm. Bạn nói lại lần nữa được không?"},
+        "tren": {"jp": "すみません、{cho}がよく分[わ]かりませんでした。もう一度[いちど]言[い]っていただけますか。", "vi": "Xin lỗi anh/chị, em chưa hiểu rõ {cho}. Anh/chị nói lại giúp em một lần nữa được không ạ?"},
+        "vp": {"jp": "恐[おそ]れ入[い]りますが、{cho}がよく理解[りかい]できませんでした。もう一度[いちど]ご説明[せつめい]いただけますでしょうか。", "vi": "Xin lỗi, tôi chưa hiểu rõ {cho}. Anh/chị có thể giải thích lại một lần nữa được không?"}
+      },
+      "note": "Đừng gật đầu はい khi chưa hiểu — người Nhật sẽ nghĩ bạn đã hiểu. Nhắc lại điều mình hiểu để xác nhận: 〜ということですね。"
+    },
+    {
+      "id": "nho-noi-cham",
+      "g": "baocao",
+      "title": "Nhờ nói chậm, dễ hiểu hơn",
+      "when": "Khi người kia nói nhanh hoặc dùng từ khó.",
+      "how": "noi",
+      "fields": [
+        {"k": "yeu", "label": "Muốn nhờ", "type": "pick", "opts": [
+          {"jp": "もう少[すこ]しゆっくり話[はな]して", "vi": "nói chậm hơn một chút"},
+          {"jp": "簡単[かんたん]な言葉[ことば]で言[い]って", "vi": "nói bằng từ đơn giản"},
+          {"jp": "紙[かみ]に書[か]いて", "vi": "viết ra giấy"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "ごめん、まだ日本語[にほんご]苦手[にがて]やねん。{yeu}くれへん？", "vi": "Xin lỗi, tiếng Nhật của mình còn kém. Bạn {yeu} giúp mình được không?"},
+        "tren": {"jp": "すみません、日本語[にほんご]がまだ上手[じょうず]ではないので、{yeu}いただけますか。", "vi": "Xin lỗi anh/chị, tiếng Nhật của em còn chưa giỏi, anh/chị {yeu} giúp em được không ạ?"},
+        "vp": {"jp": "申[もう]し訳[わけ]ございません。日本語[にほんご]がまだ不慣[ふな]れなもので、{yeu}いただけますでしょうか。", "vi": "Thành thật xin lỗi, tôi chưa quen tiếng Nhật lắm, anh/chị có thể {yeu} giúp tôi được không?"}
+      },
+      "note": "Giọng Kansai ở xưởng hay nói nhanh và nuốt âm; nhờ nói chậm là chuyện bình thường, không có gì phải ngại."
+    },
+    {
+      "id": "xac-nhan-so-gio",
+      "g": "baocao",
+      "title": "Xác nhận lại số lượng và giờ",
+      "when": "Trước khi bắt tay làm, để chắc mình nghe đúng.",
+      "how": "noi",
+      "fields": [
+        {"k": "so", "label": "Số lượng", "type": "pick", "opts": [
+          {"jp": "30ケース", "vi": "30 thùng"},
+          {"jp": "50パック", "vi": "50 khay"},
+          {"jp": "100個[ひゃっこ]", "vi": "100 cái"}
+        ]},
+        {"k": "gio", "label": "Hạn giờ", "type": "time"}
+      ],
+      "lv": {
+        "dong": {"jp": "{so}を{gio}までに、で合[あ]ってる？", "vi": "Làm {so} xong trước {gio}, đúng không?"},
+        "tren": {"jp": "確認[かくにん]させてください。{so}を{gio}までに仕上[しあ]げる、ということでよろしいですか。", "vi": "Cho em xác nhận lại ạ. Làm xong {so} trước {gio}, có đúng không ạ?"}
+      },
+      "note": "Số lượng và giờ là chỗ dễ nghe nhầm nhất. Sau khi chép câu, sửa con số cho đúng việc của bạn."
+    },
+    {
+      "id": "bao-sap-het-vat-tu",
+      "g": "baocao",
+      "title": "Báo sắp hết nguyên liệu, vật tư",
+      "when": "Thấy còn ít thì báo trước, đừng đợi hết hẳn.",
+      "how": "noi",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "do", "label": "Thứ sắp hết", "type": "pick", "opts": [
+          {"jp": "手袋[てぶくろ]", "vi": "găng tay"},
+          {"jp": "トレー", "vi": "khay"},
+          {"jp": "ラベル", "vi": "nhãn"},
+          {"jp": "氷[こおり]", "vi": "đá"},
+          {"jp": "原料[げんりょう]の魚[さかな]", "vi": "cá nguyên liệu"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "{do}、もうすぐなくなりそうやで。予備[よび]、どこにあるか知[し]ってる？", "vi": "Sắp hết {do} rồi đấy. Bạn biết đồ dự trữ để đâu không?"},
+        "tren": {"jp": "すみません、{do}がもうすぐなくなりそうです。補充[ほじゅう]をお願[ねが]いできますか。", "vi": "Xin lỗi anh/chị, sắp hết {do} rồi ạ. Anh/chị bổ sung giúp em được không ạ?"},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{do}の在庫[ざいこ]が少[すく]なくなっております。発注[はっちゅう]をお願[ねが]いできますでしょうか。", "vi": "Xin chào, tôi là {ten}. Lượng {do} trong kho đang còn ít. Anh/chị có thể đặt thêm được không?"}
+      },
+      "note": "補充[ほじゅう] = bổ sung, châm thêm. 在庫[ざいこ] = hàng trong kho. 発注[はっちゅう] = đặt hàng."
+    },
+    {
+      "id": "nho-xem-giup",
+      "g": "baocao",
+      "title": "Nhờ xem giúp có làm đúng không",
+      "when": "Khi mới làm việc lạ hoặc chưa chắc cách làm.",
+      "how": "noi",
+      "fields": [
+        {"k": "cai", "label": "Muốn kiểm tra", "type": "pick", "opts": [
+          {"jp": "このやり方[かた]", "vi": "cách làm này"},
+          {"jp": "この切[き]り方[かた]", "vi": "cách cắt này"},
+          {"jp": "このラベルの貼[は]り方[かた]", "vi": "cách dán nhãn này"},
+          {"jp": "この並[なら]べ方[かた]", "vi": "cách xếp này"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "{cai}で合[あ]ってるか、ちょっと見[み]てくれへん？", "vi": "Bạn xem giúp mình {cai} đã đúng chưa được không?"},
+        "tren": {"jp": "すみません、{cai}で合[あ]っているか、見[み]ていただけますか。", "vi": "Xin lỗi anh/chị, anh/chị xem giúp em {cai} đã đúng chưa được không ạ?"}
+      },
+      "note": "Hỏi ngay từ sản phẩm đầu tiên — làm sai cả lô rồi mới phát hiện thì phiền hơn nhiều."
+    },
+    {
+      "id": "bao-hang-loi",
+      "g": "suco",
+      "title": "Báo hàng lỗi, có dị vật",
+      "when": "Thấy dị vật trong sản phẩm hoặc nguyên liệu thì báo ngay, không tự xử lý.",
+      "how": "noi",
+      "fields": [
+        {"k": "vat", "label": "Dị vật", "type": "pick", "opts": [
+          {"jp": "髪[かみ]の毛[け]", "vi": "sợi tóc"},
+          {"jp": "骨[ほね]", "vi": "xương"},
+          {"jp": "ビニールの破片[はへん]", "vi": "mảnh ni-lông"},
+          {"jp": "金属[きんぞく]の破片[はへん]", "vi": "mảnh kim loại"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "ちょっと待[ま]って。これ、{vat}が入[はい]ってるで。リーダー呼[よ]んでくるわ。", "vi": "Khoan đã. Cái này có {vat} lẫn vào này. Để mình đi gọi tổ trưởng."},
+        "tren": {"jp": "すみません、製品[せいひん]に{vat}が入[はい]っていました。その製品[せいひん]は別[べつ]にしてあります。確認[かくにん]をお願[ねが]いします。", "vi": "Xin lỗi anh/chị, trong sản phẩm có {vat}. Em đã để riêng sản phẩm đó ra rồi ạ. Nhờ anh/chị kiểm tra ạ."}
+      },
+      "note": "異物[いぶつ] = dị vật. Với hàng ăn sống, dị vật là chuyện lớn: không vứt đi, không tự gỡ rồi cho chạy tiếp — để riêng và báo ngay."
+    },
+    {
+      "id": "bao-may-bat-thuong",
+      "g": "suco",
+      "title": "Báo máy có tiếng lạ hoặc bị dừng",
+      "when": "Máy chạy bất thường thì báo ngay, không tự sửa.",
+      "how": "noi",
+      "fields": [
+        {"k": "may", "label": "Máy", "type": "pick", "opts": [
+          {"jp": "コンベア", "vi": "băng chuyền"},
+          {"jp": "スライサー", "vi": "máy thái"},
+          {"jp": "計量器[けいりょうき]", "vi": "máy cân"},
+          {"jp": "包装機[ほうそうき]", "vi": "máy đóng gói"}
+        ]},
+        {"k": "tinh", "label": "Hiện tượng", "type": "pick", "opts": [
+          {"jp": "変[へん]な音[おと]がする", "vi": "phát ra tiếng lạ"},
+          {"jp": "急[きゅう]に止[と]まった", "vi": "tự nhiên dừng lại"},
+          {"jp": "エラーが出[で]ている", "vi": "đang báo lỗi"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "なあ、{may}の様子[ようす]がおかしいねん。{tinh}から、触[さわ]らんといてな。リーダー呼[よ]んでくるわ。", "vi": "Này, {may} có vẻ trục trặc. Nó {tinh} nên đừng động vào nhé. Để mình đi gọi tổ trưởng."},
+        "tren": {"jp": "すみません、{may}の様子[ようす]がおかしいです。{tinh}ので、見[み]ていただけますか。危[あぶ]ないので、触[さわ]らずに待[ま]っています。", "vi": "Xin lỗi anh/chị, {may} có vẻ trục trặc ạ. Nó {tinh} nên anh/chị xem giúp em được không ạ? Vì nguy hiểm nên em không động vào, đang đứng chờ ạ."}
+      },
+      "note": "Máy dừng thì tuyệt đối không thò tay vào gỡ khi chưa tắt nguồn. Có thể hỏi thêm: 電源[でんげん]を切[き]りましょうか。(Em tắt nguồn nhé?)"
+    },
+    {
+      "id": "bao-bi-thuong",
+      "g": "suco",
+      "title": "Báo bị thương nhẹ",
+      "when": "Vết thương nhỏ cũng báo ngay, nhất là khi chảy máu.",
+      "how": "noi",
+      "fields": [
+        {"k": "su", "label": "Chuyện gì", "type": "pick", "opts": [
+          {"jp": "包丁[ほうちょう]で指[ゆび]を少[すこ]し切[き]ってしまった", "vi": "lỡ cắt nhẹ vào ngón tay bằng dao"},
+          {"jp": "床[ゆか]で滑[すべ]って転[ころ]んだ", "vi": "trượt ngã trên sàn"},
+          {"jp": "台[だい]の角[かど]に手[て]をぶつけた", "vi": "đập tay vào cạnh bàn"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "ごめん、{su}から、ちょっと抜[ぬ]けるわ。リーダーに言[い]うといてくれる？", "vi": "Xin lỗi, mình {su} nên phải ra ngoài một chút. Bạn báo tổ trưởng giúp mình được không?"},
+        "tren": {"jp": "すみません、{su}ので、手当[てあて]をしてきてもいいですか。", "vi": "Xin lỗi anh/chị, em {su} nên cho em đi sơ cứu được không ạ?"}
+      },
+      "note": "Nếu máu có thể đã dính vào hàng, nói thêm: 製品[せいひん]に血[ち]が付[つ]いたかもしれません。(Có thể máu đã dính vào sản phẩm.)"
+    },
+    {
+      "id": "bao-suyt-tai-nan",
+      "g": "suco",
+      "title": "Báo suýt xảy ra tai nạn (ヒヤリハット)",
+      "when": "Suýt bị thương nhưng không sao — vẫn báo để cả xưởng phòng tránh.",
+      "how": "noi",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "su", "label": "Chuyện gì", "type": "pick", "opts": [
+          {"jp": "床[ゆか]が濡[ぬ]れていて滑[すべ]りそうになった", "vi": "suýt trượt ngã vì sàn ướt"},
+          {"jp": "フォークリフトとぶつかりそうになった", "vi": "suýt va vào xe nâng"},
+          {"jp": "台車[だいしゃ]の荷物[にもつ]を落[お]としそうになった", "vi": "suýt làm rơi hàng trên xe đẩy"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "さっき{su}から、気[き]ぃつけてな。", "vi": "Lúc nãy mình {su} đấy, bạn cẩn thận nhé."},
+        "tren": {"jp": "ヒヤリハットの報告[ほうこく]です。さっき作業中[さぎょうちゅう]に{su}ので、報告[ほうこく]します。けがはありません。", "vi": "Em báo cáo một vụ suýt tai nạn ạ. Lúc nãy trong lúc làm việc em {su}, nên em báo lại. Không ai bị thương ạ."},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。ヒヤリハットのご報告[ほうこく]です。先[さき]ほど作業中[さぎょうちゅう]に{su}ため、ご報告[ほうこく]いたします。けがはございませんが、再発[さいはつ]防止[ぼうし]のため、ご確認[かくにん]いただけますと幸[さいわ]いです。", "vi": "Xin chào, tôi là {ten}. Tôi xin báo cáo một vụ suýt tai nạn. Lúc nãy trong khi làm việc, tôi {su}. Không ai bị thương, nhưng mong anh/chị kiểm tra để tránh lặp lại."}
+      },
+      "note": "ヒヤリハット = chuyện suýt thành tai nạn (giật mình ヒヤリ, hú vía ハッと). Nhiều xưởng có phiếu báo riêng và khuyến khích báo, không phải để bắt lỗi."
+    },
+    {
+      "id": "bao-lam-roi-hong",
+      "g": "suco",
+      "title": "Báo làm rơi, làm hỏng đồ",
+      "when": "Báo ngay sau khi xảy ra — báo sớm dễ xử lý hơn để lâu.",
+      "how": "noi",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "su", "label": "Chuyện gì", "type": "pick", "opts": [
+          {"jp": "製品[せいひん]を床[ゆか]に落[お]として", "vi": "làm rơi sản phẩm xuống sàn"},
+          {"jp": "トレーを割[わ]って", "vi": "làm vỡ khay"},
+          {"jp": "計量器[けいりょうき]を壊[こわ]して", "vi": "làm hỏng máy cân"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "ごめん、{su}しもた…。リーダーに言[い]うてくるわ。", "vi": "Chết, mình lỡ {su} rồi… Để mình đi báo tổ trưởng."},
+        "tren": {"jp": "すみません、{su}しまいました。どうすればいいですか。", "vi": "Xin lỗi anh/chị, em lỡ {su} rồi ạ. Em phải làm thế nào ạ?"},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。作業中[さぎょうちゅう]に{su}しまいました。大変[たいへん]申[もう]し訳[わけ]ございません。今後[こんご]の対応[たいおう]について、ご指示[しじ]をお願[ねが]いいたします。", "vi": "Xin chào, tôi là {ten}. Trong lúc làm việc tôi đã lỡ {su}. Tôi thành thật xin lỗi. Mong anh/chị hướng dẫn cách xử lý tiếp theo."}
+      },
+      "note": "Hàng rơi xuống sàn thì không tự nhặt lên cho chạy tiếp — để riêng, chờ tổ trưởng quyết định."
+    },
+    {
+      "id": "bao-nhiet-do-tu",
+      "g": "suco",
+      "title": "Báo nhiệt độ tủ lạnh bất thường",
+      "when": "Thấy tủ mát, tủ đông khác thường thì báo ngay vì ảnh hưởng chất lượng hàng.",
+      "how": "noi",
+      "fields": [
+        {"k": "tu", "label": "Tủ", "type": "pick", "opts": [
+          {"jp": "冷蔵庫[れいぞうこ]", "vi": "tủ mát"},
+          {"jp": "冷凍庫[れいとうこ]", "vi": "tủ đông"}
+        ]},
+        {"k": "tinh", "label": "Hiện tượng", "type": "pick", "opts": [
+          {"jp": "温度[おんど]がいつもより高[たか]い", "vi": "nhiệt độ cao hơn mọi khi"},
+          {"jp": "温度[おんど]の表示[ひょうじ]が消[き]えている", "vi": "màn hình nhiệt độ bị tắt"},
+          {"jp": "扉[とびら]がきちんと閉[し]まらない", "vi": "cửa không đóng kín được"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "なあ、{tu}なんやけど、{tinh}みたいやねん。リーダーに言[い]うてくるわ。", "vi": "Này, {tu} hình như {tinh}. Để mình đi báo tổ trưởng."},
+        "tren": {"jp": "すみません、{tu}の様子[ようす]がおかしいです。{tinh}ので、確認[かくにん]していただけますか。", "vi": "Xin lỗi anh/chị, {tu} có vẻ bất thường ạ. Vì {tinh} nên anh/chị kiểm tra giúp em được không ạ?"}
+      },
+      "note": "Nếu đọc được số, nói thêm: 今[いま]、〇度[ど]です。(Bây giờ đang là … độ.)"
+    },
+    {
+      "id": "bao-mat-do",
+      "g": "suco",
+      "title": "Báo làm mất đồ của công ty",
+      "when": "Đã tìm mà không thấy thì báo sớm để công ty kịp xử lý.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "do", "label": "Đồ bị mất", "type": "pick", "opts": [
+          {"jp": "ロッカーの鍵[かぎ]", "vi": "chìa khóa tủ đồ"},
+          {"jp": "社員証[しゃいんしょう]", "vi": "thẻ nhân viên"},
+          {"jp": "名札[なふだ]", "vi": "bảng tên"}
+        ]}
+      ],
+      "lv": {
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。申[もう]し訳[わけ]ありません、{do}をなくしてしまいました。探[さが]したのですが、見[み]つかりません。どうすればいいでしょうか。", "vi": "Em chào anh/chị ạ. Em là {ten}. Em xin lỗi, em lỡ làm mất {do} rồi ạ. Em đã tìm nhưng không thấy. Em nên làm thế nào ạ?"},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。大変[たいへん]申[もう]し訳[わけ]ございません。{do}を紛失[ふんしつ]してしまいました。心当[こころあ]たりを探[さが]しましたが、見[み]つかっておりません。再発行[さいはっこう]などの手続[てつづ]きについて、ご指示[しじ]いただけますでしょうか。", "vi": "Xin chào, tôi là {ten}. Tôi thành thật xin lỗi, tôi đã làm mất {do}. Tôi đã tìm ở những chỗ có thể nhưng vẫn chưa thấy. Mong anh/chị hướng dẫn thủ tục làm lại và các việc cần làm."}
+      },
+      "note": "紛失[ふんしつ] = làm mất (cách nói trang trọng của なくす)."
+    },
+    {
+      "id": "hoi-giay-can-nop",
+      "g": "giayto",
+      "title": "Hỏi cần nộp giấy tờ gì",
+      "when": "Trước kỳ làm thủ tục, hỏi để chuẩn bị đủ giấy.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "viec", "label": "Việc gì", "type": "pick", "opts": [
+          {"jp": "年末調整[ねんまつちょうせい]", "vi": "điều chỉnh thuế cuối năm"},
+          {"jp": "在留[ざいりゅう]カードの更新[こうしん]", "vi": "gia hạn thẻ cư trú"},
+          {"jp": "引[ひ]っ越[こ]し", "vi": "chuyển nhà"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "{viec}って、何[なに]か書類[しょるい]出[だ]さなあかんの？", "vi": "Vụ {viec} thì có phải nộp giấy tờ gì không nhỉ?"},
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{viec}のことで、何[なに]か出[だ]さないといけない書類[しょるい]はありますか。", "vi": "Em chào anh/chị ạ. Em là {ten}. Về việc {viec}, em có cần nộp giấy tờ gì không ạ?"},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{viec}について、提出[ていしゅつ]が必要[ひつよう]な書類[しょるい]と期限[きげん]を教[おし]えていただけますでしょうか。", "vi": "Xin chào, tôi là {ten}. Về việc {viec}, anh/chị có thể cho tôi biết cần nộp những giấy tờ gì và hạn nộp khi nào được không?"}
+      },
+      "note": "Hỏi luôn hạn nộp: 締[し]め切[き]りはいつですか。"
+    },
+    {
+      "id": "nho-cap-giay-xac-nhan",
+      "g": "giayto",
+      "title": "Nhờ công ty cấp giấy xác nhận",
+      "when": "Khi cơ quan, ngân hàng hay nơi thuê nhà yêu cầu giấy của công ty.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "giay", "label": "Giấy cần", "type": "pick", "opts": [
+          {"jp": "在職[ざいしょく]証明書[しょうめいしょ]", "vi": "giấy xác nhận đang làm việc"},
+          {"jp": "源泉徴収票[げんせんちょうしゅうひょう]", "vi": "phiếu khấu trừ thuế (thu nhập cả năm)"},
+          {"jp": "雇用[こよう]契約書[けいやくしょ]のコピー", "vi": "bản sao hợp đồng lao động"}
+        ]},
+        {"k": "muc", "label": "Dùng để làm gì", "type": "pick", "opts": [
+          {"jp": "在留[ざいりゅう]カードの更新[こうしん]", "vi": "gia hạn thẻ cư trú"},
+          {"jp": "銀行[ぎんこう]の手続[てつづ]き", "vi": "làm thủ tục ngân hàng"},
+          {"jp": "部屋[へや]の契約[けいやく]", "vi": "làm hợp đồng thuê phòng"}
+        ]}
+      ],
+      "lv": {
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{muc}に必要[ひつよう]なので、{giay}をお願[ねが]いできますか。", "vi": "Em chào anh/chị ạ. Em là {ten}. Em cần {giay} để {muc}, anh/chị giúp em được không ạ?"},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{muc}に必要[ひつよう]なため、{giay}をご用意[ようい]いただけますでしょうか。お忙[いそが]しいところ恐縮[きょうしゅく]ですが、よろしくお願[ねが]いいたします。", "vi": "Xin chào, tôi là {ten}. Tôi cần {giay} để {muc}, anh/chị có thể chuẩn bị giúp tôi được không? Xin lỗi đã làm phiền lúc anh/chị bận, rất cảm ơn."}
+      },
+      "note": "Nói rõ ngày cần lấy: 〇日[にち]までに必要[ひつよう]です。Giấy có thể mất vài ngày mới có nên xin sớm."
+    },
+    {
+      "id": "bao-doi-dia-chi",
+      "g": "giayto",
+      "title": "Báo đổi địa chỉ, số điện thoại",
+      "when": "Ngay sau khi chuyển nhà hoặc đổi số.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "muc", "label": "Thông tin đổi", "type": "pick", "opts": [
+          {"jp": "住所[じゅうしょ]", "vi": "địa chỉ"},
+          {"jp": "電話[でんわ]番号[ばんごう]", "vi": "số điện thoại"},
+          {"jp": "銀行[ぎんこう]口座[こうざ]", "vi": "tài khoản ngân hàng"}
+        ]}
+      ],
+      "lv": {
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{muc}が変[か]わりましたので、ご連絡[れんらく]します。新[あたら]しい{muc}は下[した]に書[か]きます。必要[ひつよう]な書類[しょるい]があれば教[おし]えてください。", "vi": "Em chào anh/chị ạ. Em là {ten}. Em đổi {muc} nên báo anh/chị ạ. Em ghi {muc} mới ở bên dưới. Nếu cần giấy tờ gì thì anh/chị chỉ em với ạ."},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。{muc}を変更[へんこう]いたしましたので、ご報告[ほうこく]いたします。新[あたら]しい{muc}は以下[いか]のとおりです。お手続[てつづ]きに必要[ひつよう]な書類[しょるい]がございましたら、お知[し]らせください。", "vi": "Xin chào, tôi là {ten}. Tôi xin báo đã thay đổi {muc}. Thông tin {muc} mới như bên dưới. Nếu cần giấy tờ gì cho thủ tục, mong anh/chị báo cho tôi."}
+      },
+      "note": "Gõ thông tin mới ngay dưới tin nhắn. Đổi địa chỉ còn phải làm thủ tục ở 市役所[しやくしょ] — hỏi công ty nếu chưa rõ."
+    },
+    {
+      "id": "hoi-phieu-luong",
+      "g": "giayto",
+      "title": "Hỏi về phiếu lương",
+      "when": "Thấy chỗ chưa hiểu trên phiếu lương thì hỏi nhẹ nhàng, đừng nói ngay là sai.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "muc", "label": "Mục muốn hỏi", "type": "pick", "opts": [
+          {"jp": "残業代[ざんぎょうだい]", "vi": "tiền tăng ca"},
+          {"jp": "有給[ゆうきゅう]の日数[にっすう]", "vi": "số ngày phép"},
+          {"jp": "引[ひ]かれている金額[きんがく]", "vi": "các khoản bị trừ"}
+        ]}
+      ],
+      "lv": {
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。今月[こんげつ]の給与[きゅうよ]明細[めいさい]の{muc}について、よく分[わ]からないところがあります。お時間[じかん]のあるときに教[おし]えていただけますか。", "vi": "Em chào anh/chị ạ. Em là {ten}. Về {muc} trong phiếu lương tháng này, có chỗ em chưa hiểu rõ. Khi nào anh/chị rảnh, chỉ giúp em được không ạ?"},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。今月[こんげつ]の給与[きゅうよ]明細[めいさい]を拝見[はいけん]したのですが、{muc}について確認[かくにん]させていただきたい点[てん]がございます。お手数[てすう]ですが、ご説明[せつめい]いただけますでしょうか。", "vi": "Xin chào, tôi là {ten}. Tôi đã xem phiếu lương tháng này và có điểm muốn xác nhận về {muc}. Phiền anh/chị giải thích giúp tôi được không?"}
+      },
+      "note": "給与[きゅうよ]明細[めいさい] = phiếu lương. Chụp ảnh phiếu, khoanh chỗ chưa hiểu rồi gửi kèm sẽ dễ hỏi hơn."
+    },
+    {
+      "id": "gia-han-the-cu-tru",
+      "g": "giayto",
+      "title": "Báo sắp gia hạn thẻ cư trú, xin nghỉ đi làm thủ tục",
+      "when": "Khi thẻ cư trú sắp hết hạn — báo sớm để công ty kịp chuẩn bị giấy tờ.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "ngay", "label": "Ngày đến Cục xuất nhập cảnh", "type": "day"}
+      ],
+      "lv": {
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。在留[ざいりゅう]カードの期限[きげん]が近[ちか]いので、更新[こうしん]の手続[てつづ]きをします。{ngay}は入管[にゅうかん]に行[い]きたいので、お休[やす]みをいただけないでしょうか。", "vi": "Em chào anh/chị ạ. Em là {ten}. Thẻ cư trú của em sắp hết hạn nên em sẽ làm thủ tục gia hạn. Em muốn đến Cục xuất nhập cảnh vào {ngay}, cho em xin nghỉ hôm đó được không ạ?"},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。在留[ざいりゅう]カードの有効[ゆうこう]期限[きげん]が近[ちか]づいてまいりましたので、更新[こうしん]の手続[てつづ]きを予定[よてい]しております。会社[かいしゃ]でご用意[ようい]いただく書類[しょるい]がございましたら、ご準備[じゅんび]をお願[ねが]いできますでしょうか。また、{ngay}は入管[にゅうかん]に参[まい]りますので、お休[やす]みをいただけますと幸[さいわ]いです。", "vi": "Xin chào, tôi là {ten}. Thẻ cư trú của tôi sắp hết hạn nên tôi dự định làm thủ tục gia hạn. Nếu có giấy tờ cần công ty chuẩn bị, mong anh/chị chuẩn bị giúp. Ngoài ra, {ngay} tôi sẽ đến Cục xuất nhập cảnh nên xin phép được nghỉ."}
+      },
+      "note": "Hồ sơ gia hạn 特定技能[とくていぎのう] thường có phần giấy tờ do công ty chuẩn bị, nên báo sớm. Hỏi thêm: 何[なに]を準備[じゅんび]すればいいですか。"
+    },
+    {
+      "id": "xin-loi-sai-sot",
+      "g": "xagiao",
+      "title": "Xin lỗi vì sai sót",
+      "when": "Sau khi làm sai: xin lỗi ngắn gọn và hứa sẽ cẩn thận.",
+      "how": "noi",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "loi", "label": "Sai sót", "type": "pick", "opts": [
+          {"jp": "ラベルを貼[は]り間違[まちが]えて", "vi": "dán nhầm nhãn"},
+          {"jp": "数[かず]を数[かぞ]え間違[まちが]えて", "vi": "đếm nhầm số lượng"},
+          {"jp": "報告[ほうこく]が遅[おそ]くなって", "vi": "báo cáo muộn"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "さっきは{loi}しもて、ごめんな。次[つぎ]から気[き]ぃつけるわ。", "vi": "Lúc nãy mình {loi}, xin lỗi nhé. Lần sau mình sẽ cẩn thận."},
+        "tren": {"jp": "先[さき]ほどは{loi}しまい、申[もう]し訳[わけ]ありませんでした。今後[こんご]は気[き]をつけます。", "vi": "Lúc nãy em {loi}, em xin lỗi ạ. Từ nay em sẽ cẩn thận hơn ạ."},
+        "vp": {"jp": "失礼[しつれい]します。{ten}です。先[さき]ほどは{loi}しまい、大変[たいへん]申[もう]し訳[わけ]ございませんでした。今後[こんご]このようなことがないよう、十分[じゅうぶん]注意[ちゅうい]いたします。", "vi": "Xin phép, tôi là {ten}. Lúc nãy tôi đã {loi}, tôi thành thật xin lỗi. Từ nay tôi sẽ hết sức chú ý để chuyện này không lặp lại."}
+      },
+      "note": "Xin lỗi trước, giải thích sau (khi được hỏi). Người Nhật rất coi trọng câu 今後[こんご]は気[き]をつけます。"
+    },
+    {
+      "id": "cam-on-da-giup",
+      "g": "xagiao",
+      "title": "Cảm ơn vì đã giúp",
+      "when": "Ngay sau khi được giúp, hoặc khi gặp lại hôm sau.",
+      "how": "noi",
+      "fields": [
+        {"k": "viec", "label": "Được giúp việc gì", "type": "pick", "opts": [
+          {"jp": "仕事[しごと]を教[おし]えて", "vi": "chỉ việc cho"},
+          {"jp": "シフトを代[か]わって", "vi": "đổi ca giúp"},
+          {"jp": "重[おも]い物[もの]を運[はこ]ぶのを手伝[てつだ]って", "vi": "giúp bê đồ nặng cho"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "{viec}くれて、ほんまありがとう。助[たす]かったわ。", "vi": "Cảm ơn bạn đã {viec} mình nhé, đỡ cho mình quá."},
+        "tren": {"jp": "{viec}いただいて、ありがとうございました。とても助[たす]かりました。", "vi": "Cảm ơn anh/chị đã {viec} em ạ. Em đỡ vất vả hơn nhiều ạ."},
+        "vp": {"jp": "先日[せんじつ]は{viec}いただき、誠[まこと]にありがとうございました。おかげさまで大変[たいへん]助[たす]かりました。", "vi": "Hôm trước anh/chị đã {viec} tôi, xin chân thành cảm ơn. Nhờ vậy tôi đỡ được rất nhiều."}
+      },
+      "note": "Hôm sau gặp lại, cảm ơn thêm một lần nữa: 昨日[きのう]はありがとうございました。— người Nhật rất quý câu cảm ơn lần hai."
+    },
+    {
+      "id": "cam-on-sau-tiec",
+      "g": "xagiao",
+      "title": "Cảm ơn sau buổi tiệc",
+      "when": "Nhắn tối hôm đó hoặc sáng hôm sau.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "tiec", "label": "Buổi gì", "type": "pick", "opts": [
+          {"jp": "飲[の]み会[かい]", "vi": "buổi nhậu"},
+          {"jp": "忘年会[ぼうねんかい]", "vi": "buổi tiệc tất niên"},
+          {"jp": "歓迎会[かんげいかい]", "vi": "buổi tiệc chào mừng"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "昨日[きのう]の{tiec}、めっちゃ楽[たの]しかったわ。ありがとう！また行[い]こな。", "vi": "Hôm qua {tiec} vui quá trời. Cảm ơn nhé! Lần sau lại đi nữa nha."},
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。昨日[きのう]の{tiec}、ありがとうございました。とても楽[たの]しかったです。これからもよろしくお願[ねが]いします。", "vi": "Em chào anh/chị ạ. Em là {ten}. Cảm ơn anh/chị về {tiec} hôm qua ạ. Em thấy rất vui. Từ nay mong anh/chị tiếp tục giúp đỡ em ạ."},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。昨日[さくじつ]は{tiec}にお招[まね]きいただき、誠[まこと]にありがとうございました。大変[たいへん]楽[たの]しい時間[じかん]を過[す]ごすことができました。今後[こんご]ともよろしくお願[ねが]いいたします。", "vi": "Xin chào, tôi là {ten}. Xin chân thành cảm ơn đã mời tôi đến {tiec} hôm qua. Tôi đã có khoảng thời gian rất vui. Mong tiếp tục nhận được sự giúp đỡ."}
+      },
+      "note": "Nhắn ngay tối hôm đó thì đổi 昨日[きのう] thành 今日[きょう]. Nếu được mời bao, thêm: ごちそうさまでした。"
+    },
+    {
+      "id": "chao-cuoi-nam",
+      "g": "xagiao",
+      "title": "Chào cuối năm",
+      "when": "Ngày làm việc cuối cùng của năm.",
+      "how": "noi",
+      "fields": [],
+      "lv": {
+        "dong": {"jp": "今年[ことし]もお世話[せわ]になりました。来年[らいねん]もよろしくな。良[よ]いお年[とし]を！", "vi": "Năm nay cảm ơn bạn nhiều nhé. Năm sau cũng mong được làm cùng. Chúc năm mới vui vẻ!"},
+        "tren": {"jp": "今年[ことし]も大変[たいへん]お世話[せわ]になりました。来年[らいねん]もよろしくお願[ねが]いします。良[よ]いお年[とし]をお迎[むか]えください。", "vi": "Năm nay em đã được anh/chị giúp đỡ rất nhiều. Năm sau mong anh/chị tiếp tục chỉ bảo ạ. Chúc anh/chị đón năm mới vui vẻ ạ."},
+        "vp": {"jp": "本年[ほんねん]は大変[たいへん]お世話[せわ]になりました。来年[らいねん]も何卒[なにとぞ]よろしくお願[ねが]い申[もう]し上[あ]げます。どうぞ良[よ]いお年[とし]をお迎[むか]えください。", "vi": "Năm nay tôi đã nhận được rất nhiều sự giúp đỡ. Năm tới kính mong tiếp tục được quan tâm. Chúc anh/chị đón một năm mới tốt lành."}
+      },
+      "note": "良[よ]いお年[とし]を chỉ dùng trước Tết dương lịch (cuối tháng 12). Sang năm mới thì đổi thành 明[あ]けましておめでとうございます。"
+    },
+    {
+      "id": "chuc-nam-moi",
+      "g": "xagiao",
+      "title": "Chúc mừng năm mới",
+      "when": "Lần đầu gặp hoặc nhắn tin trong mấy ngày đầu năm.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"}
+      ],
+      "lv": {
+        "dong": {"jp": "あけおめ！今年[ことし]もよろしくな！", "vi": "Chúc mừng năm mới! Năm nay cũng nhờ bạn nhé!"},
+        "tren": {"jp": "明[あ]けましておめでとうございます。{ten}です。昨年[さくねん]は大変[たいへん]お世話[せわ]になりました。今年[ことし]もよろしくお願[ねが]いします。", "vi": "Chúc mừng năm mới ạ. Em là {ten}. Năm ngoái em được anh/chị giúp đỡ rất nhiều. Năm nay mong anh/chị tiếp tục chỉ bảo ạ."},
+        "vp": {"jp": "明[あ]けましておめでとうございます。{ten}です。旧年中[きゅうねんちゅう]は大変[たいへん]お世話[せわ]になりました。本年[ほんねん]もどうぞよろしくお願[ねが]い申[もう]し上[あ]げます。", "vi": "Chúc mừng năm mới. Tôi là {ten}. Năm qua tôi đã nhận được rất nhiều sự giúp đỡ. Năm nay kính mong tiếp tục được quan tâm."}
+      },
+      "note": "あけおめ là cách nói tắt rất suồng sã của 明[あ]けましておめでとう, chỉ dùng với bạn bè ngang hàng. Ở chỗ làm, lần đầu gặp trong năm thì nói đầy đủ."
+    },
+    {
+      "id": "chao-nguoi-moi",
+      "g": "xagiao",
+      "title": "Chào đón người mới vào",
+      "when": "Khi có đồng nghiệp hoặc tổ trưởng mới vào tổ.",
+      "how": "noi",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"}
+      ],
+      "lv": {
+        "dong": {"jp": "はじめまして、{ten}です。分[わ]からんことあったら、何[なん]でも聞[き]いてな。よろしく！", "vi": "Chào bạn, mình là {ten}. Có gì chưa biết cứ hỏi mình nhé. Rất vui được làm quen!"},
+        "tren": {"jp": "はじめまして。{ten}と申[もう]します。ベトナムから来[き]ました。至[いた]らない点[てん]もあると思[おも]いますが、よろしくお願[ねが]いします。", "vi": "Rất hân hạnh, em là {ten}. Em đến từ Việt Nam. Chắc em còn nhiều thiếu sót, mong anh/chị chỉ bảo ạ."}
+      },
+      "note": "Với người mới lớn tuổi hơn mà chưa thân, dùng kiểu lịch sự です・ます cho an toàn."
+    },
+    {
+      "id": "tu-gioi-thieu",
+      "g": "xagiao",
+      "title": "Tự giới thiệu ngày đầu",
+      "when": "Ngày đầu vào xưởng hoặc khi chuyển sang tổ mới.",
+      "how": "noi",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "que", "label": "Quê", "type": "pick", "opts": [
+          {"jp": "ベトナム北部[ほくぶ]", "vi": "miền Bắc Việt Nam"},
+          {"jp": "ベトナム中部[ちゅうぶ]", "vi": "miền Trung Việt Nam"},
+          {"jp": "ベトナム南部[なんぶ]", "vi": "miền Nam Việt Nam"},
+          {"jp": "ベトナムの中部高原[ちゅうぶこうげん]", "vi": "Tây Nguyên, Việt Nam"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "{ten}です。{que}から来[き]ました。仲良[なかよ]うしてな！", "vi": "Mình là {ten}, đến từ {que}. Mong được làm bạn nhé!"},
+        "tren": {"jp": "はじめまして。{ten}と申[もう]します。{que}から来[き]ました。まだ日本語[にほんご]も仕事[しごと]も勉強中[べんきょうちゅう]ですが、一生懸命[いっしょうけんめい]頑張[がんば]ります。よろしくお願[ねが]いします。", "vi": "Rất hân hạnh. Em là {ten}, đến từ {que}. Em vẫn đang học cả tiếng Nhật lẫn công việc, nhưng em sẽ cố gắng hết sức. Mong anh/chị giúp đỡ ạ."}
+      },
+      "note": "Cúi chào nhẹ khi nói はじめまして và よろしくお願[ねが]いします. Giữ ngắn, khoảng 20 giây là đủ."
+    },
+    {
+      "id": "chao-chuyen-nghi-viec",
+      "g": "xagiao",
+      "title": "Chào khi chuyển chỗ hoặc nghỉ việc",
+      "when": "Vài ngày trước hoặc vào ngày làm cuối cùng.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"},
+        {"k": "lydo", "label": "Chuyển đi đâu", "type": "pick", "opts": [
+          {"jp": "別[べつ]の工場[こうじょう]に移[うつ]る", "vi": "chuyển sang xưởng khác"},
+          {"jp": "別[べつ]のラインに移[うつ]る", "vi": "chuyển sang line khác"},
+          {"jp": "ベトナムに帰[かえ]る", "vi": "về Việt Nam"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "{lydo}ことになってん。今[いま]までほんまありがとう！また連絡[れんらく]するな。", "vi": "Mình sắp {lydo} rồi. Cảm ơn bạn thật nhiều thời gian qua! Mình sẽ liên lạc lại nhé."},
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。このたび、{lydo}ことになりました。今[いま]まで本当[ほんとう]にお世話[せわ]になりました。教[おし]えていただいたことは忘[わす]れません。ありがとうございました。", "vi": "Em chào anh/chị ạ. Em là {ten}. Lần này em sẽ {lydo}. Thời gian qua em thật sự được anh/chị giúp đỡ rất nhiều. Những gì anh/chị dạy em sẽ không quên. Em cảm ơn ạ."},
+        "vp": {"jp": "お疲[つか]れ様[さま]です。{ten}です。私事[わたくしごと]ではございますが、{lydo}ことになりました。これまで大変[たいへん]お世話[せわ]になり、心[こころ]より感謝[かんしゃ]申[もう]し上[あ]げます。皆様[みなさま]のご健康[けんこう]をお祈[いの]りしております。", "vi": "Xin chào, tôi là {ten}. Xin phép báo chuyện riêng: tôi sắp {lydo}. Thời gian qua tôi đã nhận được rất nhiều sự giúp đỡ, xin chân thành cảm ơn. Kính chúc mọi người luôn mạnh khỏe."}
+      },
+      "note": "このたび = lần này (mở đầu khi báo tin trang trọng). Nhiều người tặng cả tổ một hộp bánh nhỏ vào ngày cuối — không bắt buộc."
+    },
+    {
+      "id": "chuc-mung-dip-vui",
+      "g": "xagiao",
+      "title": "Chúc mừng sinh nhật, đám cưới",
+      "when": "Khi biết đồng nghiệp có dịp vui.",
+      "how": "line",
+      "fields": [
+        {"k": "dip", "label": "Dịp gì", "type": "pick", "opts": [
+          {"jp": "お誕生日[たんじょうび]", "vi": "sinh nhật"},
+          {"jp": "ご結婚[けっこん]", "vi": "đám cưới"},
+          {"jp": "ご出産[しゅっさん]", "vi": "có em bé"}
+        ]}
+      ],
+      "lv": {
+        "dong": {"jp": "{dip}おめでとう！これからもよろしくな。", "vi": "Chúc mừng {dip} nhé! Sau này cũng mong được làm cùng bạn."},
+        "tren": {"jp": "{dip}、おめでとうございます。素敵[すてき]な毎日[まいにち]になりますように。", "vi": "Chúc mừng {dip} ạ. Chúc anh/chị luôn có những ngày thật tươi đẹp."},
+        "vp": {"jp": "{dip}、誠[まこと]におめでとうございます。心[こころ]よりお祝[いわ]い申[もう]し上[あ]げます。", "vi": "Xin chân thành chúc mừng {dip}. Xin gửi lời chúc mừng từ tận đáy lòng."}
+      },
+      "note": "Với người trên dùng ご結婚[けっこん], ご出産[しゅっさん] (có ご cho lịch sự). Khi chúc sinh nhật đừng hỏi tuổi."
+    },
+    {
+      "id": "hoi-tham-nguoi-om",
+      "g": "xagiao",
+      "title": "Hỏi thăm đồng nghiệp bị ốm",
+      "when": "Khi đồng nghiệp hoặc tổ trưởng nghỉ ốm.",
+      "how": "line",
+      "fields": [
+        {"k": "ten", "label": "Tên bạn (katakana)", "type": "name"}
+      ],
+      "lv": {
+        "dong": {"jp": "体調[たいちょう]どう？仕事[しごと]のことは気[き]にせんでええから、ゆっくり休[やす]んでな。", "vi": "Bạn thấy trong người sao rồi? Đừng lo chuyện công việc, cứ nghỉ ngơi cho khỏe nhé."},
+        "tren": {"jp": "お疲[つか]れ様[さま]です。{ten}です。体調[たいちょう]はいかがですか。こちらはみんなで頑張[がんば]っていますので、どうぞゆっくり休[やす]んでください。お大事[だいじ]になさってください。", "vi": "Em chào anh/chị ạ. Em là {ten}. Anh/chị thấy trong người thế nào rồi ạ? Ở đây mọi người đang cùng cố gắng, anh/chị cứ yên tâm nghỉ ngơi ạ. Chúc anh/chị mau khỏe ạ."}
+      },
+      "note": "お大事[だいじ]に = mau khỏe nhé (câu cố định khi chào người ốm). Không nên hỏi kỹ là bệnh gì."
+    },
+    {
+      "id": "chao-ve-truoc",
+      "g": "xagiao",
+      "title": "Chào khi về trước",
+      "when": "Khi tan ca mà người khác vẫn còn làm.",
+      "how": "noi",
+      "fields": [],
+      "lv": {
+        "dong": {"jp": "お先[さき]に〜。お疲[つか]れさん！", "vi": "Mình về trước nhé. Vất vả rồi!"},
+        "tren": {"jp": "お先[さき]に失礼[しつれい]します。お疲[つか]れ様[さま]でした。", "vi": "Em xin phép về trước ạ. Anh/chị vất vả rồi ạ."}
+      },
+      "note": "Người về trước nói お先[さき]に失礼[しつれい]します, người ở lại đáp お疲[つか]れ様[さま]でした. お疲[つか]れさん nghe thân mật, chỉ dùng với người ngang hàng."
+    }
+  ]
+}

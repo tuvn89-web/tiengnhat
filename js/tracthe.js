@@ -427,6 +427,7 @@ function typeHTML(st) {
     <section class="card ct-head" data-cur="${esc(it.id)}"><span lang="ja" class="ct-big">${rich(wt === 'v' ? vInfo.dict : wt === 'n' ? nounMark(it) : adjInfo(it).base)}</span>
       <span class="ct-head-t"><b>${esc(wt === 'v' ? verbVi(it) : wt === 'n' ? nounVi(it) : DATA?.gl?.[it.id]?.a ? it.vi : shortVi(it.vi))}</b><small>${esc(note)}</small>${status(it) !== 'new' ? '<small class="ct-learned">Đã học</small>' : ''}</span>
       ${big ? `<button type="button" class="icon-btn" data-say2="${esc(big.kana)}" aria-label="Nghe">${icon('speaker')}</button>` : ''}</section>
+    ${wt !== 'n' ? `<p class="ct-drill"><a class="btn btn-ghost btn-sm" href="#/luyen/chuyenthe?w=${encodeURIComponent(it.id)}">Luyện thể từ này ›</a></p>` : ''}
     ${wt === 'v' && vg === 'g1' ? cardHTML('te', 'Thể て của nhóm 1', 'Nhìn âm cuối: って · んで · いて · いで · して', TE_HTML) : ''}
     <div class="ct-tools"><span class="small muted">${secs.reduce((s, [, ks]) => s + ks.length, 0)} dạng · mở ${nOpen}/${secs.length}</span><button type="button" class="btn btn-ghost btn-sm" data-all="1">Mở hết</button><button type="button" class="btn btn-ghost btn-sm" data-all="0">Thu gọn hết</button></div>
     ${secs.map(([name, ks], i) => {

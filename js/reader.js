@@ -19,13 +19,21 @@ const meKey = it => (it.roles || []).find(r => r.me)?.key;
 const docDone = id => !!D.lessons[id]?.done;
 
 // ---------- danh sách ----------
-export function renderDocList(view) {
+// một dòng bài trong danh sách (dùng chung cho danh sách theo cấp và theo chủ đề)
+const docRow = x => `<li><a class="row" href="#/doc/${encodeURIComponent(x.id)}"><span class="row-jp">${icon(x.preview ? 'lock' : isDialog(x) ? 'chat' : 'book')} <b>${esc(x.title)}</b>${x.preview ? ' <small class="muted">xem trước</small>' : ''}</span><span class="row-vi small">${esc(isDialog(x) ? MEDIUM[x.medium] || 'Hội thoại' : KIND[x.kind] || 'Bài đọc')} · ${esc(CTX[x.ctx] || '')}${docDone(x.id) ? ' · ✓' : ''}${docWordsReady() ? fitBadgeHTML(docFit(x)) : ''}</span></a></li>`;
+// v79: chủ đề đời sống (data/chude.json — dữ liệu riêng của app): bài thuộc chủ đề theo tiền tố mã (d:an-…, t:an-…)
+let CHUDE = null;
+const loadChuDe = () => CHUDE || (CHUDE = fetch('data/chude.json').then(r => (r.ok ? r.json() : { themes: [] })).catch(() => ({ themes: [] })));
+const inTheme = (th, x) => (th.prefix || []).some(p => String(x.id).startsWith(p));
+export function renderDocList(view, c = '') {
   // v51: % từ đã học của từng bài — chờ tệp tính sẵn (thường đã tải xong lúc mở app) rồi vẽ lại
-  if (!docWordsReady()) loadDocWords().then(() => { if (view.isConnected && location.hash === '#/doc') renderDocList(view); });
+  const here = location.hash;
+  if (!docWordsReady()) loadDocWords().then(() => { if (view.isConnected && location.hash === here) renderDocList(view, c); });
+  if (c) return renderTheme(view, c);
   const all = [...D.dialog, ...D.text];
   if (!all.length) { view.innerHTML = `<a class="back" href="#/luyen">Các dạng bài</a><h1 class="h1">Hội thoại & bài đọc</h1>` + emptyState('Chưa có bài hội thoại / bài đọc nào. Skill đang soạn — có gói mới là bài hiện ở đây và trong từng bài học của Lộ trình.'); return; }
   // v43: mỗi cấp — bài luyện thêm (không gắn bài học) hiện trước; bài mở đầu của các bài học gom vào một mục thu gọn
-  const row = x => `<li><a class="row" href="#/doc/${encodeURIComponent(x.id)}"><span class="row-jp">${icon(x.preview ? 'lock' : isDialog(x) ? 'chat' : 'book')} <b>${esc(x.title)}</b>${x.preview ? ' <small class="muted">xem trước</small>' : ''}</span><span class="row-vi small">${esc(isDialog(x) ? MEDIUM[x.medium] || 'Hội thoại' : KIND[x.kind] || 'Bài đọc')} · ${esc(CTX[x.ctx] || '')}${docDone(x.id) ? ' · ✓' : ''}${docWordsReady() ? fitBadgeHTML(docFit(x)) : ''}</span></a></li>`;
+  const row = docRow;
   const block = L => {
     const xs = all.filter(x => x.level === L), free = xs.filter(x => !x.intro && !x.tonghop), intro = xs.filter(x => x.intro), th = xs.filter(x => x.tonghop);
     const done = a => a.filter(x => docDone(x.id)).length;
@@ -33,10 +41,28 @@ export function renderDocList(view) {
       ${th.length ? `<details class="doc-intros"><summary class="small">Tình huống thật — ôn sau mỗi 5 bài (${th.length}) · đã làm ${done(th)}</summary><ul class="rows">${th.map(row).join('')}</ul></details>` : ''}
       ${intro.length ? `<details class="doc-intros"${free.length ? '' : ' open'}><summary class="small">Bài mở đầu của các bài học (${intro.length}) · đã làm ${done(intro)}</summary><ul class="rows">${intro.map(row).join('')}</ul></details>` : ''}`;
   };
+  loadChuDe().then(d => {
+    const box = view.querySelector('.cd-slot'); if (!box) return;
+    const ths = (d.themes || []).map(th => [th, all.filter(x => inTheme(th, x))]).filter(([, xs]) => xs.length);
+    box.innerHTML = ths.length ? `<h2 class="h2">Theo chủ đề đời sống</h2><div class="cd-tiles">${ths.map(([th, xs]) => `<a class="cd-tile" href="#/doc?c=${esc(th.k)}"><b>${esc(th.name)}</b><small>${xs.length} bài · đã làm ${xs.filter(x => docDone(x.id)).length}</small>${th.desc ? `<span>${esc(th.desc)}</span>` : ''}</a>`).join('')}</div>` : '';
+  });
   view.innerHTML = `<a class="back" href="#/luyen">Các dạng bài</a><h1 class="h1">Hội thoại & bài đọc</h1>
     <p class="muted small">${D.dialog.length} bài hội thoại · ${D.text.length} bài đọc. Số % là phần từ trong bài bạn đã học: <span class="fit fit-troi">≥ 95%</span> đọc trôi · <span class="fit fit-chugiai">85–94%</span> đọc có chú giải — vừa sức để học · <span class="fit fit-kho">dưới 85%</span> nhiều từ mới. Bài luyện thêm có câu hỏi kiểu đề thi (từ N3 hỏi bằng tiếng Nhật) và được dùng trong Đề thi thử JLPT. Bài mở đầu gắn với bài học nào thì cũng có trong trang bài học đó (tab Mở đầu và Đọc hiểu).</p>
     ${speedLine()}
+    <div class="cd-slot"></div>
     ${LEVELS.filter(L => all.some(x => x.level === L)).map(block).join('')}`;
+}
+async function renderTheme(view, c) {
+  const d = await loadChuDe(), th = (d.themes || []).find(t => t.k === c);
+  if (!view.isConnected) return;
+  if (!th) { view.innerHTML = emptyState('Không có chủ đề này.', '<a class="btn btn-ghost" href="#/doc">Hội thoại & bài đọc</a>'); return; }
+  globalThis.__chudeName = th.name;
+  const all = [...D.dialog, ...D.text].filter(x => inTheme(th, x));
+  const order = new Map((th.order || []).map((id, i) => [id, i]));
+  const sorted = xs => xs.slice().sort((a, b) => (order.get(a.id) ?? 999) - (order.get(b.id) ?? 999));
+  view.innerHTML = `<h1 class="h1">${esc(th.name)}</h1>${th.desc ? `<p class="muted">${esc(th.desc)}</p>` : ''}
+    <p class="small muted">${all.length} bài · mỗi bài có chú thích dưới bài cho câu nói tắt, cách nói của quán và từ khó.</p>
+    ${LEVELS.filter(L => all.some(x => x.level === L)).map(L => `<h2 class="h2">${esc(L)}</h2><ul class="rows">${sorted(all.filter(x => x.level === L)).map(docRow).join('')}</ul>`).join('')}`;
 }
 // v55: tốc độ đọc gần đây (chế độ Đọc bấm giờ)
 function speedLine() {
@@ -71,14 +97,36 @@ export function renderDoc(view, ctx, id, mode = 'doc') {
 
 // ---------- 1. Đọc song ngữ ----------
 // Một câu: chữ Nhật (furigana) + loa + nghĩa Việt; câu Kansai / khẩu ngữ có dòng "Nói chuẩn". Chạm vào câu → bảng giải thích.
-function lineHTML(it, t, i, { vi = false, cut = 0 } = {}) {
+// v78 (E9): chú thích dưới bài — gom nói tắt → câu chuẩn (std), cụm cách nói (phr), từ khó (gloss), ghi chú (note) theo từng câu, đánh số ①②…
+const CIRC = n => n <= 20 ? String.fromCharCode(0x245F + n) : n <= 35 ? String.fromCharCode(0x3250 + n - 20) : n <= 50 ? String.fromCharCode(0x32B0 + n - 35) : `(${n})`;
+export function notesOf(it) {
+  const out = [], seen = new Set(); // từ / cụm đã chú thích ở câu trước thì không lặp lại
+  linesOf(it).forEach((t, i) => {
+    const xs = [], fresh = w => { const k = plain(w); if (seen.has(k)) return false; seen.add(k); return true; };
+    if (t.std) xs.push({ k: 'std', w: t.std });
+    for (const p of t.phr || []) if (p?.w && fresh(p.w)) xs.push({ k: 'phr', w: p.w, vi: p.vi || '' });
+    for (const g of t.gloss || []) if (g?.w && fresh(g.w)) xs.push({ k: 'gl', w: g.w, vi: g.vi || '' });
+    if (t.note) xs.push({ k: 'note', vi: String(t.note).replace(/^✗\s*/, '') });
+    if (xs.length) out.push({ i, n: out.length + 1, xs });
+  });
+  return out;
+}
+function notesHTML(it, notes, open = true) {
+  if (!notes.length) return '';
+  const one = x => x.k === 'std' ? `<li class="nt-std"><span class="nt-k">Nói chuẩn</span> <span lang="ja">${rich(x.w)}</span></li>`
+    : x.k === 'note' ? `<li class="nt-note"><span class="nt-k">Ghi chú</span> ${rich(x.vi)}</li>`
+    : `<li class="nt-${x.k}"><span lang="ja">${rich(x.w)}</span> — ${rich(x.vi)}</li>`;
+  return `<details class="doc-notes"${open ? ' open' : ''}><summary><b>Chú thích</b> <small class="muted">${notes.length} câu · nói tắt, cách nói, từ khó</small></summary>
+    <ol class="nt-list">${notes.map(({ i, n, xs }) => `<li class="nt" data-ni="${i}"><button type="button" class="nt-n" data-goto="${i}" aria-label="Chú thích ${n} — tới câu trong bài">${n}</button><ul>${xs.map(one).join('')}</ul></li>`).join('')}</ol></details>`;
+}
+function lineHTML(it, t, i, { vi = false, cut = 0, mark = 0 } = {}) {
   const me = isDialog(it) && t.who === meKey(it), r = isDialog(it) ? roleOf(it, t.who) : null;
   const cls = isDialog(it) ? `dl${me ? ' dl-me' : ''}` : `tx${t.fmt === 'h' ? ' tx-h' : t.fmt === 'r' ? ' tx-r' : ''}${t.br ? ' tx-br' : ''}`;
   const fc = !cut ? '' : i >= cut ? ' fold-x' : i === cut - 1 ? ' fold-last' : '';
   return `<div class="${cls}${fc}" data-i="${i}" data-nokj role="button" tabindex="0" aria-label="Giải thích câu ${i + 1}">
     ${r ? `<span class="dl-who">${rich(r.name)}${r.vi ? ` <small>${esc(r.vi)}</small>` : ''}</span>` : ''}
     ${/^✗/.test(t.note || '') ? '<span class="dl-bad">✗ Câu nói sai — chạm để xem vì sao</span>' : ''}
-    <div class="dl-line"><p class="dl-jp" lang="ja">${rich(t.jp)}</p>${sayBtn(reading(t.jp))}</div>
+    <div class="dl-line"><p class="dl-jp" lang="ja">${rich(t.jp)}${mark ? `<sup class="nt-mk" aria-label="chú thích ${mark}">${CIRC(mark)}</sup>` : ''}</p>${sayBtn(reading(t.jp))}</div>
     <p class="dl-vi" ${vi ? '' : 'hidden'}>${esc(t.vi)}</p>
     ${t.std ? `<p class="dl-std small" ${vi ? '' : 'hidden'}><b>Nói chuẩn:</b> <span lang="ja">${rich(t.std)}</span></p>` : ''}</div>`;
 }
@@ -112,14 +160,22 @@ function bindFold(root, box, it) {
   return () => { if (box.classList.contains('fold-on')) set(true); };
 }
 // Cả bài (dùng ở trang Đọc và bài mở đầu của bài học)
-export function passageHTML(it, { vi = true } = {}) {
-  const cut = foldCut(it);
-  return `<div class="${boxCls(it)} passage${cut ? ' fold-on' : ''}">${linesOf(it).map((t, i) => lineHTML(it, t, i, { vi, cut })).join('')}</div>${foldBarHTML(it, cut)}`;
+export function passageHTML(it, { vi = true, notes = false, notesOpen = true } = {}) {
+  const cut = foldCut(it), ns = notes ? notesOf(it) : [], mk = new Map(ns.map(x => [x.i, x.n]));
+  return `<div class="${boxCls(it)} passage${cut ? ' fold-on' : ''}">${linesOf(it).map((t, i) => lineHTML(it, t, i, { vi, cut, mark: mk.get(i) || 0 })).join('')}</div>${foldBarHTML(it, cut)}${notesHTML(it, ns, notesOpen)}`;
 }
 export function bindPassage(root, it) {
   const box = root.querySelector('.passage');
   if (!box) return;
-  bindFold(root, box, it);
+  const unfold = bindFold(root, box, it);
+  // v78: chạm số chú thích → tới đúng câu trong bài (mở cả bài nếu câu đang bị thu gọn), tô sáng một lúc
+  const nl = root.querySelector('.doc-notes');
+  if (nl) nl.onclick = e => {
+    const b = e.target.closest('[data-goto]'); if (!b) return;
+    const d = box.querySelector(`[data-i="${b.dataset.goto}"]`); if (!d) return;
+    if (d.classList.contains('fold-x')) unfold();
+    d.scrollIntoView({ block: 'center', behavior: 'smooth' }); d.classList.add('nt-flash'); setTimeout(() => d.classList.remove('nt-flash'), 1600);
+  };
   const open = d => { const t = linesOf(it)[+d.dataset.i]; if (t) openSentence({ ...t }, { el: d }); };
   box.onclick = e => {
     if (e.target.closest('[data-say], [data-wopen], [data-gopen], a')) return;
@@ -136,7 +192,7 @@ export function bindViToggle(root) {
 function readMode(body, ctx, it) {
   body.innerHTML = `${viToggleHTML(true)}
     <p class="small muted">Chạm vào một câu để xem nghĩa từng từ, cụm từ và ngữ pháp trong câu. Bấm loa để nghe.</p>
-    ${passageHTML(it)}
+    ${passageHTML(it, { notes: true })}
     <div class="row-btns"><a class="btn btn-primary" href="#/doc/${encodeURIComponent(it.id)}?m=hoi">Trả lời câu hỏi</a></div>`;
   bindViToggle(body);
   bindPassage(body, it);

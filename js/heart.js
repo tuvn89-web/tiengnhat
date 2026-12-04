@@ -174,7 +174,7 @@ export const formWeight = r => (!r ? 1.2 : Math.max(0.3, 1 + Math.min(5, r.w || 
 // v69: formOnly = mở từ Luyện tập → "Chuyển thể" (không có tim, chỉ có chế độ chuyển thể; mặc định lấy từ đã học)
 const SRCS = [['tim', 'Từ đã tim'], ['hoc', 'Từ đã học'], ['sao', 'Đã đánh dấu ★'], ['sai', 'Hay sai']];
 const ROUND = 180; // giây — một lượt chuyển thể (như Ôn nhanh 3 phút)
-export function runHeart(view, ctx, items, pool, { onDone, formOnly = false, only = null } = {}) {
+export function runHeart(view, ctx, items, pool, { onDone, formOnly = false, only = null, srcLabel = null } = {}) {
   const st = { mode: formOnly ? 'form' : 'match', dir: 'mix', sel: new Set(DEF_SEL), tails: new Set(DEF_TAILS), src: new Set([items.length ? 'tim' : 'hoc']), quiet: false, inclM: false,
     ftab: 'N5', fopen: false, round: 0, ok: 0, n: 0, promoted: new Set(), queue: [], lock: false, last: {}, curIt: null, curKana: '', qid: 0,
     t0: 0, expired: false, res: [], newM: 0, retry: null };
@@ -191,7 +191,7 @@ export function runHeart(view, ctx, items, pool, { onDone, formOnly = false, onl
     sao: () => D.vocab.filter(it => isStar(it.id) && conjOK(it)),
     sai: () => [...new Set(wrongRecs().map(x => x.id))].map(id => D.items.get(id)).filter(conjOK),
   };
-  const srcOpts = () => SRCS.filter(([k]) => k !== 'tim' || items.length);
+  const srcOpts = () => SRCS.filter(([k]) => k !== 'tim' || items.length).map(([k, l]) => [k, k === 'tim' && srcLabel ? srcLabel : l]); // v78: một từ → "Từ này: …"
   // danh sách từ của từng nguồn: tính một lần mỗi vòng (vẽ lại khung chọn thể mỗi câu nên không quét kho mỗi lần)
   const srcMemo = new Map();
   const srcWords = k => { if (!srcMemo.has(k)) srcMemo.set(k, SRC_WORDS[k]?.() || []); return srcMemo.get(k); };

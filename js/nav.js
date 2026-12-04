@@ -27,7 +27,7 @@ const PAGES = [
   [/^luyen\/dem$/, () => 'Đếm số', ['luyen']],
   [/^luyen\/chia\?g=(.+)$/, m => { const g = D.items.get(decodeURIComponent(m[1])); return 'Luyện thể · ' + (g ? g.pattern : ''); }, ['nguphap']],
   [/^luyen\/chia$/, () => 'Luyện thể', ['luyen']],
-  [/^luyen\/chuyenthe(\?f=.+)?$/, () => 'Chuyển thể', ['luyen']],
+  [/^luyen\/chuyenthe(\?[fw]=.+)?$/, () => 'Chuyển thể', ['luyen']],
   [/^hoc$/, () => 'Trắc nghiệm', ['luyen']],
   [/^ghep$/, () => 'Ghép 6 cặp', ['luyen']],
   [/^danhdau$/, () => 'Đã đánh dấu ★', ['luyen']],
@@ -62,6 +62,7 @@ const PAGES = [
   [/^moi\?p=(.+)$/, m => { const p = D.packs.find(x => x.id === decodeURIComponent(m[1])); return 'Học gói ' + (p ? p.title : ''); }, ['lotrinh']],
   [/^chuhan\/moi$/, () => 'Chữ Hán mới', ['chuhan']],
   [/^huongdan$/, () => 'Hướng dẫn học', ['toi']],
+  [/^gioithieu$/, () => 'Giới thiệu app', ['toi']],
   [/^bai\/([^/?]+)(\?b=\d)?$/, m => { const l = lessonName(decodeURIComponent(m[1])); return l || 'Bài học'; }, ['lotrinh']],
   [/^bai\/([^/?]+)\/(hoc|cau|kiemtra)$/, m => (lessonName(decodeURIComponent(m[1])) || 'Bài học') + { hoc: ' · từ mới', cau: ' · câu', kiemtra: ' · kiểm tra' }[m[2]], ['lotrinh']],
   [/^onbai\/(.+)$/, () => 'Ôn bài cũ', []],
@@ -71,7 +72,10 @@ const PAGES = [
   [/^tonghop\/(.+)$/, () => 'Tình huống thật', ['lotrinh']],
   [/^noiduoc$/, () => 'Nói được gì', ['lotrinh']],
   [/^doc$/, () => 'Hội thoại & bài đọc', ['tracuu']],
+  [/^doc\?c=(\w+)$/, () => globalThis.__chudeName || 'Theo chủ đề', ['tracuu', 'doc']],
   [/^giayto$/, () => 'Giấy tờ', ['tracuu']],
+  [/^maucau$/, () => 'Mẫu câu công việc', ['tracuu']],
+  [/^maucau\/(.+)$/, () => 'Mẫu câu', ['tracuu', 'maucau']],
   [/^doc\/([^/?]+)(\?m=\w+)?$/, m => D.items.get(decodeURIComponent(m[1]))?.title || 'Bài đọc', ['doc']],
   [/^taikhoan(\?.*)?$/, () => 'Tài khoản', ['toi']],
   [/^quantri$/, () => 'Quản trị', ['taikhoan']],
@@ -100,7 +104,7 @@ export function trail(hash) {
 }
 
 // Trang tự bắt đầu lượt học khi mở (từ Trang chủ…) → quay lại trang đã mở nó
-const AUTO = /^(moi|moi\/doan|luyen\/chuyenthe(?:\?f=[\w:,]+)?|on|onchu|onngu|onhon|nhanh3|nhaclai|chuhan\/moi|onbai\/.+)$/;
+const AUTO = /^(moi|moi\/doan|luyen\/chuyenthe(?:\?f=[\w:,]+|\?w=.+)?|on|onchu|onngu|onhon|nhanh3|nhaclai|chuhan\/moi|onbai\/.+)$/;
 // tên bài học cho đường dẫn "← Về …" (lesson.js nạp sau nên đọc qua biến toàn cục)
 const lessonName = id => { const x = globalThis.__lessonById?.(id); return x ? `Bài ${x.n}: ${x.title}` : ''; };
 export function beginSession(ctx) {
