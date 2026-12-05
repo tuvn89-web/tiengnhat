@@ -127,6 +127,156 @@
     "d:gl-ru-an-kansai",
     "d:gl-hang-xom"
    ]
+  },
+  {
+   "k": "ms",
+   "name": "Siêu thị & mua sắm",
+   "desc": "Hỏi chỗ để hàng, quầy tính tiền, cửa hàng 100 yên, đổi trả hàng, thử quần áo, mua đồ điện và bảo hành, máy tự tính tiền, đọc tờ quảng cáo, nhãn hạn dùng, tem giảm giá.",
+   "prefix": [
+    "d:ms-",
+    "t:ms-"
+   ],
+   "order": [
+    "d:ms-hoi-cho-de-hang",
+    "d:ms-quay-tinh-tien",
+    "d:ms-cua-hang-100-yen",
+    "d:ms-doi-tra-hang",
+    "d:ms-thu-quan-ao",
+    "d:ms-tu-lanh-bao-hanh",
+    "d:ms-selfreji-bao-loi",
+    "t:ms-to-quang-cao",
+    "t:ms-nhan-do-an",
+    "t:ms-tem-giam-gia",
+    "d:ms-hang-dat-truoc",
+    "d:ms-khieu-nai-hang-hong"
+   ]
+  },
+  {
+   "k": "dl",
+   "name": "Đi lại hằng ngày",
+   "desc": "Xe buýt, hỏi đường, tàu dừng ga nào, nạp thẻ IC, tàu trễ và giấy chứng nhận tàu trễ, quên đồ, bãi xe đạp, bảng giờ tàu, thông báo ở ga, taxi.",
+   "prefix": [
+    "d:dl-",
+    "t:dl-"
+   ],
+   "order": [
+    "d:dl-xe-buyt-lan-dau",
+    "d:dl-hoi-duong-ra-ga",
+    "d:dl-tau-co-dung-ga-khong",
+    "d:dl-ic-thieu-tien-cua-ra",
+    "d:dl-tau-tre-giay-chung-nhan",
+    "d:dl-quen-do-tren-tau",
+    "d:dl-xe-dap-bi-don",
+    "t:dl-bang-gio-tau",
+    "t:dl-bang-dien-tau-ngung",
+    "d:dl-goi-taxi-di-kham-dem",
+    "d:dl-bao-cao-den-muon-tau-ngung"
+   ]
+  },
+  {
+   "k": "nha",
+   "name": "Ở nhà",
+   "desc": "Ngày đổ rác, chào hàng xóm, nhận hàng, báo hỏng cho công ty quản lý, hàng xóm nhắc chuyện ồn, cầu dao nhảy, hẹn giao hàng lại, nội quy ký túc xá, thông báo cắt nước, báo chuyển đi, chia tiền điện nước.",
+   "prefix": [
+    "d:nha-",
+    "t:nha-"
+   ],
+   "order": [
+    "d:nha-ngay-do-rac",
+    "d:nha-chao-hang-xom",
+    "d:nha-nhan-hang",
+    "d:nha-bao-nuoc-ro",
+    "d:nha-on-may-giat",
+    "d:nha-cau-dao-nhay",
+    "d:nha-hen-giao-lai",
+    "t:nha-noi-quy-ktx",
+    "t:nha-thong-bao-ve-sinh-ong",
+    "d:nha-bao-chuyen-di",
+    "d:nha-chia-tien-dien-nuoc"
+   ]
+  },
+  {
+   "k": "kb",
+   "name": "Khám bệnh & thuốc",
+   "desc": "Lần đầu đến phòng khám, nói triệu chứng, nhận thuốc, mua thuốc ở hiệu thuốc, gọi hỏi phòng khám, nha sĩ, giấy khám bệnh, đọc túi thuốc, biển phòng khám, tư vấn y tế ban đêm, bệnh viện lớn.",
+   "prefix": [
+    "d:kb-",
+    "t:kb-"
+   ],
+   "order": [
+    "d:kb-quay-tiep-nhan-lan-dau",
+    "d:kb-noi-trieu-chung",
+    "d:kb-nhan-thuoc-nha-thuoc",
+    "d:kb-hoi-duoc-si-thuoc-cam",
+    "d:kb-goi-dien-hoi-gio-kham",
+    "d:kb-nha-si-dau-rang",
+    "d:kb-xin-giay-chan-doan",
+    "t:kb-tui-thuoc-huong-dan",
+    "t:kb-bien-gio-kham",
+    "d:kb-goi-tu-van-y-te-ban-dem",
+    "d:kb-benh-vien-lon-ket-qua"
+   ]
+  },
+  {
+   "k": "nh",
+   "name": "Ngân hàng – bưu điện",
+   "desc": "Gửi bưu kiện, mua tem, ATM, gửi đồ về Việt Nam, đổi địa chỉ ở ngân hàng, thẻ bị khóa, sổ ngân hàng, màn hình ATM, phiếu gửi hàng quốc tế, quầy chuyển tiền.",
+   "prefix": [
+    "d:nh-",
+    "t:nh-"
+   ],
+   "order": [
+    "d:nh-gui-buu-kien",
+    "d:nh-mua-tem-gui-thu",
+    "d:nh-atm-hoi-nhan-vien",
+    "d:nh-gui-do-ve-viet-nam",
+    "d:nh-doi-dia-chi-ngan-hang",
+    "d:nh-the-bi-khoa",
+    "d:nh-luong-va-so",
+    "t:nh-man-hinh-atm",
+    "t:nh-cach-dien-nhan-quoc-te",
+    "d:nh-quay-chuyen-tien"
+   ]
+  },
+  {
+   "k": "dt",
+   "name": "Điện thoại & mạng",
+   "desc": "Mật khẩu Wi-Fi, xin nói chậm qua điện thoại, cửa hàng điện thoại, sửa màn hình, tin nhắn lừa, mất mạng, đọc tin nhắn thông báo, cài Wi-Fi, gọi tổng đài.",
+   "prefix": [
+    "d:dt-",
+    "t:dt-"
+   ],
+   "order": [
+    "d:dt-wifi-o-quan-ca-phe",
+    "d:dt-goi-dat-lich-xin-noi-cham",
+    "d:dt-doi-goi-cuoc-hoi-giay-to",
+    "d:dt-vo-man-hinh-hoi-sua",
+    "d:dt-tin-nhan-la-doi-tien",
+    "d:dt-mat-mang-goi-quan-ly-ktx",
+    "t:dt-hai-tin-nhan-that-gia",
+    "t:dt-huong-dan-wifi-ktx",
+    "d:dt-tong-dai-hoa-don-cao"
+   ]
+  },
+  {
+   "k": "ng",
+   "name": "Ngày nghỉ & sở thích",
+   "desc": "Cắt tóc, thẻ thư viện, lớp tiếng Nhật tình nguyện, hồ bơi – phòng tập công cộng, đặt sân thể thao, tiệm giặt tự động, thông báo sự kiện giao lưu, nội quy nhà thể thao.",
+   "prefix": [
+    "d:ng-",
+    "t:ng-"
+   ],
+   "order": [
+    "d:ng-tiem-cat-toc",
+    "d:ng-the-thu-vien",
+    "d:ng-dang-ky-lop-tieng-nhat",
+    "d:ng-phong-tap-ho-boi",
+    "d:ng-ru-choi-cau-long",
+    "d:ng-tiem-giat-say",
+    "t:ng-to-roi-giao-luu",
+    "t:ng-noi-quy-the-thao",
+    "d:ng-noi-chuyen-muc-tieu-hoc"
+   ]
   }
  ]
 }

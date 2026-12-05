@@ -1763,3 +1763,44 @@ Mỗi tập là một bài đọc: nghe cả bài, chạm câu để xem nghĩa 
 **Việc của quản trị viên:** Quản trị → **Nội dung** → chọn tệp **`noidung-khoa-v87.zip`** (bó N3 có thêm truyện N3).
 
 **Tệp:** thêm `data/packs/truyen-n5.json`, `truyen-n4.json`, `truyen-n3-xem.json`, tệp nhóm mới trong `data/bundles/`; sửa `data/manifest.json`, `data/chude.json`, `data/lichthang.json` (bài đọc từng tháng khớp với truyện), `sw.js`, `js/util.js`, `HUONG-DAN.md`.
+
+## 97. Bản v88 (05/12/2026): Chủ đề đời sống — Siêu thị & mua sắm, Đi lại hằng ngày
+
+**Hội thoại & bài đọc → Theo chủ đề đời sống** có thêm 2 chủ đề (mỗi chủ đề khoảng 11 bài, N5 – N4 mở cho mọi người, N3 theo lộ trình đã mở):
+- **Siêu thị & mua sắm:** hỏi chỗ để hàng, quầy tính tiền (thẻ điểm, túi, cách trả), cửa hàng 100 yên, đổi / trả hàng có hóa đơn, thử quần áo, mua đồ điện (bảo hành, giao hàng), máy tự tính tiền báo lỗi; bài đọc: tờ quảng cáo giảm giá, nhãn đồ ăn (hạn dùng, nguyên liệu, chất gây dị ứng), tem giảm giá cuối ngày; N3: gọi điện hỏi hàng đặt trước, khiếu nại lịch sự khi hàng giao bị hỏng.
+- **Đi lại hằng ngày:** đi xe buýt lần đầu, hỏi đường, tàu có dừng ga này không, nạp thẻ IC, tàu trễ và giấy chứng nhận tàu trễ, để quên đồ, bãi xe đạp; bài đọc: bảng giờ tàu / xe buýt, thông báo ở ga khi tàu trễ; N3: gọi taxi, báo cáo đi làm trễ vì tàu ngưng chạy.
+
+Cửa hàng, giá, quy định trong bài là của nơi giả định — ngoài đời xem thông báo của nơi mình đến.
+
+**Việc của quản trị viên:** Quản trị → **Nội dung** → chọn tệp **`noidung-khoa-v88.zip`**.
+
+**Tệp:** thêm các gói `hoithoai-ms-*`, `baidoc-ms-n4`, `hoithoai-dl-*`, `baidoc-dl-n4` trong `data/packs/`, tệp nhóm mới trong `data/bundles/`; sửa `data/manifest.json`, `data/chude.json`, `sw.js`, `js/util.js`, `HUONG-DAN.md`.
+
+## 98. Bản v89 (05/12/2026): Chủ đề đời sống — Ở nhà, Khám bệnh & thuốc
+
+**Hội thoại & bài đọc → Theo chủ đề đời sống** có thêm 2 chủ đề (mỗi chủ đề 11 bài, N5 – N4 mở cho mọi người, N3 theo lộ trình đã mở):
+- **Ở nhà:** hỏi ngày đổ rác, chào hàng xóm khi mới chuyển đến, nhận hàng giao, gọi công ty quản lý báo nước rò, hàng xóm nhắc khéo chuyện ồn, cầu dao nhảy, hẹn giao hàng lại; bài đọc: nội quy ký túc xá, thông báo cắt nước; N3: báo chuyển đi (kiểm tra phòng, tiền cọc), chia tiền điện nước với bạn cùng phòng.
+- **Khám bệnh & thuốc:** lần đầu đến phòng khám, nói triệu chứng, nhận thuốc ở nhà thuốc, hỏi dược sĩ ở hiệu thuốc, gọi điện hỏi giờ khám, nha sĩ, xin giấy chẩn đoán cho công ty; bài đọc: túi thuốc và tờ hướng dẫn uống thuốc, biển giờ khám; N3: gọi đường dây tư vấn y tế ban đêm, nghe kết quả ở bệnh viện lớn.
+
+Bài về sức khỏe chỉ để học cách nói — dùng thuốc thế nào luôn hỏi bác sĩ, dược sĩ. Nơi chốn, giờ giấc trong bài là giả định.
+
+**Việc của quản trị viên:** Quản trị → **Nội dung** → chọn tệp **`noidung-khoa-v89.zip`**.
+
+**Tệp:** thêm các gói `hoithoai-nha-*`, `baidoc-nha-n4`, `hoithoai-kb-*`, `baidoc-kb-n4` trong `data/packs/`, tệp nhóm mới trong `data/bundles/`; sửa `data/manifest.json`, `data/chude.json`, `sw.js`, `js/util.js`, `HUONG-DAN.md`.
+
+## 99. Bản v90 (05/12/2026): Chủ đề đời sống — Ngân hàng – bưu điện, Điện thoại & mạng, Ngày nghỉ & sở thích
+
+**Hội thoại & bài đọc → Theo chủ đề đời sống** có thêm 3 chủ đề (N5 – N4 mở cho mọi người, N3 theo lộ trình đã mở) — đủ 9 chủ đề đời sống:
+- **Ngân hàng – bưu điện:** gửi bưu kiện, mua tem, rút tiền ở ATM, gửi thùng quà về Việt Nam, đổi địa chỉ ở ngân hàng, thẻ bị khóa vì nhập sai mã, cập nhật sổ ngày lương; bài đọc: chữ trên màn hình ATM, cách điền nhãn gửi hàng ra nước ngoài; N3: trả lời ở quầy chuyển tiền ra nước ngoài.
+- **Điện thoại & mạng:** hỏi mật khẩu Wi-Fi, xin nói chậm khi gọi điện, ở cửa hàng điện thoại, sửa màn hình, tin nhắn lừa đảo, mất mạng; bài đọc: tin nhắn thông báo, hướng dẫn cài Wi-Fi; N3: gọi tổng đài hỏi hóa đơn.
+- **Ngày nghỉ & sở thích:** cắt tóc, làm thẻ thư viện, lớp tiếng Nhật tình nguyện, hồ bơi – phòng tập công cộng, đặt sân thể thao, tiệm giặt tự động; bài đọc: thông báo sự kiện, nội quy nhà thể thao; N3: nói chuyện với người hướng dẫn lớp tiếng Nhật.
+
+Không có phí, tỷ giá, giá cước hay tên ngân hàng, nhà mạng thật — ngoài đời hỏi quầy hoặc xem thông báo của nơi mình đến.
+
+**Từ vựng:** thêm thẻ 初詣[はつもうで], 節分[せつぶん], 七夕[たなばた], お月見[つきみ] — trang Lịch theo tháng nay mở được thẻ của các từ này.
+
+**Sửa cách đọc số:** vài chỗ ghi số kèm chữ Hán có cách đọc riêng (一日[ついたち], 八日[ようか], 四月[しがつ], 二階[にかい], 百個[ひゃっこ]…) trước đây làm giọng đọc đọc số hai lần và chữ nhỏ hiện lệch — nay viết bằng chữ số Hán (chủ đề Khám bệnh, giấy tờ mẫu, mẫu câu, lịch tháng, vài thẻ chữ Hán N2 và bài đọc N1).
+
+**Việc của quản trị viên:** Quản trị → **Nội dung** → chọn tệp **`noidung-khoa-v90.zip`**.
+
+**Tệp:** thêm các gói `hoithoai-nh-*`, `baidoc-nh-n4`, `hoithoai-dt-*`, `baidoc-dt-n4`, `hoithoai-ng-*`, `baidoc-ng-n4`, `mua-01` trong `data/packs/`, tệp nhóm mới trong `data/bundles/`; sửa `data/manifest.json`, `data/chude.json`, `data/giayto.json`, `data/maucau.json`, `data/lichthang.json`, `data/packs/hoithoai-kb-n4.json`, `data/packs/baidoc-kb-n4.json`, `sw.js`, `js/util.js`, `HUONG-DAN.md`.
