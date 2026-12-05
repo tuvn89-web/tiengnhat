@@ -1,0 +1,233 @@
+{
+ "note": "Giấy tờ theo tháng (E1, v81) — dữ liệu riêng của app. Chỉ ghi điều đã tra nguồn chính thức; điều tùy công ty / thành phố thì ghi 'thường', 'tùy nơi'.",
+ "verified_on": "2026-12-04",
+ "src": [
+  [
+   "国税庁[こくぜいちょう] No.7411 給与所得[きゅうよしょとく]の源泉徴収票[げんせんちょうしゅうひょう]の提出[ていしゅつ]",
+   "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hotei/7411.htm"
+  ],
+  [
+   "国税庁[こくぜいちょう] 給与所得者[きゅうよしょとくしゃ]の扶養控除等[ふようこうじょとう]（異動[いどう]）申告[しんこく]",
+   "https://www.nta.go.jp/taxes/tetsuzuki/shinsei/annai/gensen/annai/1648_01.htm"
+  ],
+  [
+   "国税庁[こくぜいちょう] No.2668 年末調整[ねんまつちょうせい]の対象[たいしょう]となる人[ひと]",
+   "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2668.htm"
+  ],
+  [
+   "国税庁[こくぜいちょう] 確定申告[かくていしんこく]の受付期間[うけつけきかん]（令和[れいわ]8年[ねん]分[ぶん]）",
+   "https://www.nta.go.jp/publication/pamph/koho/campaign/r9/Feb/01.htm"
+  ],
+  [
+   "東京都[とうきょうと]主税局[しゅぜいきょく] 個人住民税[こじんじゅうみんぜい]の特別徴収[とくべつちょうしゅう]",
+   "https://www.tax.metro.tokyo.lg.jp/kazei/life/kojin_ju/tokubetsu/about"
+  ],
+  [
+   "日本年金機構[にっぽんねんきんきこう] 定時決定[ていじけってい]（算定基礎届[さんていきそとどけ]）",
+   "https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20121017.html"
+  ],
+  [
+   "日本年金機構[にっぽんねんきんきこう] 脱退一時金[だったいいちじきん]を請求[せいきゅう]する方[かた]の手続[てつづ]き",
+   "https://www.nenkin.go.jp/service/jukyu/tetsuduki/sonota-kyufu/20140710.html"
+  ],
+  [
+   "新宿区[しんじゅくく] 「ねんきん定期便[ていきびん]」をお送[おく]りしています",
+   "https://www.city.shinjuku.lg.jp/hoken/file03_00002.html"
+  ],
+  [
+   "名古屋市[なごやし] 住民登録[じゅうみんとうろく]の届出[とどけで]（転入[てんにゅう]）",
+   "https://www.city.nagoya.jp/lifescene/sumai/1034689/1017945.html"
+  ],
+  [
+   "出入国在留管理庁[しゅつにゅうこくざいりゅうかんりちょう] 在留期間更新許可申請[ざいりゅうきかんこうしんきょかしんせい]（tra ngày 22/10/2026）",
+   "https://www.moj.go.jp/isa/applications/procedures/16-3.html"
+  ]
+ ],
+ "months": [
+  {
+   "m": 1,
+   "items": [
+    {
+     "t": "Nhận 源泉徴収票[げんせんちょうしゅうひょう] của năm trước",
+     "d": "Công ty phải giao trước ngày 31/1 năm sau (nghỉ việc giữa năm thì trong vòng 1 tháng sau ngày nghỉ). Giữ cẩn thận: cần khi khai thuế, chuyển việc, làm giấy tờ.",
+     "gt": "gensen",
+     "lv": "N2"
+    },
+    {
+     "t": "Thuế cư trú tính theo nơi ở ngày 1/1",
+     "d": "Ngày 1/1 bạn đăng ký cư trú ở thành phố nào thì thuế cư trú (住民税[じゅうみんぜい]) của năm đó do thành phố ấy tính. Chuyển nhà thì nhớ làm thủ tục chuyển đến đúng hạn.",
+     "gt": "juminzei",
+     "lv": "N2"
+    },
+    {
+     "t": "Lịch đổ rác dịp cuối năm – đầu năm",
+     "d": "Quanh Tết dương lịch thành phố thường nghỉ thu rác vài ngày. Xem lịch đổ rác hoặc bảng tin khu nhà để biết ngày nghỉ.",
+     "gt": "rac",
+     "lv": "N4"
+    }
+   ]
+  },
+  {
+   "m": 2,
+   "items": [
+    {
+     "t": "Mùa khai thuế 確定申告[かくていしんこく] bắt đầu",
+     "d": "Kỳ khai thuế cho thu nhập năm trước là từ 16/2 đến 15/3 (khai để được hoàn thuế thì nộp sớm hơn cũng được). Người làm công đã được công ty làm 年末調整[ねんまつちょうせい] thì thường không phải khai; ai nghỉ việc giữa năm, có 2 chỗ làm… thì hỏi phòng hành chính hoặc 税務署[ぜいむしょ].",
+     "gt": "gensen",
+     "lv": "N2"
+    }
+   ]
+  },
+  {
+   "m": 3,
+   "items": [
+    {
+     "t": "Hạn chót 確定申告[かくていしんこく]: 15/3",
+     "d": "Nếu cần khai thuế thì nộp trước 15/3 (năm nào rơi vào ngày nghỉ thì hạn có thể dời — xem thông báo của 国税庁[こくぜいちょう]).",
+     "gt": "",
+     "lv": ""
+    },
+    {
+     "t": "Hết 年度[ねんど] (năm tài chính)",
+     "d": "年度[ねんど] ở Nhật bắt đầu từ tháng 4. Nhiều giấy tờ của thành phố (như 課税証明書[かぜいしょうめいしょ]) ghi theo 年度[ねんど], không theo năm dương lịch.",
+     "gt": "kazei",
+     "lv": "N2"
+    }
+   ]
+  },
+  {
+   "m": 4,
+   "items": [
+    {
+     "t": "Lương tháng 4–6 dùng để tính lại tiền bảo hiểm",
+     "d": "Tiền lương (cả tiền tăng ca) của 3 tháng 4, 5, 6 được dùng để tính lại 標準報酬月額[ひょうじゅんほうしゅうげつがく] — mức dùng để tính bảo hiểm xã hội — áp dụng từ tháng 9 đến tháng 8 năm sau.",
+     "gt": "luong",
+     "lv": "N4"
+    }
+   ]
+  },
+  {
+   "m": 5,
+   "items": [
+    {
+     "t": "Thành phố gửi thông báo thuế cư trú cho công ty",
+     "d": "Thành phố gửi 特別徴収税額決定通知書[とくべつちょうしゅうぜいがくけっていつうちしょ] cho công ty trước 31/5. Phần của người lao động thường được công ty đưa lại vào khoảng tháng 5–6 — xem kỹ số tiền trừ mỗi tháng.",
+     "gt": "juminzei",
+     "lv": "N2"
+    }
+   ]
+  },
+  {
+   "m": 6,
+   "items": [
+    {
+     "t": "Thuế cư trú bắt đầu trừ vào lương",
+     "d": "Thuế cư trú trừ thẳng vào lương từ tháng 6 đến tháng 5 năm sau (12 lần). Phiếu lương tháng 6 thường đổi số ở dòng 住民税[じゅうみんぜい].",
+     "gt": "luong",
+     "lv": "N4"
+    },
+    {
+     "t": "Giấy chứng nhận thuế 課税証明書[かぜいしょうめいしょ] của 年度[ねんど] mới",
+     "d": "Bản của 年度[ねんど] mới thường cấp được từ khoảng tháng 6 (tùy thành phố). Sắp gia hạn lưu trú thì hỏi quầy thuế xem nên lấy bản năm nào.",
+     "gt": "kazei",
+     "lv": "N2"
+    }
+   ]
+  },
+  {
+   "m": 7,
+   "items": []
+  },
+  {
+   "m": 8,
+   "items": []
+  },
+  {
+   "m": 9,
+   "items": [
+    {
+     "t": "Mức bảo hiểm xã hội mới bắt đầu áp dụng",
+     "d": "標準報酬月額[ひょうじゅんほうしゅうげつがく] tính từ lương tháng 4–6 được áp dụng từ tháng 9. Tiền bảo hiểm trên phiếu lương có thể thay đổi từ khoảng tháng 9–10 (tùy cách công ty trừ).",
+     "gt": "luong",
+     "lv": "N4"
+    }
+   ]
+  },
+  {
+   "m": 10,
+   "items": []
+  },
+  {
+   "m": 11,
+   "items": [
+    {
+     "t": "Công ty phát giấy khai 年末調整[ねんまつちょうせい]",
+     "d": "Thường khoảng tháng 11–12 công ty phát 扶養控除等[ふようこうじょとう]（異動[いどう]）申告書[しんこくしょ] và các giấy khai bảo hiểm để làm 年末調整[ねんまつちょうせい]. Giấy khai người phụ thuộc của năm sau phải nộp trước kỳ lương đầu tiên của năm đó — làm theo hạn công ty báo.",
+     "gt": "fuyo",
+     "lv": "N2"
+    }
+   ]
+  },
+  {
+   "m": 12,
+   "items": [
+    {
+     "t": "年末調整[ねんまつちょうせい]: tính lại thuế thu nhập cả năm",
+     "d": "Công ty làm 年末調整[ねんまつちょうせい] với kỳ lương trả cuối cùng trong năm. Thuế nộp thừa hay thiếu thường được hoàn hoặc trừ qua lương tháng 12 hoặc tháng 1 — xem dòng 年末調整[ねんまつちょうせい] trên phiếu lương.",
+     "gt": "luong",
+     "lv": "N4"
+    },
+    {
+     "t": "Lịch đổ rác cuối năm",
+     "d": "Cuối năm thành phố thường đổi lịch thu rác và nghỉ vài ngày đầu năm. Xem lịch để không để rác sai ngày.",
+     "gt": "rac",
+     "lv": "N4"
+    }
+   ]
+  }
+ ],
+ "any": [
+  {
+   "t": "ねんきん定期便[ていきびん] — tháng sinh nhật của bạn",
+   "d": "日本年金機構[にっぽんねんきんきこう] gửi ねんきん定期便[ていきびん] (bảng ghi số tháng đã đóng lương hưu) mỗi năm vào tháng sinh nhật. Xem số tháng đã đóng có khớp với thời gian làm việc không.",
+   "gt": "nenkin",
+   "lv": "N2"
+  },
+  {
+   "t": "Gia hạn lưu trú — trước ngày hết hạn",
+   "d": "Người có thời hạn lưu trú từ 6 tháng trở lên thường nộp đơn gia hạn được từ khoảng 3 tháng trước ngày hết hạn ghi trên thẻ cư trú. Đừng để sát ngày.",
+   "gt": "zairyu",
+   "lv": "N2"
+  },
+  {
+   "t": "Chuyển nhà — trong 14 ngày",
+   "d": "Chuyển đến thành phố mới thì nộp 転入届[てんにゅうとどけ] ở 市役所[しやくしょ] trong vòng 14 ngày; sau đó có thể lấy 住民票[じゅうみんひょう] ghi địa chỉ mới.",
+   "gt": "juminhyo",
+   "lv": "N3"
+  },
+  {
+   "t": "Về nước hẳn — 脱退一時金[だったいいちじきん] trong 2 năm",
+   "d": "Đã đóng lương hưu mà về nước thì có thể xin 脱退一時金[だったいいちじきん]; phải xin trong vòng 2 năm sau khi rời Nhật.",
+   "gt": "dattai",
+   "lv": "N2"
+  },
+  {
+   "t": "Đi khám bệnh lần đầu ở một phòng khám",
+   "d": "Thường phải điền 問診票[もんしんひょう] (phiếu hỏi bệnh) ở quầy trước khi khám.",
+   "gt": "monshin",
+   "lv": "N4"
+  },
+  {
+   "t": "Vắng nhà khi có hàng gửi đến",
+   "d": "Nhân viên giao hàng để lại 不在票[ふざいひょう] trong hộp thư — đọc để hẹn giao lại.",
+   "gt": "vangnha",
+   "lv": "N4"
+  },
+  {
+   "t": "Xin nghỉ phép có lương",
+   "d": "Muốn nghỉ phép có lương (有給休暇[ゆうきゅうきゅうか]) thì nộp đơn theo mẫu của công ty, thường phải nộp trước vài ngày.",
+   "gt": "yukyu",
+   "lv": "N4"
+  }
+ ]
+}

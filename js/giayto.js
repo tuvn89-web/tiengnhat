@@ -19,6 +19,7 @@ export async function renderDocs(view) {
   if (!DOCS.length) { view.innerHTML = back + emptyState('Chưa có giấy tờ mẫu. Cập nhật app khi có mạng.'); return; }
   const by = Object.keys(KIND).map(k => [k, DOCS.filter(d => d.kind === k)]).filter(([, a]) => a.length);
   view.innerHTML = `${back}<h1 class="h1">Đọc giấy tờ thật</h1>
+    <a class="card gt-thang-link" href="#/giayto/thang"><b>Giấy tờ theo tháng ›</b><span class="small muted">Tháng này hay gặp giấy gì: thuế, bảo hiểm, rác cuối năm…</span></a>
     <p class="muted small">Giấy tờ mẫu trình bày như bản thật. Bấm vào từng ô (chữ gạch chân) để xem cách đọc, âm Hán Việt, nghĩa và <b>cần để ý gì</b>; cuối trang có 5 câu hỏi. Tên công ty, tên người, mã số đều hư cấu; số tiền chỉ để minh họa.</p>
     ${by.map(([k, arr]) => `<h2 class="h2">${esc(KIND[k])}</h2><ul class="rows">${arr.map(d => `<li><a class="row" href="#/giayto/${encodeURIComponent(d.id.split(':')[1])}"><span class="row-jp" lang="ja">${rich(d.jpR || d.jp)}</span><span class="row-vi">${rich(d.title)} · ${esc(d.level)}</span></a></li>`).join('')}</ul>`).join('')}`;
 }
@@ -99,4 +100,27 @@ export async function renderPaper(view, ctx, key, toQ = false) {
   });
   if (toQ) view.querySelector('#gt-q')?.scrollIntoView();
 }
+// v81 (E1): GIẤY TỜ THEO THÁNG — tháng nào hay nhận / phải nộp giấy gì; nối sang tờ mẫu nếu đã có (tờ cấp N3+ nằm trong bó khóa).
+let PT = null;
+const loadThang = () => PT || (PT = fetch('data/giaytothang.json').then(r => (r.ok ? r.json() : { months: [] })).catch(() => ({ months: [] })));
+export async function renderThang(view) {
+  const [t] = await Promise.all([loadThang(), load()]);
+  if (!view.isConnected) return;
+  const m0 = new Date().getMonth() + 1;
+  const have = new Set(DOCS.map(d => d.id));
+  const li = x => {
+    const ok = x.gt && have.has('gt:' + x.gt);
+    const link = !x.gt ? '' : ok ? ` <a class="small" href="#/giayto/${encodeURIComponent(x.gt)}">Xem tờ mẫu ›</a>` : x.lv ? ` <small class="muted">(tờ mẫu cấp ${esc(x.lv)} — mở khi tới cấp đó)</small>` : '';
+    return `<li><b>${rich(x.t)}</b>${link}<br><span class="small">${rich(x.d)}</span></li>`;
+  };
+  const ms = (t.months || []).slice().sort((a, b) => ((a.m - m0 + 12) % 12) - ((b.m - m0 + 12) % 12));
+  const mon = x => `<section class="gt-thang${x.m === m0 ? ' is-now' : ''}"><h2 class="h2">Tháng ${x.m}${x.m === m0 ? ' · tháng này' : ''}</h2>
+    ${x.items?.length ? `<ul class="gt-tl">${x.items.map(li).join('')}</ul>` : '<p class="small muted">Không có giấy tờ định kỳ — xem phần "Không theo tháng cố định" ở cuối trang.</p>'}</section>`;
+  view.innerHTML = `<a class="back" href="#/giayto">Các giấy tờ</a><h1 class="h1">Giấy tờ theo tháng</h1>
+    <p class="small muted">Những giấy tờ người làm công ở Nhật hay nhận hoặc phải nộp theo từng tháng, bắt đầu từ tháng này. Ngày giờ cụ thể có thể khác tùy công ty, tùy thành phố — làm theo thông báo của nơi đó. Tra nguồn ngày ${esc((t.verified_on || '').split('-').reverse().join('/'))}.</p>
+    ${ms.map(mon).join('')}
+    ${t.any?.length ? `<h2 class="h2">Không theo tháng cố định</h2><ul class="gt-tl">${t.any.map(li).join('')}</ul>` : ''}
+    ${t.src?.length ? `<details class="small"><summary>Nguồn đã tra</summary><ul>${t.src.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${rich(n)}</a></li>`).join('')}</ul></details>` : ''}`;
+}
+
 export const runDocQuiz = (view, ctx, key) => renderPaper(view, ctx, key, true);

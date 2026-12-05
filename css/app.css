@@ -1870,3 +1870,53 @@ a.xw-b { text-decoration: none; color: var(--ink); }
 .cd-list .row { display: grid; gap: 2px; justify-items: start; }
 .cd-list .row-jp { min-width: 0; font-size: 1.05em; line-height: 1.5; }
 .cd-list .row-vi { font-size: .85em; }
+
+/* v81 (E1): Giấy tờ theo tháng */
+.gt-thang-link { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; margin: 8px 0 12px; text-decoration: none; color: inherit; }
+.gt-thang { margin-bottom: 6px; }
+.gt-thang.is-now .h2 { color: var(--blue); }
+.gt-tl { list-style: none; padding: 0; margin: 4px 0 12px; display: grid; gap: 10px; }
+.gt-tl li { padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); line-height: 1.55; }
+
+/* v82 (E3): Kính ngữ 3 mức */
+.kn-ctx, .kn-kind { margin: 6px 0; }
+.kn-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 12px; }
+.kn-item { padding: 12px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); }
+.kn-vi { margin: 0 0 6px; line-height: 1.5; }
+.kn-l { display: grid; grid-template-columns: 74px 1fr auto; gap: 6px; align-items: center; padding: 4px 0; border-top: 1px dashed var(--line); }
+.kn-l:first-of-type { border-top: 0; }
+.kn-lb { font-size: .78em; color: var(--ink-2); }
+.kn-l.is-k { background: var(--blue-soft); border-radius: 8px; padding: 6px; border-top: 0; margin-top: 2px; }
+.kn-k { color: var(--blue); }
+.kn-bad ul { padding-left: 1.2em; margin: 4px 0; }
+.kn-mini { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; }
+.kn-after .kn-l { grid-template-columns: 64px 1fr auto; }
+.kn-why { padding-left: 1.2em; }
+
+/* v83 (E4): Tiếng Hyogo */
+.hg-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 10px; }
+.hg-w, .hg-s { padding: 12px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); line-height: 1.55; }
+.hg-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.hg-h b { font-size: 1.15em; }
+.hg-tag { margin-left: auto; color: var(--ink-2); font-size: .78em; }
+.hg-vi, .hg-jp, .hg-std { margin: 4px 0; }
+.hg-ex { margin: 6px 0 0; padding: 6px 8px; border-radius: 8px; background: var(--surface-2); }
+.hg-why { padding-left: 1.2em; }
+
+/* v86: Quán ngữ · thành ngữ, Lịch theo tháng */
+.tn-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 10px; }
+.tn-item { padding: 12px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); line-height: 1.55; }
+.tn-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.tn-jp { font-size: 1.15em; font-weight: 600; }
+.tn-hv { margin: 2px 0 0; color: var(--blue); font-size: .85em; letter-spacing: .02em; }
+.tn-vi { margin: 4px 0; }
+.tn-ex { margin: 6px 0 0; padding: 6px 8px; border-radius: 8px; background: var(--surface-2); }
+.cd-tile.is-now { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
+.lt-list { padding-left: 1.2em; margin: 4px 0 12px; line-height: 1.6; }
+.lt-list li { margin: 4px 0; }
+.lt-doc { padding: 12px 14px; line-height: 1.7; }
+.lt-doc p { margin: 0 0 8px; }
+.lt-nav { margin-bottom: 12px; }
+.link-btn { background: none; border: 0; padding: 0 2px; color: var(--blue); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+a.season-chip { display: block; color: inherit; text-decoration: none; }
+a.season-chip .season-go { color: var(--blue); font-weight: 700; }

@@ -18,6 +18,7 @@ import { formAt } from './inform.js';
 import { loadCT, ctGet, ctByForm, ctSentHTML } from './cauthe.js';
 import { speak, ttsReady } from './tts.js';
 import { toast } from './util.js';
+import { keigoOf, keigoPassive } from './keigo.js';
 
 // ---------- dữ liệu chữ (trang nghĩa, nghĩa ghi đè) ----------
 let DATA = null, _dp = null;
@@ -172,6 +173,11 @@ export function cellOf(it, key) {
       : a.type === 'i' ? `${isIi ? 'いい' : 'い'} → ${isIi ? 'よ' : ''}${suf}` : `+ ${suf}`;
     return { mark, kana: reading(mark), stem: isIi ? '' : stem, alt: alt ? `Cũng nói: ${alt}` : '', gloss: glossA(it, k, a.type), rule, fkey: /^(desu|attr)/.test(k) ? '' : 'adj:' + k.split('.')[0].replace('tara', 'ba'), group: a.type };
   }
+  if (key.startsWith('kg:')) { // v82: kính ngữ (dạng riêng hoặc khuôn お〜になる / お〜する)
+    const t = key.slice(3), k = keigoOf(it, t); if (!k) return null;
+    const vv = verbVi(it), pas = t === 'ton' && !k.special ? keigoPassive(it) : null;
+    return { mark: k.mark, kana: k.kana, stem: '', alt: pas ? `Cũng nghe: ${pas.mark} (bị động dùng làm tôn kính)` : '', gloss: t === 'ton' ? `(người trên) ${vv}` : `(tôi) ${vv} — cho người trên`, rule: k.rule, fkey: '', group: verbInfo(it)?.group };
+  }
   const v = verbInfo(it); if (!v) return null;
   let c;
   if (key === 'dict') c = { mark: v.dict, kana: v.dictKana };
@@ -267,7 +273,8 @@ const kgHTML = () => `
   ${cardHTML('kg3', 'Khuôn chung cho động từ còn lại', 'お〜になる · お〜する · ご〜', `<p>Tôn kính: <span lang="ja">お + (bỏ ます) + になる</span> → <span lang="ja">${rich('お待[ま]ちになる')}</span></p>
     <p>Khiêm nhường: <span lang="ja">お + (bỏ ます) + する</span> → <span lang="ja">${rich('お持[も]ちします')}</span></p>
     <p>Từ Hán + する: <span lang="ja">${rich('ご案内[あんない]します · ご確認[かくにん]ください')}</span></p>
-    <p class="muted">Nghe <span lang="ja">${rich('行[い]かれる')}</span> khi cấp trên nói về khách: đó là bị động dùng làm tôn kính, không phải "bị".</p>`)}`;
+    <p class="muted">Nghe <span lang="ja">${rich('行[い]かれる')}</span> khi cấp trên nói về khách: đó là bị động dùng làm tôn kính, không phải "bị".</p>`)}
+  <div class="row-btns"><a class="btn btn-ghost btn-sm" href="#/cacthe/y/tonkinh">Trang Tôn kính ›</a><a class="btn btn-ghost btn-sm" href="#/cacthe/y/khiemnhuong">Trang Khiêm nhường ›</a><a class="btn btn-ghost btn-sm" href="#/kinhngu">Kính ngữ 3 mức ›</a></div>`;
 // thẻ thu gọn được
 function cardHTML(k, title, sub, body, def = false, cls = '') {
   const o = isOpen(k, def);
@@ -479,6 +486,15 @@ function conjBlockHTML(forms) {
     return `<span class="ct-pe"><span><span lang="ja">${rich(base)}</span> → ${markHTML(cl)}</span><small><span class="ct-rule" lang="ja">${rich(cl.rule)}</span> · <span class="ct-g">${esc(cl.gloss)}</span></small></span>`;
   };
   const blocks = [];
+  for (const f of forms.filter(f => f.startsWith('kg:'))) { // v82: kính ngữ — dạng riêng và khuôn chung
+    const t = f.slice(3), pick = ks => ks.map(([k, g]) => findW(k, 'v', g)).filter(Boolean).map(it => ex(it, f)).filter(Boolean);
+    const SPW = t === 'ton' ? [['行く'], ['来る'], ['いる'], ['言う'], ['見る'], ['食べる'], ['する'], ['知る']] : [['行く'], ['いる'], ['言う'], ['見る'], ['食べる'], ['する'], ['知る'], ['聞く']];
+    const GEN = t === 'ton' ? [['待つ'], ['帰る'], ['使う'], ['書く']] : [['待つ'], ['持つ'], ['届ける'], ['伝える']];
+    const KAN = [['案内'], ['連絡'], ['説明']].map(([k]) => D.vocab.find(it => head(it) === k && it.pos === 'n-suru')).filter(Boolean).map(it => ex(it, f)).filter(Boolean);
+    blocks.push(`<p class="sub-label">Động từ có dạng riêng</p><div class="ct-pg">${line('', pick(SPW))}</div>
+      <p class="sub-label">Khuôn chung · ${t === 'ton' ? 'お + thân ます + になる' : 'お + thân ます + する'}</p><div class="ct-pg">${line('', pick(GEN))}</div>
+      ${KAN.length ? `<p class="sub-label">Từ Hán + する · ${t === 'ton' ? 'ご〜になる' : 'ご〜する'}</p><div class="ct-pg">${line('', KAN)}</div>` : ''}`);
+  }
   for (const f of vf) {
     const rows = [];
     for (const [lbl, list] of [['Nhóm 1', EXW.v5], ['Nhóm 2', EXW.v1], ['Nhóm 3', EXW.v3]]) {
@@ -522,7 +538,7 @@ export async function renderMeaning(view, ctx, key) {
   const jpH = p.jp && !(p.title || '').includes(plain(p.jp)) ? ` <small class="muted" lang="ja">${rich(p.jp)}</small>` : '';
   view.innerHTML = `<h1 class="h1">${esc(p.title || p.vi)}${jpH}</h1>
     <section class="card ct-top"><p>${rich(p.mean || '')}</p>
-      <div class="row-btns">${prac.length ? `<a class="btn btn-primary" href="#/luyen/chuyenthe?f=${esc(prac.join(','))}">Luyện nghĩa này</a>` : ''}${say ? `<button type="button" class="btn btn-ghost" data-say2="${esc(say)}">${icon('speaker')} Nghe</button>` : ''}</div></section>
+      <div class="row-btns">${p.luyen ? `<a class="btn btn-primary" href="${esc(p.luyen)}">Luyện nghĩa này</a>` : prac.length ? `<a class="btn btn-primary" href="#/luyen/chuyenthe?f=${esc(prac.join(','))}">Luyện nghĩa này</a>` : ''}${say ? `<button type="button" class="btn btn-ghost" data-say2="${esc(say)}">${icon('speaker')} Nghe</button>` : ''}</div></section>
     <div class="ct-tools"><span class="small muted">Chạm tiêu đề để mở</span><button type="button" class="btn btn-ghost btn-sm" data-pall="1">Mở hết</button><button type="button" class="btn btn-ghost btn-sm" data-pall="0">Thu gọn hết</button></div>
     ${cardHTML(pk + 'chia', 'Cách chia theo loại từ', (p.tags || []).join(' · '), conjBlockHTML(p.main || forms), true)}
     ${p.pol ? cardHTML(pk + 'pol', 'Thân mật và lịch sự', p.polSub || '', `<div class="ct-pol"><span></span><span class="ct-kg-h">${esc(p.pol.h[0])}</span><span class="ct-kg-h">${esc(p.pol.h[1])}</span>${p.pol.r.map(r => `<span class="ct-pl">${esc(r[0])}</span><span lang="ja">${rich(r[1])}</span><span lang="ja">${rich(r[2])}</span>`).join('')}</div>${p.pol.note ? `<p class="small muted">${esc(p.pol.note)}</p>` : ''}`) : ''}
@@ -531,8 +547,12 @@ export async function renderMeaning(view, ctx, key) {
     ${p.nghe?.length ? cardHTML(pk + 'nghe', 'Nghe ngoài đời', 'Nói tắt · Kansai', list(p.nghe)) : ''}
     ${grams.length ? cardHTML(pk + 'gram', 'Ngữ pháp liên quan', `${grams.length} mẫu`, `<ul class="xl">${grams.map(g => `<li class="xg"><button type="button" class="xw-b" data-gopen="${esc(g.id)}"><span class="xw-jp" lang="ja">${rich(g.pattern)}</span><span class="xw-vi">${rich(g.meaning || '')}<small class="muted"> · ${esc(g.level || '')}</small></span></button></li>`).join('')}</ul>`) : ''}
     ${cardHTML(pk + 'cau', 'Câu thật', 'Lấy từ kho câu theo dạng, từ đã học trước', '<div class="ct-sents"><p class="small muted">Đang tải câu…</p></div>')}`;
+  if (p.sents) { // v82: trang kính ngữ — câu lấy từ bộ "Kính ngữ 3 mức"
+    import('./kinhngu.js').then(m => m.sentsHTML(p.sents, 4)).then(h => { const box = view.querySelector('.ct-sents'); if (box) box.innerHTML = h; }).catch(() => { });
+  } else {
   const fill = () => { const box = view.querySelector('.ct-sents'); if (!box) return; const ss = realSents(forms); box.innerHTML = ss.length ? ss.map(o => ctSentHTML(o)).join('') : '<p class="small muted">Chưa có câu cho dạng này trong kho câu.</p>'; };
   loadCT().then(fill);
+  }
   view.addEventListener('click', e => {
     const t = e.target, tg = t.closest('[data-tog]');
     if (tg) { const k = tg.dataset.tog, card = tg.closest('[data-ck]'), o = !(tg.getAttribute('aria-expanded') === 'true'); setOpen(k, o); tg.setAttribute('aria-expanded', String(o)); card.querySelector('.ct-cb').hidden = !o; tg.querySelector('.ct-chev')?.classList.toggle('is-open', o); return; }

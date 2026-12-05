@@ -1667,3 +1667,99 @@ Bài học → tab Từ mới → **Luyện từ đã tim → tab "Chuyển th�
 **Việc của quản trị viên:** Quản trị → **Nội dung** → chọn tệp **`noidung-khoa-v80.zip`** (bó N3 có thêm 2 hội thoại và câu nhân viên cấp N3).
 
 **Tệp:** thêm `js/nhanvien.js`, `data/nhanvien.json`, gói `data/packs/hoithoai-choi-*.json`, `data/packs/hoithoai-giaoluu-*.json` (kèm bản xem trước N3), bó dữ liệu mới trong `data/bundles/`; sửa `data/manifest.json`, `data/chude.json`, `js/app.js`, `js/nav.js`, `js/practice.js`, `js/util.js`, `sw.js`, `HUONG-DAN.md`.
+
+## 90. Bản v81 (05/12/2026): Giấy tờ thật — thêm 13 tờ và trang "Giấy tờ theo tháng"
+
+**Tra cứu → Giấy tờ** (mỗi tờ trình bày như giấy thật, chạm chữ để xem nghĩa và "ô này cần kiểm gì", có câu hỏi đọc hiểu; tên người, công ty, địa chỉ, số liệu đều là mẫu):
+- **N4** (mở cho mọi người): lịch đổ rác của thành phố, phiếu báo vắng nhà khi giao hàng (不在連絡票[ふざいれんらくひょう]), phiếu hỏi bệnh ở phòng khám (問診票[もんしんひょう]), đơn xin nghỉ phép năm có lương, bảng quy trình thao tác ở xưởng, thẻ lưu trú (mặt trước – mặt sau, kể cả thay đổi của thẻ cấp từ 14/6/2026).
+- **N3** (theo lộ trình đã mở): giấy xác nhận tư cách bảo hiểm (資格確認書[しかくかくにんしょ]), giấy chứng nhận cư trú (住民票[じゅうみんひょう]の写[うつ]し), phiếu báo cáo "suýt tai nạn" (ヒヤリハット).
+- **N2** (theo lộ trình đã mở): tờ khai người phụ thuộc (扶養控除等[ふようこうじょとう]申告書[しんこくしょ]), giấy chứng nhận thuế cư trú và đã nộp thuế, ねんきん定期便[ていきびん], đơn xin 脱退一時金[だったいいちじきん].
+- Phần luật, thủ tục, con số trong mẹo và chú giải đều ghi theo nguồn chính thức (国税庁[こくぜいちょう], 厚生労働省[こうせいろうどうしょう], 日本年金機構[にっぽんねんきんきこう], 出入国在留管理庁[しゅつにゅうこくざいりゅうかんりちょう], trang thành phố), tra ngày 04/12/2026; nguồn ở cuối mỗi tờ.
+
+**Giấy tờ theo tháng** (mới — nút ở đầu trang Giấy tờ): bắt đầu từ tháng này, tháng nào hay nhận hoặc phải nộp giấy gì (源泉徴収票[げんせんちょうしゅうひょう] tháng 1, khai thuế 16/2–15/3, thuế cư trú trừ vào lương từ tháng 6, lương tháng 4–6 dùng tính lại tiền bảo hiểm, 年末調整[ねんまつちょうせい] cuối năm, lịch rác dịp Tết…), cùng các việc không theo tháng cố định (ねんきん定期便[ていきびん] vào tháng sinh nhật, gia hạn lưu trú, chuyển nhà trong 14 ngày, 脱退一時金[だったいいちじきん] trong 2 năm). Mỗi mục có nút mở tờ mẫu tương ứng.
+
+**Việc của quản trị viên:** Quản trị → **Nội dung** → chọn tệp **`noidung-khoa-v81.zip`** (bó N3 thêm 3 tờ, bó N2 thêm 4 tờ; N1 không đổi).
+
+**Tệp:** thêm `data/giaytothang.json`; sửa `data/giayto.json`, `js/giayto.js`, `js/app.js`, `js/nav.js`, `css/app.css`, `sw.js`, `js/util.js`, `HUONG-DAN.md`.
+
+## 91. Bản v82 (05/12/2026): Kính ngữ đủ bộ — Tôn kính, Khiêm nhường, "Kính ngữ 3 mức", bài "Đổi mức nói"
+
+**Các thể → Theo ý nghĩa** có thêm hai trang:
+- **Tôn kính** (尊敬語[そんけいご]) — nói về việc khách, cấp trên, người lớn tuổi làm: động từ riêng (いらっしゃる, 召[め]し上[あ]がる, おっしゃる, ご覧[らん]になる…) và khuôn お〜になる / ご〜になる.
+- **Khiêm nhường** (謙譲語[けんじょうご]) — nói về việc mình làm cho người trên: 参[まい]る, いただく, 拝見[はいけん]する, 申[もう]す… và khuôn お〜する / ご〜する, 〜させていただく.
+- Mỗi trang có bảng chia (dạng riêng · khuôn chung · từ Hán + する), cách dùng, chỗ dễ nhầm, câu hay nghe ngoài đời, và câu mẫu lấy từ bộ "Kính ngữ 3 mức".
+
+**Tra cứu → Kính ngữ 3 mức** (mới): khoảng 150 bộ câu, mỗi bộ một ý nói ở ba mức — thân mật · lịch sự · kính ngữ (phần kính ngữ tô đậm), ghi ai nói với ai, vì sao dùng dạng đó và lỗi hay gặp. Chia theo nơi: chỗ làm, quầy thủ tục, cửa hàng – quán, gọi điện, đời sống. Bộ câu cấp N3 có thêm khi đã mở lộ trình N3.
+
+**Luyện → Chuyển thể & chia → Đổi mức nói (kính ngữ)** (mới): nâng câu thân mật / lịch sự lên kính ngữ (đáp án sai là lỗi hay gặp: nhầm tôn kính với khiêm nhường, kính ngữ chồng…), hiểu câu kính ngữ (đọc hoặc nghe), và "ai làm việc này?" (tôn kính hay khiêm nhường).
+
+**Thẻ từ:** dòng **Kính ngữ** nay có cả dạng theo khuôn (ghi "khuôn") cho nhiều động từ, ngoài các động từ có dạng riêng.
+
+**Việc của quản trị viên:** Quản trị → **Nội dung** → chọn tệp **`noidung-khoa-v82.zip`** (bó N3 có thêm bộ câu kính ngữ cấp N3).
+
+**Tệp:** thêm `js/keigo.js`, `js/kinhngu.js`, `data/kinhngu.json`; sửa `data/cacthe.json`, `js/tracthe.js`, `js/formgram.js`, `js/wordx.js`, `js/app.js`, `js/nav.js`, `js/practice.js`, `css/app.css`, `sw.js`, `js/util.js`, `HUONG-DAN.md`.
+
+## 92. Bản v83 (05/12/2026): Tiếng Hyogo ở xưởng, câu thực chiến N3 – N2
+
+**Tra cứu → Tiếng Hyogo ở xưởng** (mới): cách nói Kansai, vùng Harima (quanh Himeji) và Kobe hay nghe ở chỗ làm, ở quán, với hàng xóm — khoảng 100 từ và 120 câu, mỗi câu có câu tiếng Nhật chuẩn và nghĩa. Học để **nghe hiểu**; khi nói với cấp trên, khách vẫn dùng tiếng chuẩn. Có ô tìm (tiếng địa phương, câu chuẩn hoặc nghĩa).
+
+**Luyện → Nghe, đọc & dịch → Nghe tiếng Hyogo** (mới): nghe (hoặc đọc) câu tiếng địa phương → chọn câu chuẩn cùng nghĩa, hoặc chọn nghĩa. Đáp án sai là những cách hiểu nhầm hay gặp (〜へん là "không", 〜とう là "đang / đã", えらい là "mệt", なおす là "cất"…), đáp xong có giải thích.
+
+**Câu thực chiến cấp N3 và N2** (theo lộ trình đã mở): mỗi cấp khoảng 40 câu nói / nghe ở xưởng — họp đầu ca (朝礼[ちょうれい]), báo cáo số liệu và tiến độ, hướng dẫn người mới, kiểm tra chất lượng – an toàn thực phẩm, tiếp khách tham quan, trả lời phỏng vấn (chỉ luyện cách hỏi – đáp).
+
+**Việc của quản trị viên:** Quản trị → **Nội dung** → chọn tệp **`noidung-khoa-v83.zip`** (bó N3, N2 mỗi bó thêm một gói câu thực chiến).
+
+**Tệp:** thêm `js/hyogo.js`, `data/hyogo.json`; sửa `js/app.js`, `js/nav.js`, `js/practice.js`, `css/app.css`, `sw.js`, `js/util.js`, `HUONG-DAN.md`.
+
+## 93. Bản v84 (05/12/2026): Từ vựng bằng hình, thêm từ thủy sản, từ tượng thanh – tượng hình
+
+**Tra cứu → Từ vựng bằng hình** (mới): hình vẽ có đánh số — con cá (bên ngoài), cá lọc phi lê, các khu trong xưởng, đồ bảo hộ, cơ thể người, trong nhà. Chạm số hoặc dòng tên để nghe và xem nghĩa; chữ nào có thẻ từ thì chạm biểu tượng sách để mở thẻ. Nút **Chạm đúng chỗ**: app đọc / hiện một tên, bạn chạm vào đúng chỗ trên hình.
+
+**Từ vựng mới**
+- **Thủy sản 05**: tên cá – hải sản như ở xưởng hay gọi, bộ phận cá và cách cắt (三枚[さんまい]おろし, 柵取[さくど]り, 皮引[かわひ]き…), dụng cụ – máy, vệ sinh – nhiệt độ – kiểm tra, khu vực – đồ bảo hộ. Phần N4 mở cho mọi người; phần N3 theo lộ trình đã mở.
+- **Từ tượng thanh – tượng hình 02**: ở xưởng & bếp (ぬるぬる, かちかち, ぷりぷり…), cảm giác cơ thể khi đi khám (ずきずき, ひりひり, むかむか…), đời sống & cảm xúc (ぎりぎり, いらいら, わくわく…). Mỗi từ 3 câu ví dụ.
+
+**Luyện → Từ vựng → Chọn từ tượng thanh** (mới): câu ví dụ bị khoét một từ tượng thanh – tượng hình → chọn từ hợp nhất trong vài từ cùng nhóm.
+
+**Việc của quản trị viên:** Quản trị → **Nội dung** → chọn tệp **`noidung-khoa-v84.zip`** (bó N3, N2 có thêm gói từ mới).
+
+**Tệp:** thêm `js/hinh.js`, `js/ono.js`, `data/hinh.json`, gói `data/packs/thuysan-05.json`, `data/packs/tuongthanh-02.json`, bó dữ liệu mới trong `data/bundles/`; sửa `data/manifest.json`, `js/app.js`, `js/nav.js`, `js/practice.js`, `sw.js`, `js/util.js`, `HUONG-DAN.md`.
+
+## 94. Bản v85 (05/12/2026): Đủ 3 câu ví dụ cho từ N5 – N4, sửa cách đọc
+
+- Gần 900 từ N5 – N4 (cả tên cá, bộ phận cá mới thêm ở v84) trước đây chỉ có 1 – 2 câu ví dụ nay có đủ **3 câu**, mỗi câu ở một tình huống khác nhau (chỗ làm · đời sống · thủ tục · hội thoại). Mã từ giữ nguyên nên tiến độ học, lịch ôn không đổi.
+- Câu mới cũng dùng trong các bài luyện lấy câu ví dụ (điền từ, ghép câu, luyện dịch…).
+- **Sửa cách đọc** (chữ nhỏ trên chữ Hán và giọng đọc) ở các từ ghép đọc biến âm: 管理会社[かんりがいしゃ], 派遣会社[はけんがいしゃ], 加工会社[かこうがいしゃ]…, ゴミ箱[ばこ], レジ袋[ぶくろ], 安全靴[あんぜんぐつ]; và vài chỗ đọc nhầm: この頃[ごろ] (dạo này), 赤[あか]ん坊[ぼう]を抱[だ]く (bế), 一房[ひとふさ], お腹[なか]が空[す]く, 表[おもて] (mặt trước), 再来月[さらいげつ].
+- Thay vài câu ví dụ cũ chưa đúng nghĩa của từ (仕方[しかた] = cách làm) hoặc dễ gây hiểu nhầm; sửa cách đọc 何[なん]の, 作業着[さぎょうぎ]; gắn lại đúng tình huống (chỗ làm / đời sống) cho khoảng 20 câu cũ.
+- Sửa vài thẻ từ cũ: bỏ một ghi chú về điều kiện thủ tục chưa tra nguồn (thẻ 班長[はんちょう]); thêm liên kết đồng nghĩa hai chiều giữa từ cũ và từ mới của v84 (中心温度[ちゅうしんおんど] ↔ 芯温[しんおん], 長靴[ながぐつ] ↔ ゴム長[なが], のんびり ↔ まったり…).
+
+**Việc của quản trị viên:** Quản trị → **Nội dung** → chọn tệp **`noidung-khoa-v85.zip`** (các bó N3, N2, N1 có thẻ từ, câu và bài được sửa cách đọc).
+
+**Tệp:** sửa các gói trong `data/packs/`, tệp nhóm mới trong `data/bundles/`, `data/manifest.json`, `data/kougo.json`, `sw.js`, `js/util.js`, `HUONG-DAN.md`.
+
+## 95. Bản v86 (05/12/2026): Quán ngữ · thành ngữ, Lịch theo tháng
+
+**Tra cứu → Quán ngữ · thành ngữ** (mới): cách nói cố định người Nhật hay dùng, chia 3 loại — **quán ngữ** (手[て]が空[あ]く, 目[め]が回[まわ]る, 気[き]が利[き]く, 顔[かお]が広[ひろ]い… nghe nhiều ở chỗ làm), **thành ngữ 4 chữ** có âm Hán Việt (一石二鳥[いっせきにちょう] = NHẤT THẠCH NHỊ ĐIỂU ≈ một công đôi việc), **tục ngữ** có câu Việt tương đương (郷[ごう]に入[い]っては郷[ごう]に従[したが]え ≈ nhập gia tùy tục). Mỗi mục có nghĩa, câu ví dụ, cách dùng. Có ô tìm (chữ Nhật, âm Hán Việt hoặc nghĩa). Phần N5 – N4 mở cho mọi người; phần N3 trở lên theo lộ trình đã mở.
+
+**Luyện → Từ vựng → Ghép nghĩa quán ngữ** (mới): thấy câu tiếng Nhật → chọn nghĩa, hoặc thấy nghĩa → chọn câu tiếng Nhật. Các câu gần nghĩa nhau không bị đem làm đáp án nhiễu của nhau.
+
+**Tra cứu → Lịch theo tháng** (mới): 12 trang tháng — lễ và ngày nghỉ, phong tục, món ăn và cá vào mùa, thời tiết, giấy tờ hay gặp trong tháng (nối sang "Giấy tờ theo tháng"), một bài đọc ngắn N4 về cuộc sống ở Himeji và khoảng 10 từ của tháng (chạm "thẻ từ" để mở thẻ). Ngày lễ quốc gia theo trang 内閣府[ないかくふ]; lễ hội Himeji theo trang thành phố — ngày cụ thể từng năm xem trang 姫路市[ひめじし].
+
+**Trang Hôm nay:** dải mùa (khi bật hiệu ứng nền) chạm vào là mở đúng trang tháng.
+
+**Việc của quản trị viên:** Quản trị → **Nội dung** → chọn tệp **`noidung-khoa-v86.zip`** (bó N3, N2, N1 có thêm quán ngữ · thành ngữ).
+
+**Tệp:** thêm `js/thanhngu.js`, `js/lichthang.js`, `data/thanhngu.json`, `data/lichthang.json`; sửa `js/app.js`, `js/nav.js`, `js/practice.js`, `js/season.js`, `css/app.css`, `sw.js`, `js/util.js`, `HUONG-DAN.md`.
+
+## 96. Bản v87 (05/12/2026): Truyện nhiều tập
+
+**Hội thoại & bài đọc → Theo chủ đề đời sống → Truyện nhiều tập** (mới): một câu chuyện kể nối tiếp về cuộc sống và công việc của anh Nguyễn ở Himeji, mỗi cấp 10 tập:
+- **N5 — Năm đầu ở Himeji:** sang Nhật, ký túc xá, ngày đầu ở xưởng, chiếc xe đạp, hoa anh đào ở thành Himeji, bị cảm, mùa mưa, mùa hè trong xưởng lạnh, đêm bão, Tết đầu tiên (mỗi tập khoảng 250 chữ).
+- **N4 — Năm thứ hai:** chị Lan về nước, người mới tên Minh, học lọc cá, khám sức khỏe, đổi phòng, bão, một ngày ở Kobe, ôn và đi thi N4, tiệc tất niên (mỗi tập khoảng 450 chữ).
+- **N3 — Năm thứ ba** (theo lộ trình đã mở): những tập dài hơn, có câu hỏi hiểu bằng tiếng Nhật.
+
+Mỗi tập là một bài đọc: nghe cả bài, chạm câu để xem nghĩa và chú thích, câu hỏi hiểu ở cuối, chỉ số "đọc vừa sức". Tập sau nối tập trước — đọc theo thứ tự.
+
+**Việc của quản trị viên:** Quản trị → **Nội dung** → chọn tệp **`noidung-khoa-v87.zip`** (bó N3 có thêm truyện N3).
+
+**Tệp:** thêm `data/packs/truyen-n5.json`, `truyen-n4.json`, `truyen-n3-xem.json`, tệp nhóm mới trong `data/bundles/`; sửa `data/manifest.json`, `data/chude.json`, `data/lichthang.json` (bài đọc từng tháng khớp với truyện), `sw.js`, `js/util.js`, `HUONG-DAN.md`.

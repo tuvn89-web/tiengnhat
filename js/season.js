@@ -317,7 +317,7 @@ export function seasonChipHTML() {
   if (!st.on) return '';
   const m = M[st.month], hol = st.hol.map(h => h.vi), shower = S.fxMeteor ? st.shower : '';
   const extra = [...hol.map(rich), shower ? `Mưa sao băng ${shower}${night() ? ' — đêm nay' : ' — tối nay'}` : '', st.rain ? (st.rain === 2 ? 'Mưa to' : 'Mưa') : '', st.snowW ? 'Tuyết' : ''].filter(Boolean);
-  return `<p class="season-chip"><b>${MONTH_VI(st.month)}</b> · <span lang="ja">${rich(m.word)}</span> <span class="muted">— ${m.vi}</span>${extra.length ? `<br><span class="season-x">${extra.join(' · ')}</span>` : ''}</p>`;
+  return `<a class="season-chip" href="#/lich/${st.month}" aria-label="Lịch ${MONTH_VI(st.month)}"><b>${MONTH_VI(st.month)}</b> · <span lang="ja">${rich(m.word)}</span> <span class="muted">— ${m.vi}</span> <span class="season-go" aria-hidden="true">›</span>${extra.length ? `<br><span class="season-x">${extra.join(' · ')}</span>` : ''}</a>`;
 }
 export const seasonOn = () => st.on;
 

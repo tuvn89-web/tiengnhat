@@ -560,10 +560,12 @@ const HUB = [
     ['#/moi', 'Học từ mới', 'Xem thẻ rồi bấm "Đã học"', 'new'], ['#/moi/doan', 'Học từ mới — đoán nghĩa trước', 'Nhìn âm Hán Việt, đoán nghĩa rồi mới xem thẻ', 'hv'],
     ['#/hoc', 'Trắc nghiệm', 'Việt ↔ Nhật, đọc chữ Hán, nghe'], ['#/ghep', 'Ghép 6 cặp', 'Việt – Nhật, từ điển – ます, tự – tha, trái nghĩa'],
     ['#/danhdau', 'Đã đánh dấu ★', 'Ôn các từ, chữ bạn đã bấm ★', 'star'], ['#/luyen/cau', 'Ghép câu từ ví dụ', 'Sắp xếp mảnh thành câu của từ đã học'],
-    ['#/luyen/denham', 'Phân biệt từ dễ nhầm', 'Từ, mẫu gần nghĩa đặt cạnh nhau', 'conf'], ['#/luyen/cungdau', 'Đánh từ cứng đầu', 'Từ, chữ sai từ 4 lần trở lên', 'leech']]],
+    ['#/luyen/denham', 'Phân biệt từ dễ nhầm', 'Từ, mẫu gần nghĩa đặt cạnh nhau', 'conf'], ['#/luyen/cungdau', 'Đánh từ cứng đầu', 'Từ, chữ sai từ 4 lần trở lên', 'leech'],
+    ['#/luyen/ono', 'Chọn từ tượng thanh', 'ぬるぬる, ずきずき, ぎりぎり… hợp với câu nào'],
+    ['#/luyen/thanhngu', 'Ghép nghĩa quán ngữ', '手が空く, 一石二鳥, 猿も木から落ちる… nghĩa là gì']]],
   ['the', 'quiz', 'Chuyển thể & chia', [
     ['#/luyen/chuyenthe', 'Chuyển thể', 'Chọn dạng, chọn nghĩa, nghe, điền vào câu; lượt 3 phút'], ['#/cacthe', 'Các thể (tra cứu)', 'Bảng chia, nghĩa từng dạng, luyện từng dạng'],
-    ['#/luyen/chia', 'Luyện thể', 'Gõ thể, chuỗi biến đổi, kính ngữ', 'lverbs'], ['#/luyen/the', 'Thể động từ trong câu', 'Bị động, sai khiến, khả năng… trong câu', 'lverbs'],
+    ['#/luyen/chia', 'Luyện thể', 'Gõ thể, chuỗi biến đổi, kính ngữ', 'lverbs'], ['#/luyen/kinhngu', 'Đổi mức nói (kính ngữ)', 'Thân mật → lịch sự → kính ngữ; hiểu câu ở quầy'], ['#/luyen/the', 'Thể động từ trong câu', 'Bị động, sai khiến, khả năng… trong câu', 'lverbs'],
     ['#/nguphap/luyen?t=conj', 'Chia động từ', 'Chọn thể đúng, có luật chia', 'verbs'], ['#/luyen/tinhtu', 'Tính từ trong câu', 'Không ~, đã ~, trông có vẻ ~, quá ~', 'adjs']]],
   ['ngphap', 'book', 'Ngữ pháp', [
     ['#/nguphap/luyen', 'Bài tập ngữ pháp', '10 dạng: điền, sắp xếp, câu ★, tìm chỗ sai…'], ['#/luyen/ngphap', 'Ghép câu theo ngữ pháp', 'Mẫu + động từ đã học → câu mới', 'tpl'],
@@ -572,6 +574,7 @@ const HUB = [
     ['#/doc', 'Hội thoại & bài đọc', 'Đọc song ngữ, đóng vai, nghe cả bài', 'doc'], ['#/dich', 'Luyện dịch theo câu', 'Nhật ↔ Việt theo cấp', 'sent'],
     ['#/luyen/truongam', 'Nghe: trường âm, âm ngắt', 'おばさん / おばあさん, きて / きって'], ['#/luyen/khaungu', 'Nghe khẩu ngữ rút gọn', '〜てる, 〜ちゃう, Kansai 〜へん'],
     ['#/luyen/nhanvien', 'Nhân viên nói gì – mình đáp gì', 'Cửa hàng, quán ăn, ga, bưu điện, phòng khám'],
+    ['#/luyen/hyogo', 'Nghe tiếng Hyogo', 'Câu Kansai / Harima ở xưởng → chọn câu chuẩn, nghĩa'],
     ['#/giayto', 'Đọc giấy tờ thật', 'Phiếu lương, bảng ca, hợp đồng, thuế']]],
   ['han', 'han', 'Chữ Hán & Hán Việt', [
     ['#/chuhan/on', 'Ôn chữ Hán', 'Chữ → Hán Việt, Hán Việt → chữ'], ['#/luyen/hanviet', 'Đoán nghĩa từ Hán Việt', 'Thấy âm Hán Việt → chọn nghĩa'],

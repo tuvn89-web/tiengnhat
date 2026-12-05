@@ -73,6 +73,7 @@ const F2P = {
   menhlenh: ['meirei', 'kinshi', 'tewa', 'chadame', 'nakya'],
   losan: ['teshimau', 'chau', 'teoku', 'toku'],
   ghep: ['nagara', 'yasui', 'nikui', 'kata', 'tari', 'zu', 'adj:sa', 'adj:mi', 'adj:adv', 'adj:suru'],
+  tonkinh: ['kg:ton'], khiemnhuong: ['kg:khiem'], // v82
 };
 const P_OF = {};
 for (const [p, fs] of Object.entries(F2P)) for (const f of fs) P_OF[f] = p;

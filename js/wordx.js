@@ -1,5 +1,6 @@
 // Thẻ từ đầy đủ: đồng âm, đồng nghĩa, trái nghĩa, cụm đi kèm, ví dụ theo tình huống,
 // bảng chia động từ / tính từ kèm nghĩa, cặp tự–tha, kính ngữ, trợ số từ, thang phó từ, câu đáp, từ gốc katakana.
+import { keigoOf } from './keigo.js';
 import { esc, rubyHTML, wordHTML, reading, icon, rich, kanjiChars } from './util.js';
 import { slotHTML, fillSlots } from './lazy.js';
 import { D, TOPICS, POS, REG, CTX } from './data.js';
@@ -110,10 +111,12 @@ function pairHTML(it) {
   const lab = it.vt === 'tu' ? 'Cặp tha động từ (〜を)' : it.vt === 'tha' ? 'Cặp tự động từ (〜が)' : 'Cặp tự – tha';
   return refsRow(lab, [it.pair]);
 }
+// v82: dạng riêng (trường keigo) hoặc theo khuôn お〜になる / お〜する do js/keigo.js sinh (chỉ khi chắc chắn tự nhiên)
 function keigoHTML(it) {
-  const k = it.keigo;
-  if (!k || (!k.ton && !k.khiem)) return '';
-  return `<div class="wrel"><span class="wrel-l">Kính ngữ</span><div class="wrel-v">${k.ton ? `<span class="wref"><small>tôn kính</small> <span lang="ja">${rich(k.ton)}</span></span>` : ''}${k.khiem ? `<span class="wref"><small>khiêm nhường</small> <span lang="ja">${rich(k.khiem)}</span></span>` : ''}</div></div>`;
+  const ton = keigoOf(it, 'ton'), khiem = keigoOf(it, 'khiem');
+  if (!ton && !khiem) return '';
+  const one = (l, k) => k ? `<span class="wref"><small>${l}</small> <span lang="ja">${rich(k.mark)}</span>${k.special ? '' : ' <small class="muted">(khuôn)</small>'}</span>` : '';
+  return `<div class="wrel"><span class="wrel-l"><a href="#/kinhngu">Kính ngữ</a></span><div class="wrel-v">${one('tôn kính', ton)}${one('khiêm nhường', khiem)}</div></div>`;
 }
 function fxHTML(it) {
   if (!(it.fx || []).length) return '';

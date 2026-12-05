@@ -56,7 +56,7 @@ const NAV = [
   ['#/', 'home', 'Hôm nay', /^(?:|batdau|nhanh3|nhaclai|on|onchu|onngu|onhon)$/],
   ['#/lotrinh', 'route', 'Lộ trình', /^(?:lotrinh|kana|noiduoc|trinhdo|thithu|(?:bai|onbai|tonghop|hoclai|gocau)\/.*)/],
   ['#/luyen', 'quiz', 'Luyện', /^(?:luyen|hoc$|moi|ghep|dich|danhdau)/],
-  ['#/tracuu', 'book', 'Tra cứu', /^(?:tracuu|cacthe|kho|them|sua\/|chuhan|nguphap|giayto|doc|maucau)/],
+  ['#/tracuu', 'book', 'Tra cứu', /^(?:tracuu|cacthe|kho|them|sua\/|chuhan|nguphap|giayto|doc|maucau|kinhngu|hyogo|hinh|thanhngu|lich)/],
   ['#/toi', 'user', 'Tôi', /^(?:toi|taikhoan|hoso|xephang|quantri|dulieu|caidat|huongdan|gioithieu)/],
 ];
 // trang gốc của 5 mục: không có nút quay lại trên thanh trên
@@ -97,8 +97,20 @@ const ROUTES = [
   [/^luyen\/dongtu$/, async v => (await import('./dot8.js')).renderViVerb(v, ctx)],
   [/^luyen\/khaungu$/, async v => (await import('./dot8.js')).renderKhauNgu(v, ctx)],
   [/^luyen\/nhanvien$/, async v => (await import('./nhanvien.js')).renderNhanVien(v, ctx)], // v80
+  [/^luyen\/kinhngu$/, async v => (await import('./kinhngu.js')).renderLuyenKinhNgu(v, ctx)], // v82
+  [/^kinhngu$/, v => import('./kinhngu.js').then(m => m.renderKinhNgu(v))],
+  [/^hyogo$/, v => import('./hyogo.js').then(m => m.renderHyogo(v))], // v83
+  [/^hinh$/, v => import('./hinh.js').then(m => m.renderHinhList(v))], // v84
+  [/^hinh\/(\w+)$/, (v, m) => import('./hinh.js').then(x => x.renderHinh(v, m[1]))],
+  [/^thanhngu$/, v => import('./thanhngu.js').then(m => m.renderThanhNgu(v))], // v86
+  [/^luyen\/thanhngu$/, async v => (await import('./thanhngu.js')).renderLuyenThanhNgu(v, ctx)],
+  [/^lich$/, v => import('./lichthang.js').then(m => m.renderLichList(v))],
+  [/^lich\/(\d{1,2})$/, (v, m) => import('./lichthang.js').then(x => x.renderLich(v, m[1]))],
+  [/^luyen\/ono$/, async v => (await import('./ono.js')).renderLuyenOno(v, ctx)],
+  [/^luyen\/hyogo$/, async v => (await import('./hyogo.js')).renderLuyenHyogo(v, ctx)],
   [/^luyen\/tiento$/, async v => (await import('./dot8.js')).renderTienTo(v, ctx)],
   [/^giayto$/, async v => (await import('./giayto.js')).renderDocs(v, ctx)],
+  [/^giayto\/thang$/, async v => (await import('./giayto.js')).renderThang(v)],
   [/^giayto\/([^/?]+)(?:\/(hoi))?$/, async (v, m) => { const G = await import('./giayto.js'); return m[2] ? G.runDocQuiz(v, ctx, decodeURIComponent(m[1])) : G.renderPaper(v, ctx, decodeURIComponent(m[1])); }],
   [/^nhanh3$/, v => runQuick3(v, ctx)],
   [/^nhaclai$/, v => runRecap(v, ctx)],
@@ -370,8 +382,13 @@ function renderTraCuu(v) {
   const tile = (h, ic, t, d, cls = '') => `<a class="tile-l${cls}" href="${h}">${icon(ic)}<b>${t}</b><small>${esc(d)}</small></a>`;
   v.innerHTML = `<h1 class="h1">Tra cứu</h1>
     <nav class="tiles" aria-label="Tra cứu">
-      <a class="tile-l is-new" href="#/maucau">${icon('pen')}<b>Mẫu câu công việc</b><small>Xin nghỉ, báo muộn, báo sự cố… chép gửi LINE</small><span class="tile-new">MỚI</span></a>
+      ${tile('#/maucau', 'pen', 'Mẫu câu công việc', 'Xin nghỉ, báo muộn, báo sự cố… chép gửi LINE')}
       ${tile('#/cacthe', 'quiz', 'Các thể', 'Động từ 3 nhóm · tính từ · danh từ · kính ngữ')}
+      ${tile('#/kinhngu', 'chat', 'Kính ngữ 3 mức', 'Một ý, ba cách nói: thân mật · lịch sự · kính ngữ')}
+      ${tile('#/hyogo', 'chat', 'Tiếng Hyogo ở xưởng', 'Kansai · Harima · Kobe — nghe hiểu, có câu chuẩn')}
+      ${tile('#/hinh', 'book', 'Từ vựng bằng hình', 'Con cá, phi lê, xưởng, đồ bảo hộ, cơ thể, trong nhà')}
+      <a class="tile-l is-new" href="#/thanhngu">${icon('book')}<b>Quán ngữ · thành ngữ</b><small>手が空く, 一石二鳥… có âm Hán Việt, câu Việt tương đương</small><span class="tile-new">MỚI</span></a>
+      <a class="tile-l is-new" href="#/lich">${icon('flag')}<b>Lịch theo tháng</b><small>Lễ, món theo mùa, thời tiết, giấy tờ của từng tháng</small><span class="tile-new">MỚI</span></a>
       ${tile('#/kho', 'list', 'Từ vựng', `${D.vocab.length} từ · tìm, sửa, thêm`)}
       ${tile('#/chuhan', 'han', 'Chữ Hán', `${D.kanji.length} thẻ chữ · câu lục bát`)}
       ${tile('#/nguphap', 'book', 'Ngữ pháp', `${D.grammar.length} mẫu · theo cấp, theo nhóm`)}

@@ -1,0 +1,839 @@
+{
+ "note": "Quán ngữ, thành ngữ, tục ngữ (E18) — dữ liệu riêng của app. Cấp là ước lượng.",
+ "items": [
+  {
+   "id": "tn:手が空く",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "手[て]が空[あ]く",
+   "hv": "",
+   "vi": "rảnh tay, xong việc đang làm",
+   "vn": "",
+   "ex": {
+    "jp": "手[て]が空[あ]いたら、こっちを手伝[てつだ]って。",
+    "vi": "Rảnh tay thì qua phụ bên này nhé."
+   },
+   "note": "Hay nghe ở xưởng khi trưởng ca gọi người. Khác 暇[ひま] (rảnh rỗi, không có việc gì làm). Ngược nghĩa: 手[て]が離[はな]せない."
+  },
+  {
+   "id": "tn:手が足りない",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "手[て]が足[た]りない",
+   "hv": "",
+   "vi": "thiếu người làm, không đủ nhân lực",
+   "vn": "",
+   "ex": {
+    "jp": "今日[きょう]は休[やす]みの人[ひと]が多[おお]くて、手[て]が足[た]りない。",
+    "vi": "Hôm nay nhiều người nghỉ nên thiếu người làm."
+   },
+   "note": "Cũng nói 人手[ひとで]が足[た]りない, 人手不足[ひとでぶそく]. Câu quen ở xưởng mùa cao điểm.",
+   "g": [
+    "D6"
+   ]
+  },
+  {
+   "id": "tn:手を貸す",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "手[て]を貸[か]す",
+   "hv": "",
+   "vi": "giúp một tay",
+   "vn": "",
+   "ex": {
+    "jp": "ちょっと手[て]を貸[か]して。この箱[はこ]、重[おも]いんだ。",
+    "vi": "Giúp một tay chút. Thùng này nặng lắm."
+   },
+   "note": "Nhờ người ngang hàng: 手[て]を貸[か]して. Nhờ cấp trên thì lịch sự hơn: 手伝[てつだ]っていただけますか."
+  },
+  {
+   "id": "tn:手を抜く",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "手[て]を抜[ぬ]く",
+   "hv": "",
+   "vi": "làm ẩu, cố tình làm qua loa cho xong",
+   "vn": "",
+   "ex": {
+    "jp": "忙[いそが]しくても、手洗[てあら]いの手[て]を抜[ぬ]いてはいけません。",
+    "vi": "Bận mấy cũng không được làm qua loa khâu rửa tay."
+   },
+   "note": "Ý chê. Danh từ: 手抜[てぬ]き. Khác 気[き]を抜[ぬ]く (lơ là, mất tập trung — không cố ý).",
+   "g": [
+    "D16"
+   ]
+  },
+  {
+   "id": "tn:手がかかる",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "手[て]がかかる",
+   "hv": "",
+   "vi": "tốn công, mất nhiều thời gian chăm chút (việc, trẻ con)",
+   "vn": "",
+   "ex": {
+    "jp": "この魚[さかな]は骨[ほね]が多[おお]くて、手[て]がかかる。",
+    "vi": "Loại cá này nhiều xương, tốn công lắm."
+   },
+   "note": "Cũng nói 手間[てま]がかかる. Nói về trẻ con: 手[て]がかかる子[こ] (đứa khó chăm). Khác 手[て]を焼[や]く (khổ sở vì khó trị).",
+   "g": [
+    "D7"
+   ]
+  },
+  {
+   "id": "tn:手に入る",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "手[て]に入[はい]る",
+   "hv": "",
+   "vi": "có được, kiếm được (thứ khó tìm)",
+   "vn": "",
+   "ex": {
+    "jp": "この辺[へん]では、ベトナムの野菜[やさい]がなかなか手[て]に入[はい]らない。",
+    "vi": "Ở vùng này khó kiếm được rau Việt Nam."
+   },
+   "note": "Tự động từ. Mình chủ động tìm cho bằng được thì dùng 手[て]に入[い]れる."
+  },
+  {
+   "id": "tn:手が離せない",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "手[て]が離[はな]せない",
+   "hv": "",
+   "vi": "đang dở tay, không bỏ ra được",
+   "vn": "",
+   "ex": {
+    "jp": "今[いま]、手[て]が離[はな]せないから、あとで電話[でんわ]するね。",
+    "vi": "Giờ đang dở tay, lát nữa gọi lại nhé."
+   },
+   "note": "Dùng để từ chối nhẹ nhàng khi bị gọi. Ngược nghĩa: 手[て]が空[あ]く."
+  },
+  {
+   "id": "tn:手を出す",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "手[て]を出[だ]す",
+   "hv": "",
+   "vi": "nhúng tay vào, động vào việc không nên",
+   "vn": "",
+   "ex": {
+    "jp": "分[わ]からない機械[きかい]には、手[て]を出[だ]さないでください。",
+    "vi": "Máy nào không biết thì đừng động vào."
+   },
+   "note": "Nghĩa khác: đánh người (手[て]を出[だ]すな = không được đánh). Cũng nói khi dính vào cờ bạc, đầu tư liều.",
+   "g": [
+    "D10"
+   ]
+  },
+  {
+   "id": "tn:目が回る",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "目[め]が回[まわ]る",
+   "hv": "",
+   "vi": "bận đến chóng cả mặt (việc dồn dập)",
+   "vn": "bận tối mắt tối mũi",
+   "ex": {
+    "jp": "年末[ねんまつ]は注文[ちゅうもん]が多[おお]くて、目[め]が回[まわ]るほど忙[いそが]しい。",
+    "vi": "Cuối năm đơn hàng nhiều, bận tối mắt tối mũi."
+   },
+   "note": "Hay đi với 目[め]が回[まわ]るほど忙[いそが]しい. Nghĩa đen: chóng mặt, choáng. Khác 猫[ねこ]の手[て]も借[か]りたい (bận đến mức cần thêm người).",
+   "g": [
+    "D6"
+   ]
+  },
+  {
+   "id": "tn:目がない",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "目[め]がない",
+   "hv": "",
+   "vi": "rất mê, hễ thấy là không cưỡng được",
+   "vn": "",
+   "ex": {
+    "jp": "私[わたし]は甘[あま]い物[もの]に目[め]がないんです。",
+    "vi": "Tôi mê đồ ngọt lắm."
+   },
+   "note": "Dạng 〜に目[め]がない. Khác 見[み]る目[め]がない (không biết nhìn người, nhìn đồ).",
+   "g": [
+    "D17"
+   ]
+  },
+  {
+   "id": "tn:目を通す",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "目[め]を通[とお]す",
+   "hv": "",
+   "vi": "đọc lướt qua, xem qua (giấy tờ)",
+   "vn": "",
+   "ex": {
+    "jp": "明日[あした]までに、このマニュアルに目[め]を通[とお]しておいてください。",
+    "vi": "Trước ngày mai hãy đọc qua cuốn hướng dẫn này."
+   },
+   "note": "Hay nghe khi được đưa nội quy, hợp đồng, tờ thông báo. Không phải đọc kỹ từng chữ."
+  },
+  {
+   "id": "tn:目を離す",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "目[め]を離[はな]す",
+   "hv": "",
+   "vi": "rời mắt, không trông chừng (dù chỉ chốc lát)",
+   "vn": "",
+   "ex": {
+    "jp": "揚[あ]げ物[もの]をしている時[とき]は、鍋[なべ]から目[め]を離[はな]さないで。",
+    "vi": "Đang chiên đồ thì đừng rời mắt khỏi nồi."
+   },
+   "note": "Hay ở dạng phủ định: 目[め]を離[はな]さないで. 目[め]を離[はな]した隙[すき]に = đúng lúc lơ mắt thì…"
+  },
+  {
+   "id": "tn:気が利く",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "気[き]が利[き]く",
+   "hv": "",
+   "vi": "tinh ý, biết việc cần làm mà không cần nhắc",
+   "vn": "",
+   "ex": {
+    "jp": "グエンさんは気[き]が利[き]くね。言[い]う前[まえ]に準備[じゅんび]してくれた。",
+    "vi": "Anh Nguyễn tinh ý thật, chưa nói đã chuẩn bị sẵn rồi."
+   },
+   "note": "Lời khen hay nghe ở chỗ làm. Ngược: 気[き]が利[き]かない. Khác 気[き]を使[つか]う (giữ ý, lo cho người khác).",
+   "g": [
+    "D32"
+   ]
+  },
+  {
+   "id": "tn:気が短い",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "気[き]が短[みじか]い",
+   "hv": "",
+   "vi": "nóng tính, mau sốt ruột",
+   "vn": "",
+   "ex": {
+    "jp": "班長[はんちょう]は気[き]が短[みじか]いから、遅刻[ちこく]しないほうがいいよ。",
+    "vi": "Tổ trưởng nóng tính lắm, đừng đi muộn thì hơn."
+   },
+   "note": "Nói về tính cách. Ngược: 気[き]が長[なが]い. Khác 頭[あたま]に来[く]る (đang nổi giận lúc đó).",
+   "g": [
+    "D12"
+   ]
+  },
+  {
+   "id": "tn:気が長い",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "気[き]が長[なが]い",
+   "hv": "",
+   "vi": "kiên nhẫn, tính chậm rãi không vội",
+   "vn": "",
+   "ex": {
+    "jp": "田中[たなか]さんは気[き]が長[なが]いから、何回[なんかい]聞[き]いても怒[おこ]らない。",
+    "vi": "Anh Tanaka kiên nhẫn lắm, hỏi bao nhiêu lần cũng không giận."
+   },
+   "note": "Ngược: 気[き]が短[みじか]い. Cũng dùng trêu nhẹ: そんなに待[ま]つの？気[き]が長[なが]いね。"
+  },
+  {
+   "id": "tn:気が合う",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "気[き]が合[あ]う",
+   "hv": "",
+   "vi": "hợp tính, nói chuyện hợp nhau",
+   "vn": "",
+   "ex": {
+    "jp": "ルームメイトとは気[き]が合[あ]うので、毎日[まいにち]楽[たの]しいです。",
+    "vi": "Tôi hợp tính với bạn cùng phòng nên ngày nào cũng vui."
+   },
+   "note": "Khác 息[いき]が合[あ]う (phối hợp ăn ý khi làm chung).",
+   "g": [
+    "D9"
+   ]
+  },
+  {
+   "id": "tn:気が重い",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "気[き]が重[おも]い",
+   "hv": "",
+   "vi": "nặng lòng vì sắp phải làm việc không vui",
+   "vn": "",
+   "ex": {
+    "jp": "明日[あした]、課長[かちょう]にミスのことを話[はな]さなければならなくて、気[き]が重[おも]い。",
+    "vi": "Mai phải báo lỗi của mình với trưởng phòng, thấy nặng lòng quá."
+   },
+   "note": "Nhấn vào cảm giác nặng nề, lo lắng. Khác 気[き]が進[すす]まない (không muốn làm) và 気[き]が引[ひ]ける (áy náy).",
+   "g": [
+    "D3"
+   ]
+  },
+  {
+   "id": "tn:気にする",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "気[き]にする",
+   "hv": "",
+   "vi": "bận tâm, lo nghĩ về điều gì",
+   "vn": "",
+   "ex": {
+    "jp": "小[ちい]さいミスだから、あまり気[き]にしないで。",
+    "vi": "Lỗi nhỏ thôi, đừng bận tâm quá."
+   },
+   "note": "Câu an ủi rất hay nghe: 気[き]にしないで. Khác 気[き]になる (tự nhiên thấy vướng bận) và 根[ね]に持[も]つ (để bụng, thù dai).",
+   "g": [
+    "D5"
+   ]
+  },
+  {
+   "id": "tn:気になる",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "気[き]になる",
+   "hv": "",
+   "vi": "cứ thấy vướng bận, tò mò muốn biết",
+   "vn": "",
+   "ex": {
+    "jp": "機械[きかい]から変[へん]な音[おと]がして、気[き]になる。",
+    "vi": "Máy phát ra tiếng lạ, cứ thấy lấn cấn."
+   },
+   "note": "Cũng dùng khi để ý ai: 気[き]になる人[ひと]. Khác 気[き]にする (chủ động lo nghĩ).",
+   "g": [
+    "D5"
+   ]
+  },
+  {
+   "id": "tn:気に入る",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "気[き]に入[い]る",
+   "hv": "",
+   "vi": "ưng ý, thấy thích",
+   "vn": "",
+   "ex": {
+    "jp": "この靴[くつ]、軽[かる]くて気[き]に入[い]っています。",
+    "vi": "Đôi giày này nhẹ, tôi rất ưng."
+   },
+   "note": "Thường dùng 気[き]に入[い]った / 気[き]に入[い]っている. お気[き]に入[い]り = món yêu thích.",
+   "g": [
+    "D17"
+   ]
+  },
+  {
+   "id": "tn:気をつける",
+   "kind": "kanyo",
+   "lv": "N5",
+   "jp": "気[き]をつける",
+   "hv": "",
+   "vi": "chú ý, cẩn thận",
+   "vn": "",
+   "ex": {
+    "jp": "床[ゆか]が濡[ぬ]れているから、滑[すべ]らないように気[き]をつけて。",
+    "vi": "Sàn ướt đấy, cẩn thận kẻo trượt."
+   },
+   "note": "Câu nghe nhiều nhất ở xưởng. Lúc chia tay: 気[き]をつけて帰[かえ]ってね (về cẩn thận nhé). Cũng viết 気[き]を付[つ]ける."
+  },
+  {
+   "id": "tn:気がつく",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "気[き]がつく",
+   "hv": "",
+   "vi": "nhận ra, chợt để ý thấy",
+   "vn": "",
+   "ex": {
+    "jp": "家[いえ]に帰[かえ]ってから、財布[さいふ]がないことに気[き]がついた。",
+    "vi": "Về đến nhà mới nhận ra không thấy ví."
+   },
+   "note": "Cũng viết 気[き]が付[つ]く, hoặc nói 気付[きづ]く. よく気[き]がつく人[ひと] = người chu đáo, gần nghĩa 気[き]が利[き]く."
+  },
+  {
+   "id": "tn:気がする",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "気[き]がする",
+   "hv": "",
+   "vi": "có cảm giác là, linh cảm",
+   "vn": "",
+   "ex": {
+    "jp": "今日[きょう]は雨[あめ]が降[ふ]りそうな気[き]がする。",
+    "vi": "Tôi có cảm giác hôm nay sẽ mưa."
+   },
+   "note": "Dạng 〜ような気[き]がする / 〜気[き]がする. Cách nói giảm nhẹ, không khẳng định chắc."
+  },
+  {
+   "id": "tn:気を使う",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "気[き]を使[つか]う",
+   "hv": "",
+   "vi": "giữ ý, lo nghĩ cho người khác",
+   "vn": "",
+   "ex": {
+    "jp": "私[わたし]に気[き]を使[つか]わなくていいですよ。",
+    "vi": "Không cần giữ ý với tôi đâu."
+   },
+   "note": "Hay viết 気[き]を遣[つか]う. Khác 気[き]が利[き]く (lời khen tinh ý). 気[き]を使[つか]いすぎて疲[つか]れる = giữ ý nhiều quá nên mệt.",
+   "g": [
+    "D32"
+   ]
+  },
+  {
+   "id": "tn:気が早い",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "気[き]が早[はや]い",
+   "hv": "",
+   "vi": "chưa gì đã tính chuyện quá sớm",
+   "vn": "",
+   "ex": {
+    "jp": "もう正月[しょうがつ]の話[はなし]？気[き]が早[はや]いね。",
+    "vi": "Đã bàn chuyện Tết rồi à? Sớm quá vậy."
+   },
+   "note": "Hay nói đùa, không chê nặng. Khác 気[き]が短[みじか]い (nóng tính).",
+   "g": [
+    "D12"
+   ]
+  },
+  {
+   "id": "tn:口が堅い",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "口[くち]が堅[かた]い",
+   "hv": "",
+   "vi": "kín miệng, giữ được bí mật",
+   "vn": "",
+   "ex": {
+    "jp": "彼[かれ]は口[くち]が堅[かた]いから、相談[そうだん]しても大丈夫[だいじょうぶ]。",
+    "vi": "Anh ấy kín miệng, tâm sự với anh ấy cũng không sao."
+   },
+   "note": "Lời khen. Ngược: 口[くち]が軽[かる]い."
+  },
+  {
+   "id": "tn:口が軽い",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "口[くち]が軽[かる]い",
+   "hv": "",
+   "vi": "bép xép, hay nói lộ chuyện",
+   "vn": "",
+   "ex": {
+    "jp": "あの人[ひと]は口[くち]が軽[かる]いから、秘密[ひみつ]は話[はな]さないほうがいい。",
+    "vi": "Người đó hay bép xép, đừng kể chuyện bí mật."
+   },
+   "note": "Chê. Ngược: 口[くち]が堅[かた]い. Khác 口[くち]が滑[すべ]る (lỡ miệng một lần).",
+   "g": [
+    "D11"
+   ]
+  },
+  {
+   "id": "tn:口が悪い",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "口[くち]が悪[わる]い",
+   "hv": "",
+   "vi": "ăn nói khó nghe, nói năng cộc cằn",
+   "vn": "",
+   "ex": {
+    "jp": "先輩[せんぱい]は口[くち]が悪[わる]いけど、本当[ほんとう]は優[やさ]しい人[ひと]だよ。",
+    "vi": "Anh tiền bối ăn nói khó nghe nhưng thật ra tốt bụng lắm."
+   },
+   "note": "Nói về tính cách. Khác 悪口[わるぐち] (nói xấu người khác)."
+  },
+  {
+   "id": "tn:口に合う",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "口[くち]に合[あ]う",
+   "hv": "",
+   "vi": "hợp khẩu vị",
+   "vn": "",
+   "ex": {
+    "jp": "日本[にほん]の料理[りょうり]は口[くち]に合[あ]いますか。",
+    "vi": "Đồ ăn Nhật có hợp khẩu vị anh không?"
+   },
+   "note": "Người Nhật hay hỏi người nước ngoài câu này. Khi mời ăn, nói khiêm tốn: お口[くち]に合[あ]うかどうか分[わ]かりませんが…"
+  },
+  {
+   "id": "tn:口を出す",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "口[くち]を出[だ]す",
+   "hv": "",
+   "vi": "xen vào, góp ý khi không được hỏi",
+   "vn": "",
+   "ex": {
+    "jp": "ほかの班[はん]のやり方[かた]に、口[くち]を出[だ]さないほうがいい。",
+    "vi": "Đừng xen vào cách làm của tổ khác."
+   },
+   "note": "Ý chê nhẹ. Khác 口[くち]を挟[はさ]む (chen ngang khi người khác đang nói) và 口[くち]に出[だ]す (nói ra thành lời).",
+   "g": [
+    "D10"
+   ]
+  },
+  {
+   "id": "tn:頭に来る",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "頭[あたま]に来[く]る",
+   "hv": "",
+   "vi": "tức điên lên (cách nói suồng sã)",
+   "vn": "tức như bò đá",
+   "ex": {
+    "jp": "約束[やくそく]を三回[さんかい]も破[やぶ]られて、頭[あたま]に来[き]た。",
+    "vi": "Bị thất hẹn tới ba lần, tức điên lên."
+   },
+   "note": "Suồng sã, nói với bạn bè; thường ở dạng 頭[あたま]に来[き]た. Khác 腹[はら]が立[た]つ (bực tức, trung tính hơn).",
+   "g": [
+    "D4"
+   ]
+  },
+  {
+   "id": "tn:腹が立つ",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "腹[はら]が立[た]つ",
+   "hv": "",
+   "vi": "bực tức, giận (cách nói thông thường)",
+   "vn": "",
+   "ex": {
+    "jp": "電車[でんしゃ]で足[あし]を踏[ふ]まれたのに謝[あやま]らないから、腹[はら]が立[た]った。",
+    "vi": "Bị giẫm chân trên tàu mà người ta không xin lỗi, bực thật."
+   },
+   "note": "Trung tính hơn 頭[あたま]に来[く]る. 腹[はら]を立[た]てる = nổi giận (tha động từ).",
+   "g": [
+    "D4"
+   ]
+  },
+  {
+   "id": "tn:頭が固い",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "頭[あたま]が固[かた]い",
+   "hv": "",
+   "vi": "đầu óc cứng nhắc, bảo thủ",
+   "vn": "",
+   "ex": {
+    "jp": "頭[あたま]が固[かた]いと、新[あたら]しいやり方[かた]が覚[おぼ]えられないよ。",
+    "vi": "Đầu óc cứng nhắc thì không học được cách làm mới đâu."
+   },
+   "note": "Chê. Ngược: 頭[あたま]が柔[やわ]らかい (linh hoạt)."
+  },
+  {
+   "id": "tn:頭を下げる",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "頭[あたま]を下[さ]げる",
+   "hv": "",
+   "vi": "cúi đầu (xin lỗi, nhờ vả)",
+   "vn": "",
+   "ex": {
+    "jp": "課長[かちょう]がお客[きゃく]さんに頭[あたま]を下[さ]げて謝[あやま]った。",
+    "vi": "Trưởng phòng cúi đầu xin lỗi khách."
+   },
+   "note": "Khác 頭[あたま]が下[さ]がる (nể phục)."
+  },
+  {
+   "id": "tn:顔が広い",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "顔[かお]が広[ひろ]い",
+   "hv": "",
+   "vi": "quen biết rộng",
+   "vn": "",
+   "ex": {
+    "jp": "リンさんは顔[かお]が広[ひろ]いから、安[やす]いアパートを知[し]っているかもしれない。",
+    "vi": "Chị Linh quen biết rộng, có khi biết phòng trọ rẻ."
+   },
+   "note": "Lời khen. Hay dùng khi muốn nhờ giới thiệu người, việc làm, chỗ ở."
+  },
+  {
+   "id": "tn:顔を出す",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "顔[かお]を出[だ]す",
+   "hv": "",
+   "vi": "ghé qua, góp mặt một chút",
+   "vn": "",
+   "ex": {
+    "jp": "飲[の]み会[かい]、少[すこ]しだけ顔[かお]を出[だ]すね。",
+    "vi": "Buổi nhậu, mình ghé qua một chút nhé."
+   },
+   "note": "Dùng khi bận nhưng vẫn muốn đến cho có mặt. Cũng nói 顔[かお]を見[み]せる.",
+   "g": [
+    "D31"
+   ]
+  },
+  {
+   "id": "tn:顔色が悪い",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "顔色[かおいろ]が悪[わる]い",
+   "hv": "",
+   "vi": "sắc mặt kém, trông xanh xao",
+   "vn": "",
+   "ex": {
+    "jp": "顔色[かおいろ]が悪[わる]いよ。大丈夫[だいじょうぶ]？少[すこ]し休[やす]んだら？",
+    "vi": "Sắc mặt cậu kém lắm. Có sao không? Nghỉ chút đi?"
+   },
+   "note": "Đồng nghiệp hay hỏi khi thấy mình mệt. 顔色[かおいろ]をうかがう = dò sắc mặt người khác."
+  },
+  {
+   "id": "tn:腹が減る",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "腹[はら]が減[へ]る",
+   "hv": "",
+   "vi": "đói bụng (cách nói suồng sã)",
+   "vn": "",
+   "ex": {
+    "jp": "あー、腹[はら]が減[へ]った。早[はや]く昼[ひる]ご飯[はん]にしよう。",
+    "vi": "Ôi đói quá. Ăn trưa nhanh thôi."
+   },
+   "note": "Nam giới, thân mật; thường rút gọn 腹[はら]減[へ]った. Lịch sự hơn: おなかが空[す]きました."
+  },
+  {
+   "id": "tn:鼻が高い",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "鼻[はな]が高[たか]い",
+   "hv": "",
+   "vi": "hãnh diện, tự hào",
+   "vn": "nở mày nở mặt",
+   "ex": {
+    "jp": "息子[むすこ]が試験[しけん]に合格[ごうかく]して、鼻[はな]が高[たか]いです。",
+    "vi": "Con trai đỗ kỳ thi, tôi thấy nở mày nở mặt."
+   },
+   "note": "Tự hào vì người thân hoặc việc mình làm. Khác 胸[むね]を張[は]る (ưỡn ngực, tự tin)."
+  },
+  {
+   "id": "tn:腕がいい",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "腕[うで]がいい",
+   "hv": "",
+   "vi": "tay nghề giỏi",
+   "vn": "",
+   "ex": {
+    "jp": "山田[やまだ]さんは魚[さかな]をさばく腕[うで]がいい。",
+    "vi": "Anh Yamada có tay nghề làm cá rất giỏi."
+   },
+   "note": "腕[うで] = tay nghề. 魚[さかな]をさばく = làm cá, lọc cá. Khác 腕[うで]を磨[みが]く (rèn tay nghề).",
+   "g": [
+    "D14"
+   ]
+  },
+  {
+   "id": "tn:気が強い",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "気[き]が強[つよ]い",
+   "hv": "",
+   "vi": "cứng cỏi, không chịu thua",
+   "vn": "",
+   "ex": {
+    "jp": "姉[あね]は気[き]が強[つよ]くて、誰[だれ]にでもはっきり言[い]う。",
+    "vi": "Chị tôi tính cứng cỏi, với ai cũng nói thẳng."
+   },
+   "note": "Có thể khen hoặc chê tùy ngữ cảnh. Ngược: 気[き]が弱[よわ]い."
+  },
+  {
+   "id": "tn:気が弱い",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "気[き]が弱[よわ]い",
+   "hv": "",
+   "vi": "nhút nhát, yếu bóng vía",
+   "vn": "",
+   "ex": {
+    "jp": "気[き]が弱[よわ]くて、仕事[しごと]を頼[たの]まれると断[ことわ]れない。",
+    "vi": "Tính nhút nhát nên bị nhờ việc là không từ chối được."
+   },
+   "note": "Ngược: 気[き]が強[つよ]い. Gần nghĩa: 気[き]が小[ちい]さい (nhát gan)."
+  },
+  {
+   "id": "tn:気が楽になる",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "気[き]が楽[らく]になる",
+   "hv": "",
+   "vi": "thấy nhẹ nhõm (bớt lo, bớt áp lực)",
+   "vn": "",
+   "ex": {
+    "jp": "先輩[せんぱい]に相談[そうだん]したら、気[き]が楽[らく]になった。",
+    "vi": "Tâm sự với tiền bối xong thấy nhẹ nhõm hẳn."
+   },
+   "note": "Cũng nói 気[き]が楽[らく]だ. Khác 気[き]が済[す]む (hả dạ vì đã làm cho xong).",
+   "g": [
+    "D36"
+   ]
+  },
+  {
+   "id": "tn:手が届く",
+   "kind": "kanyo",
+   "lv": "N4",
+   "jp": "手[て]が届[とど]く",
+   "hv": "",
+   "vi": "với tới được (giá, mục tiêu)",
+   "vn": "",
+   "ex": {
+    "jp": "この車[くるま]なら、私[わたし]の給料[きゅうりょう]でも手[て]が届[とど]く。",
+    "vi": "Xe này thì lương tôi cũng mua nổi."
+   },
+   "note": "Hay dùng phủ định: 高[たか]くて手[て]が届[とど]かない (đắt quá, không với tới)."
+  },
+  {
+   "id": "tn:一生懸命",
+   "kind": "yoji",
+   "lv": "N4",
+   "jp": "一生懸命[いっしょうけんめい]",
+   "hv": "NHẤT SINH HUYỀN MỆNH",
+   "vi": "hết sức mình, dốc toàn lực",
+   "vn": "",
+   "ex": {
+    "jp": "日本語[にほんご]を一生懸命[いっしょうけんめい]勉強[べんきょう]しています。",
+    "vi": "Tôi đang học tiếng Nhật hết sức mình."
+   },
+   "note": "Rất hay dùng. Gốc là 一所懸命[いっしょけんめい] (liều mạng giữ một mảnh đất).",
+   "g": [
+    "D35"
+   ]
+  },
+  {
+   "id": "tn:十人十色",
+   "kind": "yoji",
+   "lv": "N4",
+   "jp": "十人十色[じゅうにんといろ]",
+   "hv": "THẬP NHÂN THẬP SẮC",
+   "vi": "(con người) mỗi người một ý, một sở thích",
+   "vn": "chín người mười ý",
+   "ex": {
+    "jp": "好[す]きな食[た]べ物[もの]は十人十色[じゅうにんといろ]だね。",
+    "vi": "Món ăn ưa thích thì mỗi người mỗi khác nhỉ."
+   },
+   "note": "色[いろ] ở đây đọc là いろ. Khác 千差万別[せんさばんべつ] (mọi thứ đều khác nhau, nói về sự vật).",
+   "g": [
+    "D21"
+   ]
+  },
+  {
+   "id": "tn:三日坊主",
+   "kind": "yoji",
+   "lv": "N4",
+   "jp": "三日坊主[みっかぼうず]",
+   "hv": "TAM NHẬT PHƯỜNG CHỦ",
+   "vi": "làm được vài hôm rồi bỏ, không bền",
+   "vn": "cả thèm chóng chán",
+   "ex": {
+    "jp": "毎朝[まいあさ]走[はし]ろうと決[き]めたけど、三日坊主[みっかぼうず]で終[お]わった。",
+    "vi": "Định sáng nào cũng chạy bộ mà được ba hôm rồi bỏ."
+   },
+   "note": "Hay dùng để tự giễu mình. Nghĩa đen: nhà sư ba ngày (đi tu ba hôm đã bỏ)."
+  },
+  {
+   "id": "tn:安全第一",
+   "kind": "yoji",
+   "lv": "N4",
+   "jp": "安全第一[あんぜんだいいち]",
+   "hv": "AN TOÀN ĐỆ NHẤT",
+   "vi": "an toàn là trên hết",
+   "vn": "",
+   "ex": {
+    "jp": "機械[きかい]を使[つか]う時[とき]は、安全第一[あんぜんだいいち]でお願[ねが]いします。",
+    "vi": "Khi dùng máy móc, xin đặt an toàn lên hàng đầu."
+   },
+   "note": "Khẩu hiệu treo ở hầu hết nhà máy, công trường Nhật."
+  },
+  {
+   "id": "tn:一石二鳥",
+   "kind": "yoji",
+   "lv": "N4",
+   "jp": "一石二鳥[いっせきにちょう]",
+   "hv": "NHẤT THẠCH NHỊ ĐIỂU",
+   "vi": "một việc mà được hai cái lợi",
+   "vn": "một công đôi việc",
+   "ex": {
+    "jp": "自転車[じてんしゃ]で通勤[つうきん]すると、運動[うんどう]にもなるし、お金[かね]も節約[せつやく]できる。一石二鳥[いっせきにちょう]だ。",
+    "vi": "Đi làm bằng xe đạp vừa được vận động vừa tiết kiệm tiền, một công đôi việc."
+   },
+   "note": "Nghĩa đen: một hòn đá trúng hai con chim. Gần nghĩa: 一挙両得[いっきょりょうとく]."
+  },
+  {
+   "id": "tn:花より団子",
+   "kind": "koto",
+   "lv": "N4",
+   "jp": "花[はな]より団子[だんご]",
+   "hv": "",
+   "vi": "thích cái thực tế (ăn uống) hơn cái đẹp",
+   "vn": "",
+   "ex": {
+    "jp": "お花見[はなみ]なのに、みんな食[た]べてばかり。花[はな]より団子[だんご]だね。",
+    "vi": "Đi ngắm hoa mà ai cũng chỉ lo ăn. Đúng là hoa không bằng bánh."
+   },
+   "note": "Hay nói đùa khi đi ngắm hoa anh đào. 団子[だんご] = bánh viên bột gạo xiên que."
+  },
+  {
+   "id": "tn:時は金なり",
+   "kind": "koto",
+   "lv": "N4",
+   "jp": "時[とき]は金[かね]なり",
+   "hv": "",
+   "vi": "thời gian là tiền bạc, đừng phí thời gian",
+   "vn": "thời gian là vàng bạc",
+   "ex": {
+    "jp": "時[とき]は金[かね]なりだから、休憩[きゅうけい]時間[じかん]に単語[たんご]を覚[おぼ]えている。",
+    "vi": "Thời gian là vàng bạc nên tôi tranh thủ giờ nghỉ để học từ."
+   },
+   "note": "Dịch từ câu tiếng Anh “Time is money”. なり = です (lối văn cổ)."
+  },
+  {
+   "id": "tn:失敗は成功のもと",
+   "kind": "koto",
+   "lv": "N4",
+   "jp": "失敗[しっぱい]は成功[せいこう]のもと",
+   "hv": "",
+   "vi": "thất bại là nền móng của thành công",
+   "vn": "thất bại là mẹ thành công",
+   "ex": {
+    "jp": "失敗[しっぱい]は成功[せいこう]のもとだよ。次[つぎ]、頑張[がんば]ろう。",
+    "vi": "Thất bại là mẹ thành công mà. Lần sau cố lên."
+   },
+   "note": "Câu an ủi người vừa làm hỏng việc. Cũng viết 失敗[しっぱい]は成功[せいこう]の元[もと].",
+   "g": [
+    "D23"
+   ]
+  },
+  {
+   "id": "tn:習うより慣れよ",
+   "kind": "koto",
+   "lv": "N4",
+   "jp": "習[なら]うより慣[な]れよ",
+   "hv": "",
+   "vi": "học lý thuyết không bằng làm nhiều cho quen tay",
+   "vn": "trăm hay không bằng tay quen",
+   "ex": {
+    "jp": "習[なら]うより慣[な]れよで、毎日[まいにち]やればすぐ覚[おぼ]えるよ。",
+    "vi": "Trăm hay không bằng tay quen, ngày nào cũng làm là nhớ ngay."
+   },
+   "note": "Hay nghe khi người cũ dạy việc cho người mới.",
+   "g": [
+    "D34"
+   ]
+  },
+  {
+   "id": "tn:早起きは三文の徳",
+   "kind": "koto",
+   "lv": "N4",
+   "jp": "早起[はやお]きは三文[さんもん]の徳[とく]",
+   "hv": "",
+   "vi": "dậy sớm thì được lợi",
+   "vn": "",
+   "ex": {
+    "jp": "早起[はやお]きは三文[さんもん]の徳[とく]って言[い]うから、朝[あさ]少[すこ]し勉強[べんきょう]しよう。",
+    "vi": "Người ta bảo dậy sớm thì có lợi, nên sáng ra học một chút đi."
+   },
+   "note": "三文[さんもん] = vài đồng xu thời xưa, ý là lợi nhỏ nhưng chắc chắn. Cũng viết 早起[はやお]きは三文[さんもん]の得[とく]."
+  }
+ ]
+}
